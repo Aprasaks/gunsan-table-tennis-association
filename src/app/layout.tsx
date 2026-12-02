@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SiteNavigation from './SiteNavigation';
 import AuthStatus from './AuthStatus';
+import VisitBeacon from './VisitBeacon';
 import './globals.css';
 import './readability.css';
 import './sticky-footer.css';
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <body>
+        <VisitBeacon />
         <a href="#main-content" className="skipToContent">본문 바로가기</a>
         <header className="siteHeader">
           <div className="utilityBar">
