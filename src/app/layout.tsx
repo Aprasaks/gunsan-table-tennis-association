@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SiteNavigation from './SiteNavigation';
 import AuthStatus from './AuthStatus';
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
 import './globals.css';
 import './readability.css';
 import './sticky-footer.css';
@@ -14,8 +15,39 @@ import './site-header.css';
 import './association-theme.css';
 
 export const metadata: Metadata = {
-  title: '군산시탁구협회',
-  description: '군산시탁구협회 공식 홈페이지 - 공지사항, 동호인리그, 디비전리그, 대회일정, 게시판, 회원등록 및 이적',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: '%s | 군산시탁구협회' },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: 'website',
+    locale: 'ko_KR',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: '2026 군산시 한마음 탁구대회 사진 모자이크' }],
+  },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION, images: ['/images/og-image.jpg'] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+  // 구글 서치콘솔·네이버 서치어드바이저 소유확인 코드 (Vercel 환경변수로 넣는다)
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NAVER_SITE_VERIFICATION ? { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } : undefined,
+  },
+};
+
+/** 검색엔진이 '군산시탁구협회'를 하나의 단체로 알아보게 하는 구조화 데이터 */
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsOrganization',
+  name: SITE_NAME,
+  alternateName: ['군산탁구', '군산탁구협회', '군산시 탁구협회', 'Gunsan Table Tennis Association'],
+  url: SITE_URL,
+  logo: SITE_URL + '/images/association-logo.png',
+  sport: '탁구',
+  description: SITE_DESCRIPTION,
+  address: { '@type': 'PostalAddress', addressLocality: '군산시', addressRegion: '전북특별자치도', addressCountry: 'KR' },
 };
 
 function AssociationLogo() {
@@ -35,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <a href="#main-content" className="skipToContent">본문 바로가기</a>
         <header className="siteHeader">
           <div className="utilityBar">

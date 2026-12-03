@@ -3,12 +3,21 @@ import { createAdminServerSupabase } from '@/lib/supabase/server';
 import { staticTournaments } from '@/lib/staticTournaments';
 import styles from './home.module.css';
 import MosaicHero from './MosaicHero';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site';
 import { Black_Han_Sans } from 'next/font/google';
 
 // 히어로 제목 전용 글꼴 (굵은 제목용 한글 글꼴)
 const heroTitleFont = Black_Han_Sans({ weight: '400', subsets: ['latin'], display: 'swap', preload: false });
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website' as const, locale: 'ko_KR', siteName: SITE_NAME, url: '/', title: SITE_TITLE, description: SITE_DESCRIPTION,
+    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630 }],
+  },
+};
 
 type HomePost = {
   id: string;
