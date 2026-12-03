@@ -80,13 +80,13 @@
 .hero > :global(.siteShell) { position: relative; pointer-events: none; }
 .heroInner a { pointer-events: auto; }
 .heroMedia { cursor: zoom-in; }
-.heroInner { max-width: 560px; padding: 72px 0; animation: heroRise 1s 1.4s ease both; }
+.heroInner { max-width: 760px; padding: 72px 0; animation: heroRise 1s 1.4s ease both; }
 @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .heroLabel { display: block; font-size: 15px; font-weight: 600; letter-spacing: .32em; color: rgba(255,255,255,.9); }
 .heroLabel small { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 11px; font-weight: 500; letter-spacing: .22em; }
 .heroLabel small::after { content: ''; width: 120px; height: 1px; background: rgba(255,255,255,.5); }
-.heroInner h1 { margin: 26px 0 20px; font-size: clamp(52px, 6.6vw, 100px); line-height: 1.06; font-weight: 800; letter-spacing: -.03em; }
-.heroInner h1 span { display: block; background: linear-gradient(90deg, #6ad8ff, #2aa8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.heroInner h1 { margin: 26px 0 34px; font-size: clamp(40px, 5.8vw, 96px); line-height: 1.1; font-weight: 400; letter-spacing: -.01em; white-space: nowrap; }
+.heroInner h1 span { display: inline; background: linear-gradient(90deg, #6ad8ff, #2aa8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .heroInner p { max-width: 460px; font-size: 17px; line-height: 1.75; color: rgba(255,255,255,.86); word-break: keep-all; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .heroPrimary, .heroSecondary { display: inline-flex; align-items: center; gap: 22px; min-height: 50px; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: #fff; transition: background .16s, border-color .16s; }
@@ -104,7 +104,7 @@
   .heroLabel { font-size: 12px; }
   .heroLabel small { font-size: 10px; }
   .heroLabel small::after { width: 60px; }
-  .heroInner h1 { margin: 18px 0 14px; font-size: clamp(44px, 13vw, 60px); }
+  .heroInner h1 { margin: 18px 0 24px; font-size: clamp(34px, 10.6vw, 56px); }
   .heroInner p { font-size: 15px; }
   .heroActions { gap: 8px; margin-top: 22px; }
   .heroPrimary, .heroSecondary { gap: 10px; min-height: 46px; padding: 10px 14px; font-size: 14px; }

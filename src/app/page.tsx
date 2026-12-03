@@ -3,6 +3,10 @@ import { createAdminServerSupabase } from '@/lib/supabase/server';
 import { staticTournaments } from '@/lib/staticTournaments';
 import styles from './home.module.css';
 import MosaicHero from './MosaicHero';
+import { Black_Han_Sans } from 'next/font/google';
+
+// 히어로 제목 전용 글꼴 (굵은 제목용 한글 글꼴)
+const heroTitleFont = Black_Han_Sans({ weight: '400', subsets: ['latin'], display: 'swap', preload: false });
 
 export const dynamic = 'force-dynamic';
 
@@ -107,7 +111,7 @@ export default async function Home() {
         <div className="siteShell">
           <div className={styles.heroInner}>
             <span className={styles.heroLabel}>GUNSAN<small>TABLE TENNIS ASSOCIATION</small></span>
-            <h1 id="home-title">군산시<span>탁구협회</span></h1>
+            <h1 id="home-title" className={heroTitleFont.className}>군산시 <span>탁구협회</span></h1>
             <div className={styles.heroActions}>
               <Link href="/schedule" className={styles.heroPrimary}>대회일정 확인 <span aria-hidden="true">↗</span></Link>
               <Link href="/members" className={styles.heroSecondary}>회원등록 · 이적 <span aria-hidden="true">↗</span></Link>
