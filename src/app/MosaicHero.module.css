@@ -1,19 +1,40 @@
-/* 히어로 모자이크에서 누른 칸의 대회 사진을 크게 보여주는 창 */
+/* 히어로 모자이크: 마우스를 올린 칸 표시와 작은 미리보기 */
+.cellMark {
+  position: fixed;
+  z-index: 40;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(5, 11, 31, .6), 0 0 14px rgba(106, 216, 255, .9);
+  pointer-events: none;
+}
+.preview {
+  position: fixed;
+  z-index: 41;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0b1224;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  pointer-events: none;
+}
+.preview img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #111a30; }
+.preview span { display: block; padding: 6px 10px; font-size: 12px; color: rgba(255, 255, 255, .7); font-variant-numeric: tabular-nums; }
+
+/* 누른 칸의 사진을 보여주는 창 (너무 크지 않게) */
 .viewer {
-  width: min(1100px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
+  width: min(560px, calc(100vw - 32px));
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #0b1224;
   color: #fff;
   overflow: hidden;
 }
-.viewer::backdrop { background: rgba(3, 7, 18, .82); backdrop-filter: blur(3px); }
+.viewer::backdrop { background: rgba(3, 7, 18, .6); }
 .figure { position: relative; margin: 0; }
-.figure img { display: block; width: 100%; max-height: calc(100vh - 92px); object-fit: contain; background: #000; }
-.figure figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; font-size: 14px; color: rgba(255,255,255,.85); }
-.counter { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.6); }
+.figure img { display: block; width: 100%; max-height: 62vh; object-fit: contain; background: #000; }
+.figure figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; font-size: 13px; color: rgba(255, 255, 255, .85); }
+.counter { font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .6); }
 .prev, .next, .close {
   position: absolute;
   display: grid;
@@ -25,12 +46,11 @@
   cursor: pointer;
   line-height: 1;
 }
-.prev, .next { top: calc(50% - 46px); width: 46px; height: 46px; font-size: 30px; }
-.prev { left: 12px; }
-.next { right: 12px; }
-.close { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 26px; }
+.prev, .next { top: calc(50% - 36px); width: 36px; height: 36px; font-size: 24px; }
+.prev { left: 10px; }
+.next { right: 10px; }
+.close { top: 10px; right: 10px; z-index: 1; width: 32px; height: 32px; font-size: 22px; }
 .prev:hover, .next:hover, .close:hover, .prev:focus-visible, .next:focus-visible, .close:focus-visible { background: rgba(229, 56, 59, .9); }
 @media (max-width: 700px) {
-  .viewer { width: calc(100vw - 16px); border-radius: 10px; }
-  .prev, .next { width: 38px; height: 38px; font-size: 24px; }
+  .viewer { width: min(420px, calc(100vw - 32px)); border-radius: 10px; }
 }

@@ -109,7 +109,7 @@ export default async function Home() {
             <span className={styles.heroLabel}>GUNSAN<small>TABLE TENNIS ASSOCIATION</small></span>
             <h1 id="home-title">군산시<span>탁구협회</span></h1>
             <p>2026 한마음 탁구대회의 사진들이 모여<br className={styles.heroDesktopBreak} /> 하나의 그림이 되었습니다.</p>
-            <p className={styles.heroHint}>그림 속 사진을 눌러 보세요</p>
+            <p className={styles.heroHint}>그림 속 한 칸 한 칸이 대회 사진이에요</p>
             <div className={styles.heroActions}>
               <Link href="/schedule" className={styles.heroPrimary}>대회일정 확인 <span aria-hidden="true">↗</span></Link>
               <Link href="/members" className={styles.heroSecondary}>회원등록 · 이적 <span aria-hidden="true">↗</span></Link>
