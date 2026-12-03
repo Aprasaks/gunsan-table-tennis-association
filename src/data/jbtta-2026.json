@@ -1,110 +1,271 @@
 [
   {
-    "id": "jbtta-1573",
-    "title": "제32회 전주시장기 어르신탁구대회 세부",
+    "id": "jbtta-2026-1682",
+    "title": "제33회 전주시장배 전국오픈 동호인 및 어르신탁구대회",
     "eventStartDate": "2026-03-14",
     "eventEndDate": "2026-03-15",
     "registrationStartDate": "2026-02-23",
-    "registrationEndDate": "2026-02-26",
+    "registrationEndDate": "2026-02-25",
     "venue": "전주화산체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1573&page=2",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1682",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:22.605Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1573-file-0",
-        "fileName": "탁구대회.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1573/attachment-01-탁구대회.pdf",
-        "publicUrl": "/jbtta/2026/1573/attachment-01-%ED%83%81%EA%B5%AC%EB%8C%80%ED%9A%8C.pdf",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1572",
-    "title": "제32회 전주시장배 전국오픈 동호인 및 어르신탁구대회",
-    "eventStartDate": "2026-03-14",
-    "eventEndDate": "2026-03-15",
-    "registrationStartDate": "2026-02-23",
-    "registrationEndDate": "2026-02-26",
-    "venue": "전주화산체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1572&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:24.121Z",
-    "files": [
+        "id": "1682-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1682/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1682/yogang-01.webp",
+        "sortOrder": 1
+      },
       {
-        "id": "jbtta-1572-file-0",
-        "fileName": "요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1572/attachment-01-요강.pdf",
-        "publicUrl": "/jbtta/2026/1572/attachment-01-%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1683",
-    "title": "제33회 전주시장배 어르신 탁구대회",
-    "eventStartDate": "2026-03-14",
-    "eventEndDate": "2026-03-15",
-    "registrationStartDate": "2026-02-23",
-    "registrationEndDate": "2026-02-26",
-    "venue": "전주화산체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1683&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:02.571Z",
-    "files": [
+        "id": "1682-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1682/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1682/yogang-02.webp",
+        "sortOrder": 2
+      },
       {
-        "id": "jbtta-1683-file-0",
-        "fileName": "탁구대회.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1683/attachment-01-탁구대회.pdf",
-        "publicUrl": "/jbtta/2026/1683/attachment-01-%ED%83%81%EA%B5%AC%EB%8C%80%ED%9A%8C.pdf",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1682",
-    "title": "제33회 전주시장배 전국오픈동호인 및 어르신탁구대회",
-    "eventStartDate": "2026-03-14",
-    "eventEndDate": "2026-03-15",
-    "registrationStartDate": "2026-02-23",
-    "registrationEndDate": "2026-02-26",
-    "venue": "전주화산체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1682&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:04.129Z",
-    "files": [
+        "id": "1682-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1682/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1682/yogang-03.webp",
+        "sortOrder": 3
+      },
       {
-        "id": "jbtta-1682-file-0",
-        "fileName": "요강완료.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1682/attachment-01-요강완료.pdf",
-        "publicUrl": "/jbtta/2026/1682/attachment-01-%EC%9A%94%EA%B0%95%EC%99%84%EB%A3%8C.pdf",
-        "sortOrder": 100
+        "id": "1682-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1682/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1682/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1682-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1682/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1682/yogang-05.webp",
+        "sortOrder": 5
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "없음",
+      "events": [
+        {
+          "day": "2026-03-15",
+          "kind": "개인전",
+          "division": "혼성 선수~1부",
+          "eligibility": "Ace(남·여)~1부",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "개인전",
+          "division": "남자 2~3부",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "개인전",
+          "division": "남자 4부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "개인전",
+          "division": "남자 5부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "개인전",
+          "division": "남자 6부",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "개인전",
+          "division": "남자 7부",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "여자 1~2부",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "여자 3부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "여자 4부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "여자 5부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "여자 6부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북 시·군협회 희망부 등록",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "전북 시·군협회 희망부 등록",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "복식",
+          "division": "어르신부 개인복식",
+          "eligibility": "1961.12.31 이전 출생",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "단체전",
+          "division": "혼성 선수~5부",
+          "eligibility": "4단 1복식 · 선수부 1명, 1부 1명까지",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-15",
+          "kind": "단체전",
+          "division": "남자 5~7부",
+          "eligibility": "4단 1복식 · 도내",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "단체전",
+          "division": "여자 1~6부",
+          "eligibility": "4단 1복식 · 여자1부 1명까지",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "3단식 · 도내",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-03-14",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "15만 원",
+          "second": "10만 원",
+          "third": "5만 원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "first": "60만 원",
+          "second": "30만 원",
+          "third": "15만 원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "어르신 복식",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        }
+      ],
+      "prizeNote": "참가 인원에 따라 조정될 수 있음",
+      "lunch": {
+        "provided": false,
+        "note": "당일 식사 제공 안 함"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "45,000원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "amount": "60,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) 접수 · 부수확인·선수변경 2.26~3.1 17시",
+      "notes": [
+        "참가 인원 제한 없음",
+        "화산체육관 주차 유료 (1일 1,000원)",
+        "남자5부·여자5~6부는 단체전 중복 출전 불가"
+      ]
+    }
   },
   {
-    "id": "jbtta-1695",
+    "id": "jbtta-2026-1695",
     "title": "2026 군산 진포배 동호인 탁구대회",
     "eventStartDate": "2026-03-20",
     "eventEndDate": "2026-03-22",
@@ -112,804 +273,4048 @@
     "registrationEndDate": "2026-03-11",
     "venue": "군산 월명체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1695&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1695",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:59.720Z",
-    "files": []
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [
+      {
+        "id": "1695-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1695/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1695/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1695-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1695/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1695/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1695-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1695/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1695/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1695-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1695/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1695/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1695-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1695/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1695/yogang-05.webp",
+        "sortOrder": 5
+      }
+    ],
+    "details": {
+      "openingCeremony": "3.21 (토) 오전 11시",
+      "events": [
+        {
+          "day": "2026-03-20",
+          "kind": "복식",
+          "division": "어르신부 (혼성 복식)",
+          "eligibility": "군산 · 100명",
+          "startTime": null,
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-03-21",
+          "kind": "개인전",
+          "division": "혼성 3~5부",
+          "eligibility": "남자 3~5부, 여자 1~2부 · 전북권",
+          "startTime": "08:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-03-21",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "전북권",
+          "startTime": "09:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-03-21",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "10:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-03-21",
+          "kind": "단체전",
+          "division": "혼성 3~5부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "13:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-03-21",
+          "kind": "단체전",
+          "division": "여자 3~4부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "13:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-03-21",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "14:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-03-22",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "200명"
+        },
+        {
+          "day": "2026-03-22",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북권",
+          "startTime": "09:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-03-22",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "핌플·이질러버 불가",
+          "startTime": "10:30",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-03-22",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "12:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-03-22",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "13:00",
+          "capacity": "150팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "판젠동 ALC 라켓 1자루",
+          "second": "디그닉스05 러버 1장",
+          "third": "TBK 모빌리타스 가방 1개"
+        },
+        {
+          "kind": "단체전",
+          "first": "판젠동 ALC 라켓 2자루",
+          "second": "디그닉스05 러버 2장",
+          "third": "TBK 모빌리타스 가방 2개"
+        }
+      ],
+      "prizeNote": "상금 대신 상품 시상 · 참가 기념품 버터플라이 양말",
+      "lunch": {
+        "provided": true,
+        "note": "중식 제공 (부수별 식사시간 별도 안내)"
+      },
+      "ball": "버터플라이 R40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (2인)",
+          "amount": "30,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 3.9 (월) 20시부터 부수별 30분 간격 접수 · 입금 마감 3.11",
+      "notes": [
+        "단체전은 2인 단체전 (단단복, 후보 없음)",
+        "어르신부는 3.20 (금) 진행 · 군산 동호인 대상",
+        "희망부는 핌플·이질러버 사용 불가"
+      ]
+    }
   },
   {
-    "id": "jbtta-1689",
-    "title": "2026 군산시 진포배 전북동호인 탁구대회 #웹툰",
-    "eventStartDate": "2026-03-20",
-    "eventEndDate": "2026-03-22",
-    "registrationStartDate": "2026-03-09",
-    "registrationEndDate": "2026-03-11",
-    "venue": "군산 월명체육관",
+    "id": "jbtta-2026-1698",
+    "title": "제11회 부안쌀 [천년의 솜씨]배 전국동호인 탁구대회",
+    "eventStartDate": "2026-03-28",
+    "eventEndDate": "2026-03-29",
+    "registrationStartDate": "2026-03-16",
+    "registrationEndDate": "2026-03-20",
+    "venue": "부안군 스포츠파크 실내체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1689&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1698",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:00.868Z",
-    "files": []
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [
+      {
+        "id": "1698-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1698/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1698/yogang-01.webp",
+        "sortOrder": 1
+      }
+    ],
+    "details": {
+      "openingCeremony": "3.28 (토) 10시 30분",
+      "events": [
+        {
+          "day": "2026-03-28",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "도내",
+          "startTime": "08:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-03-28",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "도내",
+          "startTime": "09:00",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-03-28",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "도내",
+          "startTime": "09:30",
+          "capacity": "80명"
+        },
+        {
+          "day": "2026-03-28",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3인 · 도내 · 연합 불가",
+          "startTime": "14:00",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-03-28",
+          "kind": "단체전",
+          "division": "여자 3~6부",
+          "eligibility": "3인 · 도내 · 연합 불가",
+          "startTime": "14:00",
+          "capacity": "40팀"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "도내",
+          "startTime": "08:30",
+          "capacity": "90명"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "도내",
+          "startTime": "08:30",
+          "capacity": "60명"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "도내 남4(여1)~남5(여2)",
+          "startTime": "08:30",
+          "capacity": "90명"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "개인전",
+          "division": "혼성 선수~3부",
+          "eligibility": "전국 오픈 · 선수 ~ 남자 3부 (도외 여A부)",
+          "startTime": "09:00",
+          "capacity": "60명"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3인 · 도내 · 남녀 핸디 3점",
+          "startTime": "14:00",
+          "capacity": "40팀"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3인 · 도내 · 연합 불가",
+          "startTime": "14:00",
+          "capacity": "30팀"
+        },
+        {
+          "day": "2026-03-29",
+          "kind": "단체전",
+          "division": "혼성 선수~3부",
+          "eligibility": "3인 · 전국 오픈 · 도내 연합 가능 · 선수부 1명까지",
+          "startTime": "14:00",
+          "capacity": "20팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전 (전 부수)",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전 (전 부수)",
+          "first": "40만 원",
+          "second": "30만 원",
+          "third": "15만 원"
+        }
+      ],
+      "prizeNote": "단체전은 적정 팀의 80% 미만이면 30·20·10만 원",
+      "lunch": {
+        "provided": true,
+        "note": "참가자 전원 점심 제공 (밥차 11:30~13:30, 동호회별 식권) · 개인전 참가자 부안쌀 2kg"
+      },
+      "ball": "엑시옴 브라보 플러스",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "에어핑퐁(airping.co.kr) · 3.16 (월) 09시 ~ 3.20 (금) 18시 · 선착순, 조기 마감 가능 · 확인 3.21~22",
+      "notes": [
+        "체육관 개방 08:00",
+        "경품 추첨 양일 13:30",
+        "희망부는 핌플아웃 러버 사용 불가",
+        "혼성 선수~3부 외 종목은 전북 등록 선수만"
+      ]
+    }
   },
   {
-    "id": "jbtta-1564",
-    "title": "제29회 마이산컵전국탁구대회 요강 공지",
+    "id": "jbtta-2026-1704",
+    "title": "제30회 마이산컵 전국탁구대회",
     "eventStartDate": "2026-04-18",
     "eventEndDate": "2026-04-19",
     "registrationStartDate": "2026-04-01",
-    "registrationEndDate": "2026-04-06",
-    "venue": "진안군 문예체육회관, 반다비체육센터",
+    "registrationEndDate": "2026-04-05",
+    "venue": "진안군 문예체육회관 · 반다비체육센터",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1564&page=2",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1704",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:27.921Z",
-    "files": [
-      {
-        "id": "jbtta-1564-file-0",
-        "fileName": "초안V4.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1564/attachment-01-초안V4.pdf",
-        "publicUrl": "/jbtta/2026/1564/attachment-01-%EC%B4%88%EC%95%88V4.pdf",
-        "sortOrder": 100
-      }
-    ]
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [],
+    "details": {
+      "openingCeremony": "4.18 (토) 13시 · 문예체육회관",
+      "events": [
+        {
+          "day": "2026-04-18",
+          "kind": "개인전",
+          "division": "여자 6부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "08:30",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-18",
+          "kind": "개인전",
+          "division": "남자 7부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "08:30",
+          "place": "반다비체육센터",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-18",
+          "kind": "개인전",
+          "division": "여자 5부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "09:30",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-18",
+          "kind": "개인전",
+          "division": "남자 6부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "09:30",
+          "place": "반다비체육센터",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-18",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "10:00",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-18",
+          "kind": "단체전",
+          "division": "여자 3~6부",
+          "eligibility": "3인 · 도내 등록·초청팀 · 단일 동호회",
+          "startTime": "13:00",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-18",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3인 · 도내 등록·초청팀 · 단일 동호회",
+          "startTime": "13:00",
+          "place": "반다비체육센터",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "도내 남4(여1)~남5(여2) · 초청팀",
+          "startTime": "08:30",
+          "place": "반다비체육센터",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "08:30",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "도내 등록·초청팀",
+          "startTime": "08:30",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "개인전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "전국 오픈 · Ace ~ 남자 3부 (도외 여A부)",
+          "startTime": "09:30",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "단체전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "3인 · 전국 오픈 · 선수부 1명까지",
+          "startTime": "13:00",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3인 · 도내·초청팀 · 단일 동호회",
+          "startTime": "13:00",
+          "place": "반다비체육센터",
+          "capacity": "요강에 없음"
+        },
+        {
+          "day": "2026-04-19",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3인 · 도내 등록 · 남녀 핸디 3점",
+          "startTime": "13:00",
+          "place": "문예체육회관",
+          "capacity": "요강에 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전 (전 부수)",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전 (전 부수)",
+          "first": "50만 원",
+          "second": "30만 원",
+          "third": "20만 원"
+        }
+      ],
+      "prizeNote": "상금·상품 포함 금액 · 100명 이상 접수된 개인전은 8강 진출자에게 상품",
+      "lunch": {
+        "provided": false,
+        "note": "식사 제공 없음 · 대신 팀별 지역상품권(1만 원 상당) 지급 · 개인전 참가자 지역특산물 기념품"
+      },
+      "ball": "엑시옴 브라보 플러스",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 4.1 (수) 20시부터 부수별 시차 접수 ~ 4.5 (일) 18시 · 부수확인 4.6~10",
+      "notes": [
+        "접수 시 팀명은 \"지역명 + 동호회명\"으로만 (예: 익산 한성)",
+        "혼성 Ace~3부 외 단체전은 동호회 단일팀만",
+        "희망부는 평면 러버만 사용 (핌플 불가)",
+        "신분증 지참"
+      ]
+    }
   },
   {
-    "id": "jbtta-1704",
-    "title": "제30회 마이산컵전국탁구대회 공지",
-    "eventStartDate": "2026-04-18",
-    "eventEndDate": "2026-04-19",
-    "registrationStartDate": "2026-04-01",
-    "registrationEndDate": "2026-04-06",
-    "venue": "진안군 문예체육회관, 반다비체육센터",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1704&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:56.784Z",
-    "files": [
-      {
-        "id": "jbtta-1704-file-0",
-        "fileName": "요강최종.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1704/attachment-01-요강최종.pdf",
-        "publicUrl": "/jbtta/2026/1704/attachment-01-%EC%9A%94%EA%B0%95%EC%B5%9C%EC%A2%85.pdf",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1719",
-    "title": "2026 군산 아리울 동호인배 탁구대회 추가인원 모집",
-    "eventStartDate": "2026-04-25",
-    "eventEndDate": "2026-04-26",
-    "registrationStartDate": "2026-04-06",
-    "registrationEndDate": "2026-04-17",
-    "venue": "군산 월명체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1719&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:50.356Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1708",
+    "id": "jbtta-2026-1708",
     "title": "2026 군산 아리울배 동호인 탁구대회",
-    "eventStartDate": "2026-04-25",
+    "eventStartDate": "2026-04-24",
     "eventEndDate": "2026-04-26",
     "registrationStartDate": "2026-04-06",
-    "registrationEndDate": "2026-04-17",
+    "registrationEndDate": "2026-04-12",
     "venue": "군산 월명체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1708&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1708",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:54.666Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1708-file-0",
-        "fileName": "요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1708/attachment-01-요강.pdf",
-        "publicUrl": "/jbtta/2026/1708/attachment-01-%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
+        "id": "1708-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1708/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1708/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1708-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1708/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1708/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1708-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1708/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1708/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1708-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1708/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1708/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1708-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1708/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1708/yogang-05.webp",
+        "sortOrder": 5
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "4.25 (토) 오전 11시",
+      "events": [
+        {
+          "day": "2026-04-25",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "200명"
+        },
+        {
+          "day": "2026-04-25",
+          "kind": "개인전",
+          "division": "혼성 3~5부",
+          "eligibility": "남자 3~5부, 여자 1~2부 · 전북권",
+          "startTime": "09:30",
+          "capacity": "130명"
+        },
+        {
+          "day": "2026-04-25",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "14:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-04-25",
+          "kind": "단체전",
+          "division": "혼성 3~5부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "15:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북권",
+          "startTime": "09:30",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "핌플·이질러버 불가",
+          "startTime": "09:30",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "14:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "단체전",
+          "division": "여자 3~4부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "14:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-04-26",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "2단 1복 (2인 단체전)",
+          "startTime": "15:00",
+          "capacity": "100팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "판젠동 ALC 라켓 1자루",
+          "second": "디그닉스05 러버 1장",
+          "third": "TBK 모빌리타스 가방 1개"
+        },
+        {
+          "kind": "단체전",
+          "first": "판젠동 ALC 라켓 2자루",
+          "second": "디그닉스05 러버 2장",
+          "third": "TBK 모빌리타스 가방 2개"
+        }
+      ],
+      "prizeNote": "상금 대신 상품 시상 · 참가 기념품 버터플라이 양말",
+      "lunch": {
+        "provided": true,
+        "note": "중식 제공 (부수별 식사시간 별도 안내)"
+      },
+      "ball": "버터플라이 R40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (2인)",
+          "amount": "30,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 4.6 (월) 20시부터 부수별 접수 · 미달 종목 추가 접수 4.17 12시까지",
+      "notes": [
+        "요강상 대회 기간은 4.24~26 (경기는 토·일)",
+        "단체전은 2인 단체전 (단단복, 연합 불가)",
+        "희망부는 핌플·이질러버 사용 불가"
+      ]
+    }
   },
   {
-    "id": "jbtta-1548",
-    "title": "제13회 고창모양성배 전국동호인 탁구대회",
+    "id": "jbtta-2026-1709",
+    "title": "제14회 고창모양성배 전국동호인 탁구대회",
     "eventStartDate": "2026-05-02",
     "eventEndDate": "2026-05-03",
     "registrationStartDate": "2026-04-20",
     "registrationEndDate": "2026-04-23",
     "venue": "고창군립체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1548&page=3",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1709",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:32.210Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1548-file-0",
-        "fileName": "-최종-2.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1548/attachment-01--최종-2.hwp",
-        "publicUrl": "/jbtta/2026/1548/attachment-01--%EC%B5%9C%EC%A2%85-2.hwp",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1558",
-    "title": "제13회 고창모양성배 전국동호인 탁구대회-행정안내공지사항",
-    "eventStartDate": "2026-05-02",
-    "eventEndDate": "2026-05-03",
-    "registrationStartDate": "2026-04-20",
-    "registrationEndDate": "2026-04-23",
-    "venue": "고창군립체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1558&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:29.064Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1709",
-    "title": "제14회 고창모양성배 탁구대회",
-    "eventStartDate": "2026-05-02",
-    "eventEndDate": "2026-05-03",
-    "registrationStartDate": "2026-04-20",
-    "registrationEndDate": "2026-04-23",
-    "venue": "고창군립체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1709&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:53.138Z",
-    "files": [
+        "id": "1709-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-01.webp",
+        "sortOrder": 1
+      },
       {
-        "id": "jbtta-1709-file-0",
-        "fileName": "대회요강-수정본.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1709/attachment-01-대회요강-수정본.hwp",
-        "publicUrl": "/jbtta/2026/1709/attachment-01-%EB%8C%80%ED%9A%8C%EC%9A%94%EA%B0%95-%EC%88%98%EC%A0%95%EB%B3%B8.hwp",
-        "sortOrder": 100
+        "id": "1709-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1709-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1709-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1709-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1709-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-06.webp",
+        "sortOrder": 6
+      },
+      {
+        "id": "1709-7",
+        "fileName": "요강 7",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1709/yogang-07.webp",
+        "publicUrl": "/jbtta/2026/1709/yogang-07.webp",
+        "sortOrder": 7
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "5.2 (토) 10:30 (간소화)",
+      "events": [
+        {
+          "day": "2026-05-02",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "도내",
+          "startTime": "08:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-05-02",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "도내 남4~5부 (여2부)",
+          "startTime": "09:00",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-05-02",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "도내",
+          "startTime": "09:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-05-02",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "도내",
+          "startTime": "10:00",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-05-02",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "4단 1복식",
+          "startTime": "14:00",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-05-02",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "4단 1복식",
+          "startTime": "14:00",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-05-02",
+          "kind": "단체전",
+          "division": "여자 2~6부",
+          "eligibility": "4단 1복식",
+          "startTime": "14:00",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-05-03",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "도내 시·군협회 등록",
+          "startTime": "08:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-05-03",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "도내 시·군협회 등록",
+          "startTime": "08:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-05-03",
+          "kind": "개인전",
+          "division": "혼성 선수~4부",
+          "eligibility": "도내·외 (여1부)",
+          "startTime": "09:00",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-05-03",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식",
+          "startTime": "10:30",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-05-03",
+          "kind": "단체전",
+          "division": "혼성 선수~4부",
+          "eligibility": "3단식 · 전북 연합 가능",
+          "startTime": "11:00",
+          "capacity": "30팀"
+        },
+        {
+          "day": "2026-05-03",
+          "kind": "단체전",
+          "division": "혼성 4인 단체전 (이벤트)",
+          "eligibility": "합 18부 이상 · 여자 1명 필수 · 승급 없음",
+          "startTime": "13:30",
+          "capacity": "50팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "40만 원",
+          "second": "30만 원",
+          "third": "15만 원"
+        },
+        {
+          "kind": "단체전 (선수~4부·희망부)",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "15만 원"
+        },
+        {
+          "kind": "혼성 4인 단체전",
+          "first": "60만 원",
+          "second": "40만 원",
+          "third": "30만 원"
+        }
+      ],
+      "prizeNote": "4.29 시상금 변경 공지 기준 · 최다 참가 클럽 특별상(고창사랑상품권)",
+      "lunch": {
+        "provided": false,
+        "note": "점심 제공 없음 · 식사시간 별도 없음"
+      },
+      "ball": "엑시옴 브라보 (백색)",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "30,000원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "amount": "40,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 4.20 (월) 20시부터 부수별 접수 · 부수확인 4.24~27",
+      "notes": [
+        "선수~4부·희망부 단체전은 3인, 그 외는 4인 단체전",
+        "남자 4부는 토(혼성4~5부)·일(선수~4부) 중복 출전 가능",
+        "적정인원의 15%는 고창 동호인 우선 접수"
+      ]
+    }
   },
   {
-    "id": "jbtta-1728",
-    "title": "제14회 고창모양성배 탁구대회 공지사항 - 시상금 및 경기시간 안내",
-    "eventStartDate": "2026-05-02",
-    "eventEndDate": "2026-05-03",
-    "registrationStartDate": "2026-04-20",
-    "registrationEndDate": "2026-04-23",
-    "venue": "고창군립체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1728&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:47.477Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1454",
-    "title": "제1회 백제왕도 익산 전국 오픈 탁구대회 경기일정표",
-    "eventStartDate": "2026-05-23",
-    "eventEndDate": "2026-05-24",
-    "registrationStartDate": "2026-05-06",
-    "registrationEndDate": "2026-05-08",
-    "venue": "익산시 실내체육관, 익산국민생활관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1454&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:48.583Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1577",
-    "title": "제2회 백제왕도 익산 전국 오픈 탁구대회",
-    "eventStartDate": "2026-05-23",
-    "eventEndDate": "2026-05-24",
-    "registrationStartDate": "2026-05-06",
-    "registrationEndDate": "2026-05-08",
-    "venue": "익산시 실내체육관, 익산국민생활관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1577&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:20.767Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1583",
-    "title": "제2회 백제왕도 익산 전국 오픈 탁구대회 경기일정표",
-    "eventStartDate": "2026-05-23",
-    "eventEndDate": "2026-05-24",
-    "registrationStartDate": "2026-05-06",
-    "registrationEndDate": "2026-05-08",
-    "venue": "익산시 실내체육관, 익산국민생활관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1583&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:18.463Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1582",
-    "title": "제2회 백제왕도 익산 탁구대회 초과접수 관련 안내.",
-    "eventStartDate": "2026-05-23",
-    "eventEndDate": "2026-05-24",
-    "registrationStartDate": "2026-05-06",
-    "registrationEndDate": "2026-05-08",
-    "venue": "익산시 실내체육관, 익산국민생활관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1582&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:19.613Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1723",
+    "id": "jbtta-2026-1723",
     "title": "제3회 백제왕도 익산 전국 오픈 탁구대회",
     "eventStartDate": "2026-05-23",
     "eventEndDate": "2026-05-24",
     "registrationStartDate": "2026-05-06",
     "registrationEndDate": "2026-05-08",
-    "venue": "익산시 실내체육관, 익산국민생활관",
+    "venue": "익산실내체육관 · 익산국민생활관(희망부)",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1723&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1723",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:49.214Z",
-    "files": []
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [
+      {
+        "id": "1723-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1723-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1723-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1723-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1723-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1723-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-06.webp",
+        "sortOrder": 6
+      },
+      {
+        "id": "1723-7",
+        "fileName": "요강 7",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1723/yogang-07.webp",
+        "publicUrl": "/jbtta/2026/1723/yogang-07.webp",
+        "sortOrder": 7
+      }
+    ],
+    "details": {
+      "openingCeremony": "5.23 (토) 오전 11시",
+      "events": [
+        {
+          "day": "2026-05-23",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "2026 희망부 등록 (시·군)",
+          "startTime": "08:00",
+          "capacity": "120명",
+          "place": "익산국민생활관"
+        },
+        {
+          "day": "2026-05-23",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "2026 희망부 등록 (시·군)",
+          "startTime": "08:30",
+          "capacity": "96명",
+          "place": "익산국민생활관"
+        },
+        {
+          "day": "2026-05-23",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:00",
+          "capacity": "240명",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-23",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "남4(여1)~남5부 · 전북권",
+          "startTime": "10:00",
+          "capacity": "200명",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-23",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식",
+          "startTime": "14:00",
+          "capacity": "50팀",
+          "place": "익산국민생활관"
+        },
+        {
+          "day": "2026-05-23",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3단식",
+          "startTime": "15:00",
+          "capacity": "50팀",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-23",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3단식",
+          "startTime": "16:00",
+          "capacity": "50팀",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-24",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "08:00",
+          "capacity": "120명",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-24",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "120명",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-24",
+          "kind": "개인전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "전국 오픈",
+          "startTime": "09:30",
+          "capacity": "96명",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-24",
+          "kind": "단체전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "3단식 · 연합 가능 (Ace 1명)",
+          "startTime": "14:00",
+          "capacity": "32팀",
+          "place": "익산실내체육관"
+        },
+        {
+          "day": "2026-05-24",
+          "kind": "단체전",
+          "division": "여자 2~6부",
+          "eligibility": "3단식",
+          "startTime": "14:00",
+          "capacity": "50팀",
+          "place": "익산실내체육관"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "15만 원"
+        }
+      ],
+      "prizeNote": "단체전 적정팀 미만이면 20·15·10만 원 · 현금 지급 · 참가자 전원 기념품",
+      "lunch": {
+        "provided": false,
+        "note": "중식 제공 없음 (별도 점심시간 없음)"
+      },
+      "ball": "엑시옴 브라보 플러스",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 5.6 (수) 20시부터 부수별 접수 · 부수확인·수정 5.9~10",
+      "notes": [
+        "희망부 경기는 익산국민생활관(선화로 255)",
+        "경기장 개방 07:00",
+        "희망부는 핌플러버 사용 금지"
+      ]
+    }
   },
   {
-    "id": "jbtta-1729",
-    "title": "제3회 백제왕도 익산 전국 오픈 탁구대회 경기일정표",
-    "eventStartDate": "2026-05-23",
-    "eventEndDate": "2026-05-24",
-    "registrationStartDate": "2026-05-06",
-    "registrationEndDate": "2026-05-08",
-    "venue": "익산시 실내체육관, 익산국민생활관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1729&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:46.283Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1585",
-    "title": "제6회 전라감영배 전국오픈 동호인 탁구대회",
+    "id": "jbtta-2026-1731",
+    "title": "제7회 전라감영배 전국오픈 동호인 탁구대회",
     "eventStartDate": "2026-06-20",
     "eventEndDate": "2026-06-21",
     "registrationStartDate": "2026-06-08",
     "registrationEndDate": "2026-06-10",
     "venue": "전주화산체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1585&page=2",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1731",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:17.273Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1589",
-    "title": "제6회 전라감영배 전국오픈 탁구대회 공지(링크)",
-    "eventStartDate": "2026-06-20",
-    "eventEndDate": "2026-06-21",
-    "registrationStartDate": "2026-06-08",
-    "registrationEndDate": "2026-06-10",
-    "venue": "전주화산체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1589&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:16.130Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1731",
-    "title": "제7회 전라감영배 전국오픈 동호인 탁구대회(요강)",
-    "eventStartDate": "2026-06-20",
-    "eventEndDate": "2026-06-21",
-    "registrationStartDate": "2026-06-08",
-    "registrationEndDate": "2026-06-10",
-    "venue": "전주화산체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1731&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:45.255Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1549",
-    "title": "제16회 남원시장기 전국 탁구대회",
-    "eventStartDate": "2026-07-04",
-    "eventEndDate": "2026-07-05",
-    "registrationStartDate": "2026-06-22",
-    "registrationEndDate": "2026-06-24",
-    "venue": "남원 춘향골 체육관 외 1개소",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1549&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:30.620Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1549-file-0",
-        "fileName": "요강안.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1549/attachment-01-요강안.hwp",
-        "publicUrl": "/jbtta/2026/1549/attachment-01-%EC%9A%94%EA%B0%95%EC%95%88.hwp",
-        "sortOrder": 100
+        "id": "1731-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1731/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1731/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1731-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1731/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1731/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1731-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1731/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1731/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1731-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1731/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1731/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1731-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1731/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1731/yogang-05.webp",
+        "sortOrder": 5
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "6.20 (토) 11:00",
+      "events": [
+        {
+          "day": "2026-06-21",
+          "kind": "개인전",
+          "division": "혼성 선수~3부",
+          "eligibility": "Ace(남·여)~3부",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-21",
+          "kind": "개인전",
+          "division": "남자 4부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-21",
+          "kind": "개인전",
+          "division": "남자 5부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-21",
+          "kind": "개인전",
+          "division": "남자 6부",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-21",
+          "kind": "개인전",
+          "division": "남자 7부",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "여자 1~2부",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "여자 3부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "여자 4부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "여자 5부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "여자 6부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-21",
+          "kind": "복식",
+          "division": "혼성 선수~4부",
+          "eligibility": "부수합 4 이상",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-21",
+          "kind": "복식",
+          "division": "남자 4~7부",
+          "eligibility": "전북 도내",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "복식",
+          "division": "여자 1~4부",
+          "eligibility": "부수합 4 이상",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "복식",
+          "division": "여자 4~6부",
+          "eligibility": "부수합 10 이상",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-06-20",
+          "kind": "복식",
+          "division": "혼성 희망부",
+          "eligibility": "시·군 희망부 등록",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "15만 원",
+          "second": "10만 원",
+          "third": "5만 원"
+        },
+        {
+          "kind": "복식",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        }
+      ],
+      "prizeNote": "참가 인원에 따라 조정될 수 있음",
+      "lunch": {
+        "provided": false,
+        "note": "식사 제공 안 함 (별도 점심시간 없음)"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "복식 (팀)",
+          "amount": "30,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 부수확인·선수변경 6.11~14 17시",
+      "notes": [
+        "단체전 대신 복식 5개부",
+        "참가 인원 제한 없음",
+        "남자4부·여자4부는 복식 중복 출전 불가",
+        "화산체육관 주차 유료 (1일 1,000원)"
+      ]
+    }
   },
   {
-    "id": "jbtta-1567",
-    "title": "제16회 남원시장기 탁구대회 경기 일정 안내",
+    "id": "jbtta-2026-1732",
+    "title": "제17회 남원시장기 전국 오픈 탁구대회",
     "eventStartDate": "2026-07-04",
     "eventEndDate": "2026-07-05",
     "registrationStartDate": "2026-06-22",
     "registrationEndDate": "2026-06-24",
-    "venue": "남원 춘향골 체육관 외 1개소",
+    "venue": "남원 춘향골체육관 외 1곳",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1567&page=2",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1732",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:25.266Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1732",
-    "title": "제17회 남원시장기 전국탁구대회",
-    "eventStartDate": "2026-07-04",
-    "eventEndDate": "2026-07-05",
-    "registrationStartDate": "2026-06-22",
-    "registrationEndDate": "2026-06-24",
-    "venue": "남원 춘향골 체육관 외 1개소",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1732&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:44.236Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1732-file-0",
-        "fileName": "요강.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1732/attachment-01-요강.hwp",
-        "publicUrl": "/jbtta/2026/1732/attachment-01-%EC%9A%94%EA%B0%95.hwp",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1739",
-    "title": "제17회 남원시장기 탁구대회 경기 시간 등 안내",
-    "eventStartDate": "2026-07-04",
-    "eventEndDate": "2026-07-05",
-    "registrationStartDate": "2026-06-22",
-    "registrationEndDate": "2026-06-24",
-    "venue": "남원 춘향골 체육관 외 1개소",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1739&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:40.046Z",
-    "files": [
+        "id": "1732-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1732/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1732/yogang-01.webp",
+        "sortOrder": 1
+      },
       {
-        "id": "jbtta-1739-file-0",
-        "fileName": "안내안.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1739/attachment-01-안내안.hwp",
-        "publicUrl": "/jbtta/2026/1739/attachment-01-%EC%95%88%EB%82%B4%EC%95%88.hwp",
-        "sortOrder": 100
+        "id": "1732-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1732/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1732/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1732-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1732/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1732/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1732-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1732/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1732/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1732-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1732/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1732/yogang-05.webp",
+        "sortOrder": 5
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "7.4 (토) 오전 11시",
+      "events": [
+        {
+          "day": "2026-07-04",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "호남권",
+          "startTime": "08:30",
+          "capacity": "200명"
+        },
+        {
+          "day": "2026-07-04",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "호남권",
+          "startTime": "09:10",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-07-04",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "호남권",
+          "startTime": "09:50",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-07-04",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "4인 단체 (4단 1복)",
+          "startTime": "15:30",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-07-04",
+          "kind": "단체전",
+          "division": "여자 2~6부",
+          "eligibility": "4인 단체 (4단 1복) · 2부는 1명",
+          "startTime": "15:30",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북",
+          "startTime": "08:30",
+          "capacity": "90명"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "전북",
+          "startTime": "08:30",
+          "capacity": "70명"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "개인전",
+          "division": "혼성 3~5부",
+          "eligibility": "남자 3~5부, 여자 1~2부 · 호남권",
+          "startTime": "09:00",
+          "capacity": "200명"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "개인전",
+          "division": "혼성 선수~2부",
+          "eligibility": "전국",
+          "startTime": "10:00",
+          "capacity": "50명"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식",
+          "startTime": "14:30",
+          "capacity": "40팀"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "단체전",
+          "division": "혼성 3~5부",
+          "eligibility": "4인 단체 (4단 1복)",
+          "startTime": "14:30",
+          "capacity": "50팀"
+        },
+        {
+          "day": "2026-07-05",
+          "kind": "단체전",
+          "division": "혼성 선수~4부",
+          "eligibility": "3단식 · 전국 · 부수합 3부 이상",
+          "startTime": "14:30",
+          "capacity": "24팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "first": "60만 원",
+          "second": "40만 원",
+          "third": "15만 원"
+        },
+        {
+          "kind": "단체전 (3인·희망부)",
+          "first": "40만 원",
+          "second": "25만 원",
+          "third": "15만 원"
+        }
+      ],
+      "prizeNote": "기준 인원 미달 시 감액 · 단체 30팀/개인 120명 이상이면 8강 5만 원 · 현금 계좌 입금",
+      "lunch": {
+        "provided": true,
+        "note": "점심 제공 (오전 경기 참가 선수 식권) · 별도 점심시간은 없음"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "45,000원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "amount": "60,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 6.22 (월) 20시부터 부수별 접수 · 미달 종목 추가 접수 6.25~27",
+      "notes": [
+        "전북 외 지역은 1부수 상향 신청",
+        "적정 인원의 15%는 남원 동호인 우선",
+        "남자3~4부·여자1~2부는 단체전 중복 출전 불가"
+      ]
+    }
   },
   {
-    "id": "jbtta-1736",
-    "title": "2026 군산시 새만금배 전국 동호인 탁구대회",
+    "id": "jbtta-2026-1736",
+    "title": "2026 군산 새만금배 전국 동호인 탁구대회 (버터플라이)",
     "eventStartDate": "2026-07-10",
     "eventEndDate": "2026-07-12",
     "registrationStartDate": "2026-06-29",
     "registrationEndDate": "2026-07-05",
-    "venue": "군산시 실내배드민턴장",
+    "venue": "군산시 실내배드민턴장 (남수송5길 39)",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1736&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1736",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:41.558Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1736-file-0",
-        "fileName": "final.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1736/attachment-01-final.pdf",
-        "publicUrl": "/jbtta/2026/1736/attachment-01-final.pdf",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1741",
-    "title": "2026 군산시 새만금배 전국 동호인 탁구대회 경기시간 및 주차안내 (수정0709)",
-    "eventStartDate": "2026-07-10",
-    "eventEndDate": "2026-07-12",
-    "registrationStartDate": "2026-06-29",
-    "registrationEndDate": "2026-07-05",
-    "venue": "군산시 실내배드민턴장",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1741&page=1",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:38.634Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1459",
-    "title": "제10회 무주 반딧불이배 전국 오픈 탁구대회",
-    "eventStartDate": "2026-07-18",
-    "eventEndDate": "2026-07-19",
-    "registrationStartDate": "2026-07-06",
-    "registrationEndDate": "2026-07-10",
-    "venue": "무주국민체육센터, 군민탁구장",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1459&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:47.386Z",
-    "files": [
+        "id": "1736-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-01.webp",
+        "sortOrder": 1
+      },
       {
-        "id": "jbtta-1459-file-0",
-        "fileName": "요강.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1459/attachment-01-요강.hwp",
-        "publicUrl": "/jbtta/2026/1459/attachment-01-%EC%9A%94%EA%B0%95.hwp",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1592",
-    "title": "제11회 무주 반딧불이배 전국 오픈 탁구대회",
-    "eventStartDate": "2026-07-18",
-    "eventEndDate": "2026-07-19",
-    "registrationStartDate": "2026-07-06",
-    "registrationEndDate": "2026-07-10",
-    "venue": "무주국민체육센터, 군민탁구장",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1592&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:13.422Z",
-    "files": [
+        "id": "1736-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-02.webp",
+        "sortOrder": 2
+      },
       {
-        "id": "jbtta-1592-file-0",
-        "fileName": "요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1592/attachment-01-요강.pdf",
-        "publicUrl": "/jbtta/2026/1592/attachment-01-%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
+        "id": "1736-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1736-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1736-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1736-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-06.webp",
+        "sortOrder": 6
+      },
+      {
+        "id": "1736-7",
+        "fileName": "요강 7",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-07.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-07.webp",
+        "sortOrder": 7
+      },
+      {
+        "id": "1736-8",
+        "fileName": "요강 8",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-08.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-08.webp",
+        "sortOrder": 8
+      },
+      {
+        "id": "1736-9",
+        "fileName": "요강 9",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1736/yogang-09.webp",
+        "publicUrl": "/jbtta/2026/1736/yogang-09.webp",
+        "sortOrder": 9
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "7.11 (토) 오전 11시 · 라지볼 7.10 (금) 11시",
+      "events": [
+        {
+          "day": "2026-07-10",
+          "kind": "개인전",
+          "division": "라지볼 새만금부 (1~4부)",
+          "eligibility": "55세 이상 · 전국 오픈",
+          "startTime": "09:00",
+          "capacity": "3개부 합계 250명"
+        },
+        {
+          "day": "2026-07-10",
+          "kind": "개인전",
+          "division": "라지볼 진포부 (5~7부)",
+          "eligibility": "55세 이상 · 전국 오픈",
+          "startTime": "09:00",
+          "capacity": "3개부 합계 250명"
+        },
+        {
+          "day": "2026-07-10",
+          "kind": "개인전",
+          "division": "라지볼 아리울부",
+          "eligibility": "30~54세 · 전국 오픈",
+          "startTime": "09:00",
+          "capacity": "3개부 합계 250명"
+        },
+        {
+          "day": "2026-07-10",
+          "kind": "복식",
+          "division": "라지볼 군산부 개인복식",
+          "eligibility": "50세 이상 · 전북·광주전남 초청",
+          "startTime": "09:00",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-07-10",
+          "kind": "복식",
+          "division": "어르신부 (혼성 복식)",
+          "eligibility": "군산시",
+          "startTime": "09:00",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-07-10",
+          "kind": "단체전",
+          "division": "라지볼 단체전 (새만금·진포·아리울·군산부)",
+          "eligibility": "2인 단체 (복단단) · 군산부는 3복식",
+          "startTime": "13:00",
+          "capacity": "합계 125팀"
+        },
+        {
+          "day": "2026-07-11",
+          "kind": "개인전",
+          "division": "혼성 희망부",
+          "eligibility": "전북권 · 핌플·이질러버 불가",
+          "startTime": "08:00",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-07-11",
+          "kind": "개인전",
+          "division": "혼성 선수~3부",
+          "eligibility": "전국 오픈",
+          "startTime": "09:00",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-07-11",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "남자 4~5부, 여자 1~2부 · 전북권",
+          "startTime": "09:00",
+          "capacity": "200명"
+        },
+        {
+          "day": "2026-07-11",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3인 단체 (3단식)",
+          "startTime": "13:00",
+          "capacity": "100팀"
+        },
+        {
+          "day": "2026-07-11",
+          "kind": "단체전",
+          "division": "혼성 선수~3부",
+          "eligibility": "3인 단체 · 연합 가능",
+          "startTime": "13:00",
+          "capacity": "130팀"
+        },
+        {
+          "day": "2026-07-11",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3인 단체 · 연합 불가",
+          "startTime": "14:00",
+          "capacity": "130팀"
+        },
+        {
+          "day": "2026-07-12",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:00",
+          "capacity": "200명"
+        },
+        {
+          "day": "2026-07-12",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "전북권",
+          "startTime": "09:00",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-07-12",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "10:00",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-07-12",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3인 단체 · 연합 불가",
+          "startTime": "13:00",
+          "capacity": "130팀"
+        },
+        {
+          "day": "2026-07-12",
+          "kind": "단체전",
+          "division": "여자 3~6부",
+          "eligibility": "3인 단체 · 연합 불가",
+          "startTime": "13:00",
+          "capacity": "130팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "판젠동 ZLC 라켓 1자루",
+          "second": "판젠동 ALC 라켓 1자루",
+          "third": "테너지05 러버 1장"
+        },
+        {
+          "kind": "단체전",
+          "first": "판젠동 ZLC 라켓 3자루",
+          "second": "판젠동 ALC 라켓 3자루",
+          "third": "테너지05 러버 3장"
+        },
+        {
+          "kind": "라지볼",
+          "first": "프라우드44 러버",
+          "second": "라지스톰 스핀 러버",
+          "third": "라지44 DX 러버"
+        }
+      ],
+      "prizeNote": "상금 대신 상품 시상 · 참가 기념 티셔츠 (개인전·단체전 2종목 참가자, 선착순)",
+      "lunch": {
+        "provided": false,
+        "note": "중식 미제공 · 아이스크림·생수 제공"
+      },
+      "ball": "버터플라이 R40+ (라지볼 K44+)",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "복식·2인 단체전",
+          "amount": "30,000원"
+        },
+        {
+          "kind": "3인 단체전",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 6.29 (월) 18:30부터 부수별 접수 · 마감·입금 7.5",
+      "notes": [
+        "7.10 (금)은 라지볼·어르신부",
+        "주차는 인근 군산예술의전당 주차장 이용",
+        "총 200만 원 이상 경품 추첨"
+      ]
+    }
   },
   {
-    "id": "jbtta-1734",
+    "id": "jbtta-2026-1734",
     "title": "제12회 무주 반딧불이배 전국 오픈 탁구대회",
     "eventStartDate": "2026-07-18",
     "eventEndDate": "2026-07-19",
     "registrationStartDate": "2026-07-06",
     "registrationEndDate": "2026-07-10",
-    "venue": "무주국민체육센터, 군민탁구장",
+    "venue": "무주국민체육센터 · 군민탁구장",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1734&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1734",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:42.858Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1734-file-0",
-        "fileName": "요강.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1734/attachment-01-요강.hwp",
-        "publicUrl": "/jbtta/2026/1734/attachment-01-%EC%9A%94%EA%B0%95.hwp",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1465",
-    "title": "제11회 완주군수배 탁구대회 대회",
-    "eventStartDate": "2026-08-29",
-    "eventEndDate": "2026-08-30",
-    "registrationStartDate": "2026-08-18",
-    "registrationEndDate": "2026-08-20",
-    "venue": "우석대학교 체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1465&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:45.900Z",
-    "files": [
+        "id": "1734-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-01.webp",
+        "sortOrder": 1
+      },
       {
-        "id": "jbtta-1465-file-0",
-        "fileName": "탁구대회요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1465/attachment-01-탁구대회요강.pdf",
-        "publicUrl": "/jbtta/2026/1465/attachment-01-%ED%83%81%EA%B5%AC%EB%8C%80%ED%9A%8C%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
-      }
-    ]
-  },
-  {
-    "id": "jbtta-1486",
-    "title": "제11회 완주군수배 탁구대회 분실물(라켓) 습득안내",
-    "eventStartDate": "2026-08-29",
-    "eventEndDate": "2026-08-30",
-    "registrationStartDate": "2026-08-18",
-    "registrationEndDate": "2026-08-20",
-    "venue": "우석대학교 체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1486&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:41.872Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1604",
-    "title": "제12회 완주군수배 탁구대회 대회",
-    "eventStartDate": "2026-08-29",
-    "eventEndDate": "2026-08-30",
-    "registrationStartDate": "2026-08-18",
-    "registrationEndDate": "2026-08-20",
-    "venue": "우석대학교 체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1604&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:11.860Z",
-    "files": [
+        "id": "1734-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-02.webp",
+        "sortOrder": 2
+      },
       {
-        "id": "jbtta-1604-file-0",
-        "fileName": "탁구대회요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1604/attachment-01-탁구대회요강.pdf",
-        "publicUrl": "/jbtta/2026/1604/attachment-01-%ED%83%81%EA%B5%AC%EB%8C%80%ED%9A%8C%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
+        "id": "1734-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1734-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1734-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1734-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-06.webp",
+        "sortOrder": 6
+      },
+      {
+        "id": "1734-7",
+        "fileName": "요강 7",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-07.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-07.webp",
+        "sortOrder": 7
+      },
+      {
+        "id": "1734-8",
+        "fileName": "요강 8",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1734/yogang-08.webp",
+        "publicUrl": "/jbtta/2026/1734/yogang-08.webp",
+        "sortOrder": 8
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "7.18 (토) 오전 11시",
+      "events": [
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북 등록자",
+          "startTime": "08:30",
+          "capacity": "60명",
+          "place": "보조경기장"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "남4~5부, 여1부 · 전북권",
+          "startTime": "09:10",
+          "capacity": "90명"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "전국 오픈",
+          "startTime": "09:50",
+          "capacity": "60명"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "전북권",
+          "startTime": "09:50",
+          "capacity": "72명"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "전북 등록자",
+          "startTime": "10:00",
+          "capacity": "48명",
+          "place": "보조경기장"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "10:30",
+          "capacity": "72명"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3인 단체",
+          "startTime": "13:00",
+          "capacity": "24팀",
+          "place": "보조경기장"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3인 단체",
+          "startTime": "15:00",
+          "capacity": "40팀"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3인 단체",
+          "startTime": "15:00",
+          "capacity": "30팀"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "단체전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "3인 단체 · 도내 연합 가능 (Ace 1명)",
+          "startTime": "15:00",
+          "capacity": "20팀"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "단체전",
+          "division": "여자 2~4부",
+          "eligibility": "3인 단체",
+          "startTime": "15:00",
+          "capacity": "20팀"
+        },
+        {
+          "day": "2026-07-18",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "3인 단체",
+          "startTime": "15:00",
+          "capacity": "24팀"
+        },
+        {
+          "day": "2026-07-19",
+          "kind": "단체전",
+          "division": "혼성 4인 단체전",
+          "eligibility": "합 18부 이상 · 여자 1명 필수 · 연합 가능 · 승급 없음",
+          "startTime": "08:30",
+          "capacity": "64팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "25만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전 (혼성4~5부·남자6~7부)",
+          "first": "50만 원",
+          "second": "40만 원",
+          "third": "30만 원"
+        },
+        {
+          "kind": "단체전 (그 외)",
+          "first": "40만 원",
+          "second": "30만 원",
+          "third": "20만 원"
+        },
+        {
+          "kind": "혼성 4인 단체전",
+          "first": "70만 원",
+          "second": "50만 원",
+          "third": "40만 원"
+        }
+      ],
+      "prizeNote": "상금+무주 특산물 포함 금액 · 적정팀 미달 시 감액 · 남자 6~7부 개인전은 8강까지 시상",
+      "lunch": {
+        "provided": true,
+        "note": "무주사랑상품권(1만 원)으로 관내 식당 이용 · 별도 점심시간 없음"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "3인 단체전",
+          "amount": "45,000원"
+        },
+        {
+          "kind": "혼성 4인 단체전",
+          "amount": "60,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 4인 단체 7.6 (월) 20시, 그 외 7.7 (화) 20시부터 · 마감 7.10 18시",
+      "notes": [
+        "아이스크림 무제한 제공 · 참가 기념품 없음",
+        "15% 이내 무주 동호인 우선 접수",
+        "최다 참가 클럽상 (무주사랑상품권)"
+      ]
+    }
   },
   {
-    "id": "jbtta-1640",
-    "title": "제12회 완주군수배 탁구대회 분실물(신발) 습득 안내",
-    "eventStartDate": "2026-08-29",
-    "eventEndDate": "2026-08-30",
-    "registrationStartDate": "2026-08-18",
-    "registrationEndDate": "2026-08-20",
-    "venue": "우석대학교 체육관",
-    "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1640&page=2",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:08.315Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1744",
+    "id": "jbtta-2026-1744",
     "title": "제13회 완주군수배 탁구대회",
     "eventStartDate": "2026-08-29",
     "eventEndDate": "2026-08-30",
     "registrationStartDate": "2026-08-18",
     "registrationEndDate": "2026-08-20",
-    "venue": "우석대학교 체육관",
+    "venue": "우석대학교 체육관 (완주 삼례)",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1744&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1744",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:37.456Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1744-file-0",
-        "fileName": "탁구대회요강제출.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1744/attachment-01-탁구대회요강제출.pdf",
-        "publicUrl": "/jbtta/2026/1744/attachment-01-%ED%83%81%EA%B5%AC%EB%8C%80%ED%9A%8C%EC%9A%94%EA%B0%95%EC%A0%9C%EC%B6%9C.pdf",
-        "sortOrder": 100
+        "id": "1744-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1744/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1744/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1744-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1744/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1744/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1744-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1744/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1744/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1744-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1744/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1744/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1744-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1744/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1744/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1744-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1744/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1744/yogang-06.webp",
+        "sortOrder": 6
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "8.29 (토) 13시",
+      "events": [
+        {
+          "day": "2026-08-29",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "startTime": "08:30",
+          "capacity": "80명"
+        },
+        {
+          "day": "2026-08-29",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "startTime": "09:00",
+          "capacity": "60명"
+        },
+        {
+          "day": "2026-08-29",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "도·시군협회 희망부 등록",
+          "startTime": "10:00",
+          "capacity": "70명"
+        },
+        {
+          "day": "2026-08-29",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "도·시군협회 희망부 등록",
+          "startTime": "10:00",
+          "capacity": "50명"
+        },
+        {
+          "day": "2026-08-29",
+          "kind": "단체전",
+          "division": "여자 2~6부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "14:30",
+          "capacity": "32팀"
+        },
+        {
+          "day": "2026-08-29",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식 · 남녀 핸디 3점",
+          "startTime": "15:00",
+          "capacity": "32팀"
+        },
+        {
+          "day": "2026-08-30",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "startTime": "08:30",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-08-30",
+          "kind": "개인전",
+          "division": "남자 4~5부",
+          "startTime": "09:30",
+          "capacity": "70명"
+        },
+        {
+          "day": "2026-08-30",
+          "kind": "단체전",
+          "division": "남자 4~7부",
+          "eligibility": "3단식 · 연합 불가 (4~5부·6~7부 통합)",
+          "startTime": "14:00",
+          "capacity": "50팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "10만 원",
+          "third": "5만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        }
+      ],
+      "prizeNote": null,
+      "lunch": {
+        "provided": false,
+        "note": "중식 제공 없음"
+      },
+      "ball": "엑시옴 브라보 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "30,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 8.18 (화) 20시부터 부수별 접수 · 수정·입금 마감 8.22 17시",
+      "notes": [
+        "도내 대회 (전북 등록 동호인만)",
+        "탁구대 24대 · 인원 선착순 제한",
+        "우석대 외벽공사로 주차 제한 구역 있음"
+      ]
+    }
   },
   {
-    "id": "jbtta-1590",
-    "title": "제23회 정읍시장배 전국 오픈 탁구대회",
+    "id": "jbtta-2026-1747",
+    "title": "제24회 정읍시장배 전국 오픈 탁구대회",
     "eventStartDate": "2026-09-19",
-    "eventEndDate": null,
-    "registrationStartDate": "2026-09-01",
+    "eventEndDate": "2026-09-20",
+    "registrationStartDate": "2026-09-08",
     "registrationEndDate": "2026-09-10",
-    "venue": "전북특별자치도내 탁구장안내",
+    "venue": "정읍 국민체육센터 (정읍체육공원 내)",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1590&page=2",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1747",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:14.967Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1590-file-0",
-        "fileName": "전국오픈탁구대회요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1590/attachment-01-전국오픈탁구대회요강.pdf",
-        "publicUrl": "/jbtta/2026/1590/attachment-01-%EC%A0%84%EA%B5%AD%EC%98%A4%ED%94%88%ED%83%81%EA%B5%AC%EB%8C%80%ED%9A%8C%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
+        "id": "1747-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1747/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1747/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1747-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1747/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1747/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1747-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1747/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1747/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1747-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1747/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1747/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1747-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1747/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1747/yogang-05.webp",
+        "sortOrder": 5
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "9.19 (토) 오전 10시 (경품 추첨)",
+      "events": [
+        {
+          "day": "2026-09-19",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "도내 남4(여1)~남5부",
+          "startTime": "08:30",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-09-19",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "도내",
+          "startTime": "10:00",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-09-19",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "도내",
+          "startTime": "11:00",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-09-19",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3단식 · 도내 연합 불가",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-09-19",
+          "kind": "단체전",
+          "division": "여자 2~4부",
+          "eligibility": "3단식",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-09-19",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "3단식",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "도내",
+          "startTime": "08:30",
+          "capacity": "150명"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "도내",
+          "startTime": "10:00",
+          "capacity": "80명"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "도내",
+          "startTime": "10:00",
+          "capacity": "60명"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "개인전",
+          "division": "혼성 선수~3부",
+          "eligibility": "오픈",
+          "startTime": "11:30",
+          "capacity": "40명"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "단체전",
+          "division": "혼성 선수~3부",
+          "eligibility": "3단식 · 전북 연합 가능 (선수부 1명·1부 1명)",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-09-20",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식 · 남녀 핸디 3점",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "10만 원",
+          "third": "5만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        }
+      ],
+      "prizeNote": "단체전 15팀 이하면 20·15·10만 원 · 단체전 팀 수 제한 없음",
+      "lunch": {
+        "provided": false,
+        "note": "점심 제공 안 함 (점심시간 없이 진행) · 영양찰떡 간식 제공"
+      },
+      "ball": "엑시옴 브라보 플러스",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "슈퍼스타탁구(superstar.kr) · 9.8 (화)~9.9 (수) 19시부터 부수별 접수 · 수정 9.11",
+      "notes": [
+        "체육관 개방 07:30",
+        "참가 기념품 귀리선식 500g",
+        "15% 이내 정읍 동호인 우선 접수"
+      ]
+    }
   },
   {
-    "id": "jbtta-1760",
-    "title": "2026년 제2회 유남규배 전국오픈 동호인 탁구대회",
+    "id": "jbtta-2026-1753",
+    "title": "제6회 임실N치즈배 전국 동호인 탁구대회",
+    "eventStartDate": "2026-10-03",
+    "eventEndDate": "2026-10-04",
+    "registrationStartDate": "2026-09-21",
+    "registrationEndDate": "2026-09-22",
+    "venue": "임실군민회관",
+    "status": "종료",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1753",
+    "visibility": "public",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [
+      {
+        "id": "1753-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1753/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1753/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1753-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1753/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1753/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1753-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1753/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1753/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1753-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1753/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1753/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1753-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1753/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1753/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1753-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1753/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1753/yogang-06.webp",
+        "sortOrder": 6
+      }
+    ],
+    "details": {
+      "openingCeremony": "10.3 (토) 오전 11시",
+      "events": [
+        {
+          "day": "2026-10-03",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "도내 남자 희망부",
+          "startTime": "08:15",
+          "capacity": "54명"
+        },
+        {
+          "day": "2026-10-03",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "도내 여자 희망부",
+          "startTime": "09:00",
+          "capacity": "54명"
+        },
+        {
+          "day": "2026-10-03",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "도내 남자 4~5부, 여자 1·2부",
+          "startTime": "10:00",
+          "capacity": "100명"
+        },
+        {
+          "day": "2026-10-03",
+          "kind": "개인전",
+          "division": "혼성 선수~4부",
+          "eligibility": "오픈 · 남자 선수~4부, 여자 1부",
+          "startTime": "12:00",
+          "capacity": "40명"
+        },
+        {
+          "day": "2026-10-03",
+          "kind": "단체전",
+          "division": "남녀 희망부",
+          "eligibility": "남녀 희망부",
+          "startTime": "14:00",
+          "capacity": "24팀"
+        },
+        {
+          "day": "2026-10-03",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "남자 4~5부, 여자 1·2부",
+          "startTime": "15:00",
+          "capacity": "24팀"
+        },
+        {
+          "day": "2026-10-03",
+          "kind": "단체전",
+          "division": "혼성 선수~4부",
+          "eligibility": "남자 선수~4부, 여자 1부",
+          "startTime": "16:00",
+          "capacity": "20팀"
+        },
+        {
+          "day": "2026-10-04",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "도내 남자 6~7부",
+          "startTime": "08:15",
+          "capacity": "108명"
+        },
+        {
+          "day": "2026-10-04",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "도내 여자 5~6부",
+          "startTime": "10:30",
+          "capacity": "72명"
+        },
+        {
+          "day": "2026-10-04",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "도내 여자 3~4부",
+          "startTime": "11:00",
+          "capacity": "54명"
+        },
+        {
+          "day": "2026-10-04",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "남자 6~7부",
+          "startTime": "13:00",
+          "capacity": "32팀"
+        },
+        {
+          "day": "2026-10-04",
+          "kind": "단체전",
+          "division": "여자 3~6부",
+          "eligibility": "여자 3~6부",
+          "startTime": "14:00",
+          "capacity": "40팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "10만 원",
+          "third": "5만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "40만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        }
+      ],
+      "prizeNote": "단체전 15팀 미만이면 우승 30만 원",
+      "lunch": {
+        "provided": false,
+        "note": "점심시간 없이 경기 연속 진행 (수시로 간식·식사)"
+      },
+      "ball": "버터플라이 R40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "슈퍼스타탁구(superstar.kr)에서 부수별 시간대 접수 · 수정 9.23~24",
+      "notes": [
+        "희망부는 평면 러버만 사용 (핌플 불가)",
+        "전북 외 선수는 1부수 상향 출전"
+      ]
+    }
+  },
+  {
+    "id": "jbtta-2026-1760",
+    "title": "제2회 유남규배 전국오픈 동호인 및 유소년 탁구대회",
     "eventStartDate": "2026-10-10",
     "eventEndDate": "2026-10-11",
     "registrationStartDate": "2026-09-28",
     "registrationEndDate": "2026-09-30",
     "venue": "전주화산체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1760&page=1",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1760",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:33.719Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1760-file-0",
-        "fileName": "요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1760/attachment-01-요강.pdf",
-        "publicUrl": "/jbtta/2026/1760/attachment-01-%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
+        "id": "1760-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1760-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1760-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1760-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1760-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1760-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-06.webp",
+        "sortOrder": 6
+      },
+      {
+        "id": "1760-7",
+        "fileName": "요강 7",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1760/yogang-07.webp",
+        "publicUrl": "/jbtta/2026/1760/yogang-07.webp",
+        "sortOrder": 7
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": null,
+      "events": [
+        {
+          "day": "2026-10-10",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북 등록",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-10",
+          "kind": "개인전",
+          "division": "여자 1~2부",
+          "eligibility": "전국 오픈",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-10",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "전북 등록",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-10",
+          "kind": "개인전",
+          "division": "유소년 9세·12세 이하 (남·여)",
+          "eligibility": "도내 초등학생 · 참가비 없음",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-10",
+          "kind": "개인전",
+          "division": "혼성 선수~3부",
+          "eligibility": "전국 오픈 (3부는 도내만)",
+          "startTime": "11:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-10",
+          "kind": "단체전",
+          "division": "혼성 선수~3부",
+          "eligibility": "3단식 · 전국 오픈 · 연합 가능",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-10",
+          "kind": "단체전",
+          "division": "여자 1~6부",
+          "eligibility": "4단 1복식 · 여자1부 1명까지",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-11",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북 시·군 희망부 등록",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-11",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "전북 시·군 희망부 등록",
+          "startTime": "08:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-11",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북 등록",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-11",
+          "kind": "개인전",
+          "division": "남자 3~5부",
+          "eligibility": "전북 등록",
+          "startTime": "11:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-11",
+          "kind": "단체전",
+          "division": "남자 3~7부",
+          "eligibility": "4단 1복식 · 남자3부 1명까지",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-11",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "first": "90만 원",
+          "second": "40만 원",
+          "third": "20만 원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "first": "40만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        }
+      ],
+      "prizeNote": "참가 인원에 따라 조정될 수 있음 · 유소년부는 상품·상장",
+      "lunch": {
+        "provided": true,
+        "note": "식사 대용 버거 제공"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "45,000원"
+        },
+        {
+          "kind": "단체전 (4인)",
+          "amount": "60,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 9.28 (월) 20시 ~ 9.30 (수) 22시 · 부수확인·선수변경 10.4 17시까지",
+      "notes": [
+        "참가 인원 제한 없음",
+        "개인전 벤치 조언 불가",
+        "화산체육관 주차 유료 (1일 1,000원)"
+      ]
+    }
   },
   {
-    "id": "jbtta-1605",
-    "title": "제1회 유남규배 전국오픈 동호인 탁구대회",
-    "eventStartDate": "2026-10-10",
-    "eventEndDate": "2026-10-11",
-    "registrationStartDate": "2026-09-28",
-    "registrationEndDate": "2026-09-30",
-    "venue": "전주화산체육관",
+    "id": "jbtta-2026-1759",
+    "title": "제24회 의암주논개배 전국오픈 탁구대회",
+    "eventStartDate": "2026-10-17",
+    "eventEndDate": "2026-10-18",
+    "registrationStartDate": "2026-10-05",
+    "registrationEndDate": "2026-10-11",
+    "venue": "장수군 종합실내체육관",
     "status": "종료",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1605&page=2",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1759",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:10.298Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1605-file-0",
-        "fileName": "요강.pdf",
-        "fileType": "pdf",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1605/attachment-01-요강.pdf",
-        "publicUrl": "/jbtta/2026/1605/attachment-01-%EC%9A%94%EA%B0%95.pdf",
-        "sortOrder": 100
+        "id": "1759-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1759/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1759/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1759-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1759/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1759/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1759-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1759/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1759/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1759-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1759/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1759/yogang-04.webp",
+        "sortOrder": 4
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "10.17 (토) 11:00 (행운권 추첨)",
+      "events": [
+        {
+          "day": "2026-10-17",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "도내",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-17",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "도내 남4·5부, 여1·2부",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-17",
+          "kind": "개인전",
+          "division": "혼성 선수~4부",
+          "eligibility": "전국 · 도외 1부수 상향",
+          "startTime": "11:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-17",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "13:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-17",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "13:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-17",
+          "kind": "단체전",
+          "division": "혼성 선수~4부",
+          "eligibility": "3단식 · 도내 연합 가능 (선수 1명)",
+          "startTime": "13:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-18",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "도내",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-18",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "도내",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-18",
+          "kind": "개인전",
+          "division": "혼성 희망부",
+          "eligibility": "도내 · 남녀 핸디 3점",
+          "startTime": "10:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-18",
+          "kind": "단체전",
+          "division": "여자 2~4부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "13:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-18",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "13:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-10-18",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3단식 · 연합 불가",
+          "startTime": "13:30",
+          "capacity": "제한 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "30만 원 + 사과 1박스",
+          "second": "20만 원 + 사과 1박스",
+          "third": "10만 원 + 사과 1박스"
+        },
+        {
+          "kind": "단체전",
+          "first": "40만 원 + 사과 3박스",
+          "second": "30만 원 + 사과 3박스",
+          "third": "15만 원 + 사과 3박스"
+        }
+      ],
+      "prizeNote": "단체전 20팀(선~4부 15팀) 이하면 30·15·10만 원 · 개인 150명 이상이면 8강 시상",
+      "lunch": {
+        "provided": true,
+        "note": "중식 제공 (본선 8강까지 진행 후)"
+      },
+      "ball": "버터플라이 R40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "슈퍼스타탁구(superstar.kr) · 10.5~7 접수, 10.11 21시까지 연장 · 인원 제한 없음",
+      "notes": [
+        "단체전은 13:30부터 종목별 순차 시작",
+        "해당 종목 8:50 입장",
+        "200만 원 상당 경품 추첨",
+        "체육관 내 화기 사용 금지"
+      ]
+    }
   },
   {
-    "id": "jbtta-1771",
-    "title": "10.19 제18회 김제시 새만금 지평선배 탁구대회",
+    "id": "jbtta-2026-1771",
+    "title": "제18회 김제시 새만금지평선배 탁구대회",
     "eventStartDate": "2026-11-14",
     "eventEndDate": "2026-11-15",
     "registrationStartDate": "2026-11-02",
-    "registrationEndDate": "2026-11-06",
+    "registrationEndDate": "2026-11-04",
     "venue": "김제시 실내체육관",
-    "status": "예정",
+    "status": "종료",
     "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1771",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:20:30.930Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1521",
-    "title": "제16회 김제시 새만금 지평선배 탁구대회 점심안내",
-    "eventStartDate": "2026-11-14",
-    "eventEndDate": "2026-11-15",
-    "registrationStartDate": "2026-11-02",
-    "registrationEndDate": "2026-11-06",
-    "venue": "김제시 실내체육관",
-    "status": "예정",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1521&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:35.593Z",
-    "files": []
-  },
-  {
-    "id": "jbtta-1506",
-    "title": "제16회 김제시 새만금지평선배 탁구대회",
-    "eventStartDate": "2026-11-14",
-    "eventEndDate": "2026-11-15",
-    "registrationStartDate": "2026-11-02",
-    "registrationEndDate": "2026-11-06",
-    "venue": "김제시 실내체육관",
-    "status": "예정",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1506&page=3",
-    "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:38.365Z",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
     "files": [
       {
-        "id": "jbtta-1506-file-0",
-        "fileName": "요강.hwp",
-        "fileType": "hwp",
-        "mimeType": "text/html",
-        "fileKind": "attachment",
-        "storagePath": "public/jbtta/2026/1506/attachment-01-요강.hwp",
-        "publicUrl": "/jbtta/2026/1506/attachment-01-%EC%9A%94%EA%B0%95.hwp",
-        "sortOrder": 100
+        "id": "1771-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1771/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1771/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1771-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1771/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1771/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1771-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1771/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1771/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1771-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1771/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1771/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1771-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1771/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1771/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1771-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1771/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1771/yogang-06.webp",
+        "sortOrder": 6
       }
-    ]
+    ],
+    "details": {
+      "openingCeremony": "11.14 (토) 오전 10시 30분",
+      "events": [
+        {
+          "day": "2026-11-14",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-14",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "전북권 · 남자 4·5부, 여자 1·2부",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-14",
+          "kind": "개인전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "전국 오픈 · Ace(남녀) ~ 남자 3부",
+          "startTime": "11:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-14",
+          "kind": "단체전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "전국 오픈 · 3인 · 연합 가능(Ace 1명만)",
+          "startTime": "15:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-14",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "전북권 · 3인",
+          "startTime": "15:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-14",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권 · 3인",
+          "startTime": "15:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-15",
+          "kind": "개인전",
+          "division": "남자 희망부",
+          "eligibility": "전북 등록 희망부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-15",
+          "kind": "개인전",
+          "division": "여자 희망부",
+          "eligibility": "전북 등록 희망부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-15",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "09:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-15",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "전북권",
+          "startTime": "10:30",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-15",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "전북권 · 3인 · 남녀 핸디 3점",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-15",
+          "kind": "단체전",
+          "division": "여자 3~6부",
+          "eligibility": "전북권 · 3인",
+          "startTime": "14:00",
+          "capacity": "제한 없음"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "15만 원"
+        }
+      ],
+      "prizeNote": "협회 공지(11월): 혼성 4~5부·남자 6~7부·여자 3~6부 단체전 상금 상향 예정 (금액 미공개) · 혼성 4~5부·남자 6~7부 개인전은 8강까지 상금 · 200만 원 상당 경품 추첨",
+      "lunch": {
+        "provided": false,
+        "note": "중식 제공하지 않음 · 참가자 전원 기념품"
+      },
+      "ball": "엑시옴 ABS 브라보 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전 (3인)",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 11.2 (월) 20시부터 부수별 시간대 접수 ~ 11.4 (수) 22시 · 수정 11.6 (금) 22시까지",
+      "notes": [
+        "체육관 개방 07:30",
+        "혼성 4~5부·남자 6~7부 예선은 3세트로 변경 (협회 공지)",
+        "희망부는 평면 러버만 사용 (핌플 불가)",
+        "전북 외 선수는 1부수 상향 신청",
+        "참가 인원 제한 없음"
+      ]
+    }
   },
   {
-    "id": "jbtta-1514",
-    "title": "제16회 김제시 새만금지평선배 탁구대회 관련 대기자 추가인정의건",
-    "eventStartDate": "2026-11-14",
-    "eventEndDate": "2026-11-15",
-    "registrationStartDate": "2026-11-02",
-    "registrationEndDate": "2026-11-06",
-    "venue": "김제시 실내체육관",
-    "status": "예정",
-    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1514&page=3",
+    "id": "jbtta-2026-1774",
+    "title": "2026 제1회 사랑나눔 동호인 탁구대회",
+    "eventStartDate": "2026-11-28",
+    "eventEndDate": "2026-11-29",
+    "registrationStartDate": "2026-11-16",
+    "registrationEndDate": "2026-11-20",
+    "venue": "전주 화산체육관",
+    "status": "종료",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1774",
     "visibility": "public",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "updatedAt": "2026-10-23T08:21:36.730Z",
-    "files": []
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [
+      {
+        "id": "1774-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1774/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1774/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1774-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1774/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1774/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1774-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1774/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1774/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1774-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1774/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1774/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1774-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1774/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1774/yogang-05.webp",
+        "sortOrder": 5
+      }
+    ],
+    "details": {
+      "openingCeremony": null,
+      "events": [
+        {
+          "day": "2026-11-28",
+          "kind": "개인전",
+          "division": "혼성 1~5부",
+          "eligibility": "전주시 등록 · 남자 1~5부, 여자 1~2부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-28",
+          "kind": "개인전",
+          "division": "혼성 5~8부",
+          "eligibility": "전주시 등록 · 남자 5~8부, 여자 2~5부",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-28",
+          "kind": "개인전",
+          "division": "여자 3~7부",
+          "eligibility": "전주시 등록",
+          "startTime": "09:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-28",
+          "kind": "단체전",
+          "division": "혼성 1~5부",
+          "eligibility": "3인 · 전주시 등록 클럽 · 연합 불가 (1부는 1명만)",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-28",
+          "kind": "단체전",
+          "division": "혼성 5~8부",
+          "eligibility": "3인 · 전주시 등록 클럽 · 연합 불가",
+          "startTime": "13:00",
+          "capacity": "제한 없음"
+        },
+        {
+          "day": "2026-11-29",
+          "kind": "단체전",
+          "division": "혼성 4인 단체전",
+          "eligibility": "전북 등록 선수 · 합부수 18 이상 · 여자 1명 필수 · 연합 가능",
+          "startTime": "08:30",
+          "capacity": "66팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "3인 단체전",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "15만 원"
+        },
+        {
+          "kind": "4인 단체전",
+          "first": "60만 원",
+          "second": "40만 원",
+          "third": "30만 원"
+        }
+      ],
+      "prizeNote": "참가 팀·인원에 따라 조정될 수 있음",
+      "lunch": {
+        "provided": false,
+        "note": "식사 제공 없음 · 경기장 내 음식물 반입 금지 · 출전자 기념품 1점"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "3인 단체전",
+          "amount": "45,000원"
+        },
+        {
+          "kind": "4인 단체전",
+          "amount": "60,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 11.16 (월) 20시 ~ 11.20 (금) 18시 (연장) · 부수확인·선수변경 11.22 18시까지",
+      "notes": [
+        "토요일 경기는 전주시탁구협회 등록 선수·클럽만 참가",
+        "접수 저조로 방식 변경: 개인전 4인 1조 리그(1명 탈락), 단체전 3팀 1조 리그(1팀 탈락)",
+        "여자 3인 단체전은 12팀 미달로 혼성 단체전과 통합 (경기시간 안내 기준)",
+        "종목별 중복 출전 불가"
+      ]
+    }
+  },
+  {
+    "id": "jbtta-2026-1775",
+    "title": "2026년 순창 강천산배 전북권 탁구대회",
+    "eventStartDate": "2026-12-05",
+    "eventEndDate": "2026-12-06",
+    "registrationStartDate": "2026-11-17",
+    "registrationEndDate": "2026-11-20",
+    "venue": "순창국민체육센터 · 순창군 장애인체육관",
+    "status": "마감",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1775",
+    "visibility": "public",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [],
+    "details": {
+      "openingCeremony": null,
+      "events": [
+        {
+          "day": "2026-12-05",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "남자 4부(여자 1부), 남자 5부(여자 2부)",
+          "startTime": "09:00",
+          "capacity": "96명",
+          "place": "장애인체육관"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "개인전",
+          "division": "여자 3~4부",
+          "eligibility": "여자 3·4부",
+          "startTime": "09:00",
+          "capacity": "96명",
+          "place": "장애인체육관"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "남자 6·7부",
+          "startTime": "09:00",
+          "capacity": "108명",
+          "place": "국민체육센터"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "여자 5·6부",
+          "startTime": "09:00",
+          "capacity": "96명",
+          "place": "국민체육센터"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "남자 4부(여자 1부), 남자 5부(여자 2부)",
+          "startTime": "13:00",
+          "capacity": "32팀",
+          "place": "장애인체육관"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "단체전",
+          "division": "여자 3~4부",
+          "eligibility": "여자 3·4부",
+          "startTime": "13:00",
+          "capacity": "32팀",
+          "place": "장애인체육관"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "남자 6·7부",
+          "startTime": "13:00",
+          "capacity": "32팀",
+          "place": "국민체육센터"
+        },
+        {
+          "day": "2026-12-05",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "여자 5·6부",
+          "startTime": "13:00",
+          "capacity": "32팀",
+          "place": "국민체육센터"
+        },
+        {
+          "day": "2026-12-06",
+          "kind": "개인전",
+          "division": "혼성 희망부",
+          "eligibility": "전북 등록 희망부 + 초청 희망부 (남녀 핸디 3점)",
+          "startTime": "09:00",
+          "capacity": "120명",
+          "place": "장애인체육관"
+        },
+        {
+          "day": "2026-12-06",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "남녀 핸디 3점",
+          "startTime": "13:00",
+          "capacity": "40팀",
+          "place": "장애인체육관"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전",
+          "first": "20만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "단체전",
+          "first": "40만 원",
+          "second": "30만 원",
+          "third": "15만 원"
+        }
+      ],
+      "prizeNote": "참가 80% 미만이면 개인 15·10·5만 원, 단체 30·20·10만 원",
+      "lunch": {
+        "provided": false,
+        "note": "점심 제공 없음 · 개인전 참가자 기념품(스포츠 타월)"
+      },
+      "ball": "엑시옴 브라보 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "단체전",
+          "amount": "45,000원"
+        }
+      ],
+      "registrationMethod": "NEWTTPLAY(newttplay.co.kr)에서 부수별 시간대 접수 · 참가비 11.27 12시까지 입금",
+      "notes": [
+        "체육관 개방 08:00",
+        "희망부는 평면 러버만 사용 (핌플 불가)"
+      ]
+    }
+  },
+  {
+    "id": "jbtta-2026-1782",
+    "title": "2026 현정화배 무주 전국오픈 탁구대회",
+    "eventStartDate": "2026-12-12",
+    "eventEndDate": "2026-12-13",
+    "registrationStartDate": "2026-11-24",
+    "registrationEndDate": "2026-11-30",
+    "venue": "무주국민체육센터 · 군민탁구장",
+    "status": "마감",
+    "sourceUrl": "http://jbtta.pingpongkorea.com/bbs/board.php?bo_table=community_09&wr_id=1782",
+    "visibility": "public",
+    "createdAt": "2026-12-03T00:00:00+09:00",
+    "updatedAt": "2026-12-03T00:00:00+09:00",
+    "files": [
+      {
+        "id": "1782-1",
+        "fileName": "요강 1",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-01.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-01.webp",
+        "sortOrder": 1
+      },
+      {
+        "id": "1782-2",
+        "fileName": "요강 2",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-02.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-02.webp",
+        "sortOrder": 2
+      },
+      {
+        "id": "1782-3",
+        "fileName": "요강 3",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-03.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-03.webp",
+        "sortOrder": 3
+      },
+      {
+        "id": "1782-4",
+        "fileName": "요강 4",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-04.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-04.webp",
+        "sortOrder": 4
+      },
+      {
+        "id": "1782-5",
+        "fileName": "요강 5",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-05.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-05.webp",
+        "sortOrder": 5
+      },
+      {
+        "id": "1782-6",
+        "fileName": "요강 6",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-06.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-06.webp",
+        "sortOrder": 6
+      },
+      {
+        "id": "1782-7",
+        "fileName": "요강 7",
+        "fileType": "webp",
+        "mimeType": "image/webp",
+        "fileKind": "guideline_image",
+        "storagePath": "public/jbtta/2026/1782/yogang-07.webp",
+        "publicUrl": "/jbtta/2026/1782/yogang-07.webp",
+        "sortOrder": 7
+      }
+    ],
+    "details": {
+      "openingCeremony": "12.12 (토) 오전 11시 (예정) · 현정화 수석부회장 사인회",
+      "events": [
+        {
+          "day": "2026-12-12",
+          "kind": "개인전",
+          "division": "남자 6~7부",
+          "eligibility": "전북권",
+          "startTime": "08:30",
+          "capacity": "120명"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "개인전",
+          "division": "혼성 희망부",
+          "eligibility": "전북권 · 전북·시군 협회 등록",
+          "startTime": "09:00",
+          "capacity": "48명",
+          "place": "보조경기장"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "개인전",
+          "division": "혼성 4~5부",
+          "eligibility": "충청·호남권 · 남자 4~5부, 여자 1부",
+          "startTime": "09:10",
+          "capacity": "90명"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "개인전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "전국 오픈 · Ace ~ 남자 3부, 여자 Ace",
+          "startTime": "09:50",
+          "capacity": "48명"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "개인전",
+          "division": "여자 2~4부",
+          "eligibility": "충청·호남권",
+          "startTime": "09:50",
+          "capacity": "72명"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "개인전",
+          "division": "여자 5~6부",
+          "eligibility": "전북권",
+          "startTime": "10:30",
+          "capacity": "72명"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "단체전",
+          "division": "혼성 Ace~3부",
+          "eligibility": "3인 · 전국 · 연합 가능(Ace 1명)",
+          "startTime": "15:00",
+          "capacity": "16팀"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "단체전",
+          "division": "혼성 4~5부",
+          "eligibility": "3인 · 충청·호남권",
+          "startTime": "15:00",
+          "capacity": "30팀"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "단체전",
+          "division": "남자 6~7부",
+          "eligibility": "3인 · 전북권",
+          "startTime": "15:00",
+          "capacity": "40팀"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "단체전",
+          "division": "여자 2~4부",
+          "eligibility": "3인 · 충청·호남권",
+          "startTime": "15:00",
+          "capacity": "24팀"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "단체전",
+          "division": "여자 5~6부",
+          "eligibility": "3인 · 전북권",
+          "startTime": "15:00",
+          "capacity": "24팀"
+        },
+        {
+          "day": "2026-12-12",
+          "kind": "단체전",
+          "division": "혼성 희망부",
+          "eligibility": "3인 · 전북권 · 남녀 핸디 3점",
+          "startTime": "15:00",
+          "capacity": "16팀"
+        },
+        {
+          "day": "2026-12-13",
+          "kind": "단체전",
+          "division": "혼성 4인 단체전",
+          "eligibility": "전북권·초청팀 · 합부수 18 이상 · 여자 1명 필수 · 연합 가능 · 승급 미적용",
+          "startTime": "09:00",
+          "capacity": "48팀"
+        }
+      ],
+      "prizes": [
+        {
+          "kind": "개인전 (전 부수)",
+          "first": "25만 원",
+          "second": "15만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "3인 단체전",
+          "first": "30만 원",
+          "second": "20만 원",
+          "third": "10만 원"
+        },
+        {
+          "kind": "3인 단체 혼성 4~5부·남자 6~7부",
+          "first": "40만 원",
+          "second": "30만 원",
+          "third": "15만 원"
+        },
+        {
+          "kind": "4인 단체전 (12.13)",
+          "first": "50만 원",
+          "second": "30만 원",
+          "third": "20만 원"
+        }
+      ],
+      "prizeNote": "적정 팀 수 미달 시 감액 (혼성 4~5부·남자 6~7부 단체 30·20·10만, 4인 단체 40·20·15만) · 남자 6~7부 개인전 8강 시상품",
+      "lunch": {
+        "provided": true,
+        "note": "이틀 모두 무주사랑상품권 배분 (관내 식당 이용) · 12일은 따로 점심시간 없음"
+      },
+      "ball": "도닉 ABS 40+",
+      "fees": [
+        {
+          "kind": "개인전",
+          "amount": "15,000원"
+        },
+        {
+          "kind": "3인 단체전",
+          "amount": "45,000원"
+        },
+        {
+          "kind": "4인 단체전",
+          "amount": "60,000원"
+        }
+      ],
+      "registrationMethod": "뉴티티플레이(newttplay.co.kr) · 4인 단체 11.24 (화) 20시, 나머지 11.25 (수) 20시부터 부수별 접수 ~ 11.30 (월) 18시 · 입금 12.1 마감 · 부수확인 12.1~3",
+      "notes": [
+        "정원 초과 시 조기 마감",
+        "중복 출전 불가",
+        "희망부는 평면 러버만 사용 (핌플 불가)",
+        "전북 외 선수는 1부수 상향 출전",
+        "세부 경기 시간은 접수 마감 후 재공지 (변경 가능)"
+      ]
+    }
   }
 ]
