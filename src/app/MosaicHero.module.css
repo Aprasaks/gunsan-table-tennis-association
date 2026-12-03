@@ -1,0 +1,36 @@
+/* 히어로 모자이크에서 누른 칸의 대회 사진을 크게 보여주는 창 */
+.viewer {
+  width: min(1100px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #0b1224;
+  color: #fff;
+  overflow: hidden;
+}
+.viewer::backdrop { background: rgba(3, 7, 18, .82); backdrop-filter: blur(3px); }
+.figure { position: relative; margin: 0; }
+.figure img { display: block; width: 100%; max-height: calc(100vh - 92px); object-fit: contain; background: #000; }
+.figure figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; font-size: 14px; color: rgba(255,255,255,.85); }
+.counter { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.6); }
+.prev, .next, .close {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(5, 11, 31, .55);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+.prev, .next { top: calc(50% - 46px); width: 46px; height: 46px; font-size: 30px; }
+.prev { left: 12px; }
+.next { right: 12px; }
+.close { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 26px; }
+.prev:hover, .next:hover, .close:hover, .prev:focus-visible, .next:focus-visible, .close:focus-visible { background: rgba(229, 56, 59, .9); }
+@media (max-width: 700px) {
+  .viewer { width: calc(100vw - 16px); border-radius: 10px; }
+  .prev, .next { width: 38px; height: 38px; font-size: 24px; }
+}

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createAdminServerSupabase } from '@/lib/supabase/server';
 import { staticTournaments } from '@/lib/staticTournaments';
 import styles from './home.module.css';
+import MosaicHero from './MosaicHero';
 
 export const dynamic = 'force-dynamic';
 
@@ -102,21 +103,13 @@ export default async function Home() {
     <>
       <section className={styles.hero} aria-labelledby="home-title">
         {/* 2026 한마음 탁구대회 사진으로 만든 포토 모자이크 (tools: hanmaum-photos/tools/mosaic.swift) */}
-        <picture className={styles.heroMedia}>
-          <source media="(max-width: 700px)" srcSet="/images/hero-mosaic-mobile.webp" />
-          <img
-            src="/images/hero-mosaic-1440.webp"
-            srcSet="/images/hero-mosaic-1440.webp 1440w, /images/hero-mosaic-2560.webp 2560w"
-            sizes="100vw"
-            alt="2026 군산시 한마음 탁구대회 사진 수백 장을 이어 붙여 만든, 탁구 치는 두 선수의 모자이크 그림"
-            fetchPriority="high"
-          />
-        </picture>
+        <MosaicHero className={styles.heroMedia} />
         <div className="siteShell">
           <div className={styles.heroInner}>
             <span className={styles.heroLabel}>GUNSAN<small>TABLE TENNIS ASSOCIATION</small></span>
             <h1 id="home-title">군산시<span>탁구협회</span></h1>
             <p>2026 한마음 탁구대회의 사진들이 모여<br className={styles.heroDesktopBreak} /> 하나의 그림이 되었습니다.</p>
+            <p className={styles.heroHint}>그림 속 사진을 눌러 보세요</p>
             <div className={styles.heroActions}>
               <Link href="/schedule" className={styles.heroPrimary}>대회일정 확인 <span aria-hidden="true">↗</span></Link>
               <Link href="/members" className={styles.heroSecondary}>회원등록 · 이적 <span aria-hidden="true">↗</span></Link>

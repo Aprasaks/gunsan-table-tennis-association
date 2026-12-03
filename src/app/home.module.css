@@ -77,7 +77,11 @@
   pointer-events: none;
   background: linear-gradient(90deg, rgba(5,11,31,.86) 0%, rgba(5,11,31,.55) 30%, rgba(5,11,31,0) 56%);
 }
-.hero > :global(.siteShell) { position: relative; }
+.hero > :global(.siteShell) { position: relative; pointer-events: none; }
+.heroInner a { pointer-events: auto; }
+.heroMedia { cursor: zoom-in; }
+.heroInner p.heroHint { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.62); }
+.heroHint::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2px; background: #6ad8ff; box-shadow: 0 0 10px #6ad8ff; vertical-align: 1px; }
 .heroInner { max-width: 560px; padding: 72px 0; animation: heroRise 1s 1.4s ease both; }
 @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .heroLabel { display: block; font-size: 15px; font-weight: 600; letter-spacing: .32em; color: rgba(255,255,255,.9); }
