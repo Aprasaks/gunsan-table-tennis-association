@@ -80,8 +80,6 @@
 .hero > :global(.siteShell) { position: relative; pointer-events: none; }
 .heroInner a { pointer-events: auto; }
 .heroMedia { cursor: zoom-in; }
-.heroInner p.heroHint { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.62); }
-.heroHint::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2px; background: #6ad8ff; box-shadow: 0 0 10px #6ad8ff; vertical-align: 1px; }
 .heroInner { max-width: 560px; padding: 72px 0; animation: heroRise 1s 1.4s ease both; }
 @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .heroLabel { display: block; font-size: 15px; font-weight: 600; letter-spacing: .32em; color: rgba(255,255,255,.9); }
@@ -108,7 +106,6 @@
   .heroLabel small::after { width: 60px; }
   .heroInner h1 { margin: 18px 0 14px; font-size: clamp(44px, 13vw, 60px); }
   .heroInner p { font-size: 15px; }
-  .heroDesktopBreak { display: none; }
   .heroActions { gap: 8px; margin-top: 22px; }
   .heroPrimary, .heroSecondary { gap: 10px; min-height: 46px; padding: 10px 14px; font-size: 14px; }
 }
