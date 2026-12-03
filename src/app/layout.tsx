@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SiteNavigation from './SiteNavigation';
 import AuthStatus from './AuthStatus';
+import VisitBeacon from './VisitBeacon';
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
 import './globals.css';
 import './readability.css';
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteNavigation />
 
         <main id="main-content">{children}</main>
+        <VisitBeacon />
 
         <footer className="siteFooter">
           <div className="siteShell footerInner">
