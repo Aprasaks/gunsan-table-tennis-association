@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { canApproveAssociation, canApproveSignup, isAdmin, isAssociationOfficer, isPersonalClub, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
+import { canApproveAds, canApproveAssociation, canApproveSignup, isAdmin, isAssociationOfficer, isPersonalClub, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import type { TransferRequest } from '@/lib/mvpTransfer';
 import styles from './association.module.css';
 import AccountForm from './AccountForm';
+import AdsPanel, { AdRequests } from './AdsPanel';
+import { isShowing, todayKst, type Ad } from '@/lib/ads';
 
 /** 협회에 제출된 동호회 선수등록 명단의 한 줄 */
 type RosterMember = {
@@ -21,7 +23,7 @@ type RosterMember = {
 type Roster = { club: string; submittedAt: string; members: RosterMember[] };
 type Player = RosterMember & { club: string; year: string; division: string };
 
-type View = 'todo' | 'roster' | 'stats' | 'hope' | 'site' | 'transfer' | 'account';
+type View = 'todo' | 'roster' | 'stats' | 'hope' | 'site' | 'transfer' | 'ads' | 'account';
 
 const DIVISIONS = ['Ace', '1부', '2부', '3부', '4부', '5부', '6부', '7부', '희망부'];
 const HOPE = '희망부';
@@ -70,6 +72,7 @@ export default function AssociationPage() {
   const [query, setQuery] = useState('');
   const [transferStatus, setTransferStatus] = useState('');
   const [deciding, setDeciding] = useState('');
+  const [ads, setAds] = useState<Ad[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,6 +94,7 @@ export default function AssociationPage() {
         setRosters(r.rosters ?? []);
         setMembers((m.users ?? []) as MvpUser[]);
         setTransfers(t.requests ?? []);
+        void reloadAds();
       } catch (cause) {
         if (!cancelled) setError(cause instanceof Error ? cause.message : '자료를 불러오지 못했습니다.');
       } finally {
@@ -152,6 +156,9 @@ export default function AssociationPage() {
 
   const canSignup = isAdmin(viewer) || canApproveSignup(viewer);
   const canTransfer = isAdmin(viewer) || canApproveAssociation(viewer);
+  const canAds = isAdmin(viewer) || canApproveAds(viewer);
+  const pendingAds = ads.filter((ad) => ad.status === 'pending');
+  const liveAds = ads.filter((ad) => isShowing(ad, todayKst()));
 
   function go(next: View) {
     setView(next);
@@ -164,6 +171,11 @@ export default function AssociationPage() {
     setClub(nextClub);
     setDivision(nextDivision);
     go('roster');
+  }
+
+  async function reloadAds() {
+    const response = await fetch('/api/ads/manage', { cache: 'no-store' }).catch(() => null);
+    if (response?.ok) setAds(((await response.json()).ads ?? []) as Ad[]);
   }
 
   async function reloadMembers() {
@@ -220,7 +232,8 @@ export default function AssociationPage() {
   if (!loaded) return <div className="siteShell pageContent">불러오는 중입니다.</div>;
   if (!viewer) return <div className="siteShell pageContent">{error || '협회 임원만 볼 수 있습니다.'}</div>;
 
-  const todoCount = (canSignup ? pendingSignups.length + positionRequests.length : 0) + (canTransfer ? pendingAdmin.length : 0);
+  const todoCount = (canSignup ? pendingSignups.length + positionRequests.length : 0) + (canTransfer ? pendingAdmin.length : 0) +
+    (canAds ? pendingAds.length : 0);
   const menu: Array<{ key: View; label: string; count?: number; show?: boolean }> = [
     { key: 'todo', label: '처리할 일', count: todoCount },
     { key: 'roster', label: '선수등록 명단', count: yearPlayers.length },
@@ -228,6 +241,7 @@ export default function AssociationPage() {
     { key: 'hope', label: '희망부', count: hopePlayers.length },
     { key: 'site', label: '홈페이지 회원', count: siteMembers.length },
     { key: 'transfer', label: '이적 현황', count: transfers.length },
+    { key: 'ads', label: '광고 관리', count: liveAds.length },
     { key: 'account', label: '계정 만들기', show: canSignup },
   ];
 
@@ -326,6 +340,8 @@ export default function AssociationPage() {
                 </table></div>}
               {pendingChair.length > 0 && <p className={styles.sub}>기존 소속 회장이 확인 중인 이적 {pendingChair.length}건은 회장이 승인하면 여기에 나타납니다.</p>}
             </section>
+
+            <AdRequests ads={pendingAds} canDecide={canAds} onChanged={reloadAds} />
 
             <div className={styles.shortcuts}>
               {canSignup && <button type="button" onClick={() => go('account')}>회원 계정 만들어 주기</button>}
@@ -428,6 +444,8 @@ export default function AssociationPage() {
                 </tr>)}</tbody>
               </table></div>}
           </section>}
+
+          {view === 'ads' && <AdsPanel ads={ads} canDecide={canAds} onChanged={reloadAds} />}
 
           {view === 'account' && canSignup && <AccountForm onCreated={reloadMembers} />}
         </div>

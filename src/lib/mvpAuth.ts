@@ -146,6 +146,11 @@ export function canApproveSignup(user: MvpUser | null | undefined) {
   return isAdmin(user) || officerHas(user, 'permSignup');
 }
 
+/** 광고 게재 승인·내리기: 광고비가 걸린 일이라 가입 승인 권한(기본 협회장·총무)과 같게 둔다. */
+export function canApproveAds(user: MvpUser | null | undefined) {
+  return canApproveSignup(user);
+}
+
 /** 공지사항 작성·수정·삭제: 관리자 또는 '공지사항' 권한을 받은 임원 */
 export function canWriteNotice(user: MvpUser | null | undefined) {
   return isAdmin(user) || officerHas(user, 'permNotice');

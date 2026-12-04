@@ -45,7 +45,7 @@ export default function OfficerNotificationsPage() {
   }
   /** 알림 종류별로 실제 처리하는 화면 */
   function workLink(alert: Alert) {
-    if (alert.kind === 'position_request') return '/association';
+    if (alert.kind === 'position_request' || alert.kind === 'ad_request') return '/association';
     if (alert.kind === 'transfer' && alert.title.includes('최종 승인 요청')) return '/members/approvals';
     if (alert.targetUrl && alert.targetUrl.startsWith('/')) return alert.targetUrl;
     return '';

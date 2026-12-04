@@ -1,0 +1,20 @@
+.backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,12,20,.5);animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{width:min(380px,100%);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.35)}
+.media{position:relative;background:#111}
+.media img{display:block;width:100%;max-height:min(68vh,560px);object-fit:contain;background:#111}
+.media a{display:block}
+.tag{position:absolute;top:8px;left:8px;padding:2px 7px;border-radius:3px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700}
+.prev,.next{position:absolute;top:calc(50% - 18px);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.prev{left:8px}.next{right:8px}
+.count{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:1fr auto;border-top:1px solid #e5e5e5}
+.bar button{height:46px;border:0;background:#fff;font:inherit;font-size:14px;color:#4b5963;cursor:pointer;padding:0 16px}
+.bar button:first-child{text-align:left}
+.bar button:last-child{border-left:1px solid #e5e5e5;font-weight:800;color:#243746}
+.bar button:hover{background:#f6f6f5}
+@media (max-width:700px){
+  .backdrop{padding:28px}
+  .card{width:min(320px,100%)}
+  .media img{max-height:56vh}
+}

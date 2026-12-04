@@ -4,6 +4,7 @@ import { staticTournaments } from '@/lib/staticTournaments';
 import { jbttaPostId } from '@/lib/tournaments';
 import styles from './home.module.css';
 import MosaicHero from './MosaicHero';
+import AdPopup from './AdPopup';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site';
 import { Black_Han_Sans } from 'next/font/google';
 
@@ -216,6 +217,7 @@ export default async function Home() {
           </section>
         </div>
       </div>
+      <AdPopup />
     </>
   );
 }

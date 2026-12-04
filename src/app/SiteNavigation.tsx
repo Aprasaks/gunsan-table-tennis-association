@@ -13,6 +13,7 @@ const navigationItems = [
   { href: '/schedule', label: '대회일정' },
   { href: '/board', label: '게시판' },
   { href: '/members', label: '회원등록/이적' },
+  { href: '/ads', label: '광고문의' },
 ] as const;
 
 export default function SiteNavigation() {
