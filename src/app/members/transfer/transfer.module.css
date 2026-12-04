@@ -21,3 +21,4 @@
 .head .secondary{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex-shrink:0}
 .actions .secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .primary:disabled{opacity:.55;cursor:not-allowed}
+.itemActions a.approve{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid #a32835;border-radius:3px;font-size:13px;font-weight:800;text-decoration:none}
