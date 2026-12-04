@@ -90,7 +90,7 @@ export default function AdminPage() {
       {overview && <>
         <div className={styles.stats}>
           {admin && <div className={styles.stat}><span>활동 회원</span><strong>{activeMembers.length}명</strong><small>전체 등록 {overview.members?.length ?? 0}명</small></div>}
-          {admin && <div className={styles.stat}><span>협회 직책 회원</span><strong>{officers.length}명</strong><small>협회장 · 사무국장 · 총무</small></div>}
+          {admin && <div className={styles.stat}><span>협회 직책 회원</span><strong>{officers.length}명</strong><small>협회장 · 총무 · 사무국장 · 운영지원</small></div>}
           {canApprove && <Link href="/members/approvals" className={styles.stat}><span>협회 승인 대기</span><strong>{pendingAdmin.length}건</strong><small>협회 임원진 최종 확인 업무</small></Link>}
           <Link href="/admin/notifications" className={styles.stat}><span>읽지 않은 알림</span><strong>{unreadAlerts}건</strong><small>회원등록 · 이적 · 희망부 알림</small></Link>
           <Link href="/admin/registrations" className={styles.stat}><span>제출 선수등록</span><strong>{overview.rosterCount}건</strong><small>협회에 제출된 구장별 명단</small></Link>

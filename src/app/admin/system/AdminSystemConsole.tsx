@@ -2,13 +2,17 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { ASSOCIATION_TITLES, CLUB_POSITIONS, isPersonalClub, type MvpUser } from '@/lib/mvpAuth';
+import { ASSOCIATION_TITLES, CLUB_POSITIONS, isDefaultApproverTitle, isPersonalClub, SINGLE_ASSOCIATION_TITLES, type MvpUser } from '@/lib/mvpAuth';
 import styles from './system.module.css';
 
-type RoleDraft = { associationTitle: string; position: string };
+type RoleDraft = { associationTitle: string; position: string; approvalGranted: boolean };
 
 function originalRole(user: MvpUser): RoleDraft {
-  return { associationTitle: user.associationTitle ?? '', position: user.position };
+  return { associationTitle: user.associationTitle ?? '', position: user.position, approvalGranted: user.approvalGranted === true };
+}
+
+function canGrantApproval(title: string) {
+  return Boolean(title) && !isDefaultApproverTitle(title);
 }
 
 function nameLabel(user: MvpUser) {
@@ -56,11 +60,17 @@ export default function AdminSystemConsole() {
     );
   }, [clubFilter, members, query]);
 
+  function roleChanged(user: MvpUser, role: RoleDraft) {
+    const original = originalRole(user);
+    return role.associationTitle !== original.associationTitle || role.position !== original.position ||
+      (canGrantApproval(role.associationTitle) && role.approvalGranted !== original.approvalGranted);
+  }
+
   function roleFor(user: MvpUser) {
     return drafts[user.id] ?? originalRole(user);
   }
 
-  function changeRole(user: MvpUser, field: keyof RoleDraft, value: string) {
+  function changeRole<K extends keyof RoleDraft>(user: MvpUser, field: K, value: RoleDraft[K]) {
     setNotice('');
     setError('');
     setDrafts((current) => ({
@@ -71,8 +81,9 @@ export default function AdminSystemConsole() {
 
   async function saveRole(user: MvpUser) {
     const role = roleFor(user);
-    if (role.associationTitle === (user.associationTitle ?? '') && role.position === user.position) return;
-    if (!window.confirm(nameLabel(user) + ' 계정의 직책을 변경하시겠습니까?\n\n협회 직책: ' + (role.associationTitle || '없음') + '\n동호회 직책: ' + role.position)) return;
+    if (!roleChanged(user, role)) return;
+    const approval = !role.associationTitle ? '없음' : isDefaultApproverTitle(role.associationTitle) ? '기본 부여' : role.approvalGranted ? '부여' : '없음';
+    if (!window.confirm(nameLabel(user) + ' 계정의 직책을 변경하시겠습니까?\n\n협회 직책: ' + (role.associationTitle || '없음') + '\n승인 권한: ' + approval + '\n동호회 직책: ' + role.position)) return;
     setSaving(user.id);
     setError('');
     setNotice('');
@@ -84,6 +95,7 @@ export default function AdminSystemConsole() {
           associationTitle: role.associationTitle,
           position: role.position,
           memberStatus: user.memberStatus ?? 'active',
+          approvalGranted: role.approvalGranted,
         }),
       });
       const result = await response.json() as { user?: MvpUser; message?: string };
@@ -121,14 +133,14 @@ export default function AdminSystemConsole() {
         <>
           <div className={styles.stats}>
             <div className={styles.stat}><span>홈페이지 가입 계정</span><strong>{members.length}</strong><small>활동 {active.length}명</small></div>
-            <div className={styles.stat}><span>협회 임원 계정</span><strong>{active.filter((member) => ASSOCIATION_TITLES.some((title) => title === member.associationTitle)).length}</strong><small>협회장 · 사무국장 · 총무</small></div>
+            <div className={styles.stat}><span>협회 임원 계정</span><strong>{active.filter((member) => ASSOCIATION_TITLES.some((title) => title === member.associationTitle)).length}</strong><small>협회장 · 총무 · 사무국장 · 운영지원</small></div>
             <div className={styles.stat}><span>동호회 회장 계정</span><strong>{active.filter((member) => member.position === '회장' && !isPersonalClub(member.club)).length}</strong><small>동호회별 직책 기준</small></div>
             <div className={styles.stat}><span>동호회 총무 계정</span><strong>{active.filter((member) => member.position === '총무' && !isPersonalClub(member.club)).length}</strong><small>동호회별 직책 기준</small></div>
           </div>
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
-              <div><h2>협회 임원 지정 현황</h2><p>협회 직책은 동호회 직책과 별개로 부여합니다.</p></div>
+              <div><h2>협회 임원 지정 현황</h2><p>협회 직책은 동호회 직책과 별개로 부여합니다. 이적 최종 승인 등 승인 업무는 협회장·총무가 기본으로 맡고, 사무국장·운영지원은 아래 표에서 ‘승인 가능’을 켜야 할 수 있습니다.</p></div>
               <a href="#role-management" className={styles.textLink}>직책 지정하기 ↓</a>
             </div>
             <div className={styles.officerRows}>
@@ -137,7 +149,8 @@ export default function AdminSystemConsole() {
                 return (
                   <div className={styles.officerRow} key={title}>
                     <strong>{title}</strong>
-                    <span>{assigned.length ? assigned.map(nameLabel).join(', ') : '미지정'}</span>
+                    <span>{assigned.length ? assigned.map((member) => nameLabel(member) +
+                      (isDefaultApproverTitle(title) || member.approvalGranted ? ' · 승인 권한' : '')).join(', ') : '미지정'}</span>
                   </div>
                 );
               })}
@@ -188,13 +201,13 @@ export default function AdminSystemConsole() {
             </div>
             <div className={styles.tableScroll}>
               <table className={styles.roleTable}>
-                <thead><tr><th>이름</th><th>소속</th><th>상태</th><th>협회 직책</th><th>동호회 직책</th><th>적용</th></tr></thead>
+                <thead><tr><th>이름</th><th>소속</th><th>상태</th><th>협회 직책</th><th>승인 권한</th><th>동호회 직책</th><th>적용</th></tr></thead>
                 <tbody>
                   {filtered.map((member) => {
                     const draft = roleFor(member);
                     const inactive = member.memberStatus === 'withdrawn';
                     const isSaving = saving === member.id;
-                    const changed = draft.associationTitle !== (member.associationTitle ?? '') || draft.position !== member.position;
+                    const changed = roleChanged(member, draft);
                     return (
                       <tr key={member.id}>
                         <td className={styles.primaryCell}>{member.name}<small>{member.phone}</small></td>
@@ -205,8 +218,21 @@ export default function AdminSystemConsole() {
                             disabled={inactive || !!saving}
                             onChange={(event) => changeRole(member, 'associationTitle', event.target.value)}>
                             <option value="">없음</option>
-                            {ASSOCIATION_TITLES.map((title) => <option key={title} value={title}>{title}</option>)}
+                            {ASSOCIATION_TITLES.map((title) => {
+                              const holder = SINGLE_ASSOCIATION_TITLES.some((single) => single === title)
+                                ? active.find((other) => other.id !== member.id && other.associationTitle === title) : undefined;
+                              return <option key={title} value={title} disabled={!!holder}>{holder ? title + ' (' + holder.name + ' 지정됨)' : title}</option>;
+                            })}
                           </select>
+                        </td>
+                        <td>
+                          {!draft.associationTitle ? <span className={styles.muted}>-</span>
+                            : isDefaultApproverTitle(draft.associationTitle) ? <span>기본 부여</span>
+                            : <label className={styles.approvalToggle}>
+                                <input type="checkbox" checked={draft.approvalGranted} disabled={inactive || !!saving}
+                                  onChange={(event) => changeRole(member, 'approvalGranted', event.target.checked)} />
+                                승인 가능
+                              </label>}
                         </td>
                         <td>
                           <select aria-label={member.name + ' 동호회 직책'} value={draft.position}
@@ -220,7 +246,7 @@ export default function AdminSystemConsole() {
                       </tr>
                     );
                   })}
-                  {!filtered.length && <tr><td colSpan={6} className={styles.empty}>조건에 맞는 가입 계정이 없습니다.</td></tr>}
+                  {!filtered.length && <tr><td colSpan={7} className={styles.empty}>조건에 맞는 가입 계정이 없습니다.</td></tr>}
                 </tbody>
               </table>
             </div>

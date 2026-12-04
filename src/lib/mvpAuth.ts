@@ -1,6 +1,14 @@
 export type MemberStatus = 'active' | 'withdrawn';
 export type UserRole = 'member' | 'admin';
-export const ASSOCIATION_TITLES = ['협회장', '사무국장', '총무'] as const;
+export const ASSOCIATION_TITLES = ['협회장', '총무', '사무국장', '운영지원'] as const;
+/** 한 명만 맡을 수 있는 협회 직책. 운영지원은 인원 제한이 없다. */
+export const SINGLE_ASSOCIATION_TITLES = ['협회장', '총무', '사무국장'] as const;
+/** 승인 권한을 기본으로 갖는 협회 직책. 나머지 임원은 관리자가 대시보드에서 따로 준다. */
+export const DEFAULT_APPROVER_TITLES = ['협회장', '총무'] as const;
+
+export function isDefaultApproverTitle(title: string | undefined) {
+  return DEFAULT_APPROVER_TITLES.some((value) => value === title);
+}
 export const CLUB_POSITIONS = ['회원', '회장', '총무'] as const;
 export const PERSONAL_CLUBS = ['개인', '개인(타지역)'] as const;
 
@@ -28,6 +36,8 @@ export type MvpUser = {
   role?: UserRole;
   loginId?: string;
   associationTitle?: '' | (typeof ASSOCIATION_TITLES)[number];
+  /** 사무국장·운영지원에게 관리자가 따로 준 승인 권한 */
+  approvalGranted?: boolean;
   createdAt?: string;
 };
 
@@ -83,8 +93,9 @@ export function canReviewAssociation(user: MvpUser | null | undefined) {
   return isAdmin(user) || isAssociationOfficer(user);
 }
 
+/** 이적 최종 승인 등 협회 승인 업무: 협회장·총무는 기본, 다른 임원은 관리자가 권한을 준 경우만 */
 export function canApproveAssociation(user: MvpUser | null | undefined) {
-  return isAssociationOfficer(user);
+  return isAssociationOfficer(user) && (isDefaultApproverTitle(user?.associationTitle) || user?.approvalGranted === true);
 }
 
 export function getUsers(): MvpUser[] {

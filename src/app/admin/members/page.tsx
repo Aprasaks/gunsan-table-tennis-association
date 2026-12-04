@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ASSOCIATION_TITLES, CLUB_POSITIONS, getUsers, isAdmin, isPersonalClub, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
+import { ASSOCIATION_TITLES, CLUB_POSITIONS, SINGLE_ASSOCIATION_TITLES, getUsers, isAdmin, isPersonalClub, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import { getTransferRequests } from '@/lib/mvpTransfer';
 import styles from '@/app/members/transfer/transfer.module.css';
 import roster from './roster.module.css';
@@ -109,7 +109,11 @@ export default function AdminMembersPage() {
             <select id={'association-' + user.id} value={user.associationTitle ?? ''} disabled={saving === user.id}
               onChange={(event) => save(user, event.target.value, user.position, user.memberStatus ?? 'active')}>
               {user.associationTitle && !titles.includes(user.associationTitle) && <option value={user.associationTitle} disabled>{user.associationTitle} (이전 직책 · 변경 필요)</option>}
-              {titles.map((title) => <option key={title} value={title}>{title || '없음'}</option>)}
+              {titles.map((title) => {
+                const holder = SINGLE_ASSOCIATION_TITLES.some((single) => single === title)
+                  ? users.find((other) => other.id !== user.id && other.memberStatus !== 'withdrawn' && other.associationTitle === title) : undefined;
+                return <option key={title} value={title} disabled={!!holder}>{holder ? title + ' (' + holder.name + ' 지정됨)' : title || '없음'}</option>;
+              })}
             </select></div>
           <div className={styles.field}><label htmlFor={'club-' + user.id}>구장 직책</label>
             <select id={'club-' + user.id} value={user.position} disabled={saving === user.id || isPersonalClub(user.club)}
