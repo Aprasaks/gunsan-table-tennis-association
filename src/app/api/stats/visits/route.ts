@@ -9,10 +9,16 @@ type Row = { day: string; visitor: string; path: string; referrer: string | null
 /**
  * 방문자 수 (숫자만, 누가 왔는지는 없다). 아이폰 이디스 탁구 화면이 읽는다.
  * today/yesterday: 방문자(같은 날 같은 사람은 1) · 페이지뷰, days: 최근 7일, pages/referrers: 오늘 많이 본 곳·들어온 곳
+ * members: 홈페이지 회원 수(숫자만) · 날짜별 가입 수, server: DB가 답하는 데 걸린 시간
  */
 export async function GET() {
   try {
     const from = kstDay(-6);
+    const started = Date.now();
+    const { data: memberRows, error: memberError } = await db().from('mvp_members')
+      .select('created_at, signup_status, member_status').limit(5000);
+    if (memberError) throw memberError;
+    const dbMs = Date.now() - started;
     const rows: Row[] = [];
     for (let start = 0; start < 50_000; start += 1000) {
       const { data, error } = await db()
@@ -31,6 +37,15 @@ export async function GET() {
       return { day, visitors: new Set(dayRows.map((r) => r.visitor)).size, views: dayRows.length };
     });
     const today = kstDay();
+    const active = (memberRows ?? []).filter((m) => m.member_status !== 'withdrawn');
+    const joinedDay = (m: { created_at: string | null }) => m.created_at ? kstDay(0, new Date(m.created_at)) : '';
+    const members = {
+      total: active.filter((m) => (m.signup_status ?? 'approved') === 'approved').length,
+      pending: active.filter((m) => m.signup_status === 'pending').length,
+      today: active.filter((m) => joinedDay(m) === today).length,
+      week: active.filter((m) => joinedDay(m) >= from).length,
+      days: days.map(({ day }) => ({ day, joined: active.filter((m) => joinedDay(m) === day).length })),
+    };
     const top = (pick: (r: Row) => string | null) => {
       const counts = new Map<string, number>();
       for (const r of rows) {
@@ -47,6 +62,8 @@ export async function GET() {
         days,
         pages: top((r) => r.path),
         referrers: top((r) => r.referrer),
+        members,
+        server: { dbMs, region: process.env.VERCEL_REGION ?? '' },
         checkedAt: new Date().toISOString(),
       },
       { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=60' } },
