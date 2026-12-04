@@ -286,3 +286,8 @@
   .desktopNav a,
   .mobileMenuIcon span { transition: none; }
 }
+/* 협회 임원진 전용 '협회관리' 링크는 눈에 띄게 */
+.utilityLinks a.utilityAssociation {
+  color: #a32835;
+  font-weight: 800;
+}
