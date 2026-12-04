@@ -93,13 +93,13 @@ export default function ApprovalsPage() {
             {request.adminNote && <p>반려 사유: {request.adminNote}</p>}
             {done && <p role="status">처리 완료된 승인입니다.{request.processedBy ? ' 처리자: ' + (request.processedBy === 'admin' ? '관리자' : '협회 담당자') : ''}</p>}
             <div className={styles.itemActions}>
-              {officer && request.sourceChairSignatureDataUrl && !['pending_source_chair', 'pending_destination'].includes(request.status) && <>
+              {officer && request.status !== 'pending_source_chair' && request.status !== 'rejected' && <>
                 <button type="button" onClick={() => setPreview({ request, kind: 'consent' })}>이적동의서 미리보기</button>
                 <button type="button" onClick={() => download(request, 'consent')} disabled={!!downloading}>이적동의서 HWP</button>
                 <button type="button" onClick={() => setPreview({ request, kind: 'application' })}>소속변경 신청서 미리보기</button>
                 <button type="button" onClick={() => download(request, 'application')} disabled={!!downloading}>소속변경 신청서 HWP</button>
               </>}
-              {officer && (!request.sourceChairSignatureDataUrl || ['pending_source_chair', 'pending_destination'].includes(request.status)) && <span className={styles.meta}>서명과 접수 완료 후 서류를 미리 볼 수 있습니다.</span>}
+              {officer && !request.sourceChairSignatureDataUrl && request.status === 'pending_admin' && <span className={styles.meta}>기존 소속 회장의 프로필 서명이 아직 없어 서류에 서명란이 비어 나옵니다.</span>}
               {officer && request.status === 'pending_admin' && <><button type="button" className={styles.approve} disabled={!!working} onClick={() => process(request, 'approve')}>최종 승인</button>
                 <button type="button" className={styles.reject} disabled={!!working} onClick={() => process(request, 'reject')}>반려</button></>}
             </div>

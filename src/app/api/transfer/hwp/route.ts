@@ -101,8 +101,13 @@ export async function POST(request: NextRequest) {
     if (!body?.requestId || (body.kind !== 'consent' && body.kind !== 'application')) return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
     const { data, error } = await db().from('mvp_transfers').select('*').eq('id', body.requestId).single();
     if (error || !data) return NextResponse.json({ error: '신청을 찾을 수 없습니다.' }, { status: 404 });
-    if (['pending_source_chair', 'pending_destination'].includes(data.status) || !data.source_chair_signature_data_url) {
-      return NextResponse.json({ error: '기존 동호회 회장의 동의와 서명이 완료된 후 다운로드할 수 있습니다.' }, { status: 409 });
+    if (['pending_source_chair', 'pending_destination'].includes(data.status)) {
+      return NextResponse.json({ error: '기존 동호회 회장이 승인한 후 다운로드할 수 있습니다.' }, { status: 409 });
+    }
+    // 승인 당시 서명이 없었으면 기존 소속 회장의 현재 프로필 서명을 넣는다.
+    if (!data.source_chair_signature_data_url && data.source_chair_user_id) {
+      const { data: chair } = await db().from('mvp_members').select('signature_data_url').eq('id', data.source_chair_user_id).maybeSingle();
+      if (chair?.signature_data_url) data.source_chair_signature_data_url = chair.signature_data_url;
     }
     const transfer = transferView(data) as TransferPayload;
 

@@ -44,7 +44,7 @@ export default function AuthStatus() {
 
       if (transfersResponse?.ok) {
         const result = await transfersResponse.json() as {
-          requests?: Array<{ status: string; sourceChairUserId?: string; toClub?: string }>;
+          requests?: Array<{ status: string; sourceChairUserId?: string; fromClub?: string }>;
         };
         if (cancelled) return;
         const requests = result.requests ?? [];
@@ -53,8 +53,7 @@ export default function AuthStatus() {
           : 0);
         setChairPending(clubChair && user
           ? requests.filter((item) =>
-            (item.status === 'pending_source_chair' && item.sourceChairUserId === user.id) ||
-            (item.status === 'pending_destination' && item.toClub === user.club)
+            item.status === 'pending_source_chair' && (item.fromClub === user.club || item.sourceChairUserId === user.id)
           ).length
           : 0);
       }

@@ -12,7 +12,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     const action = body?.action;
     const { data: transfer, error } = await db().from('mvp_transfers').select('*').eq('id', id).single();
     if (error || !transfer) return NextResponse.json({ message: '신청을 찾을 수 없습니다.' }, { status: 404 });
-    if (['source_sign', 'destination_confirm', 'destination_reject'].includes(action)) {
+    if (['source_approve', 'source_reject'].includes(action)) {
       if (current.admin || !current.user || current.user.position !== '회장') {
         return NextResponse.json({ message: '동호회 회장만 처리할 수 있습니다.' }, { status: 403 });
       }
@@ -22,9 +22,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       if (stageError) throw stageError;
       if (result !== 'ok') {
         const messages: Record<string, string> = {
-          forbidden: '해당 동호회 회장만 처리할 수 있습니다.',
-          signature_missing: '정보수정 화면에서 회장 서명을 먼저 등록하고 저장해주세요.',
-          not_ready: 'A동호회 회장의 서명 동의가 완료되지 않았습니다.',
+          forbidden: '기존 소속 동호회 회장만 처리할 수 있습니다.',
           already_processed: '이미 처리한 신청입니다.',
           missing: '이적 신청을 찾을 수 없습니다.',
         };
@@ -36,7 +34,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       return NextResponse.json({ message: '이적 승인 권한을 받은 협회 임원만 승인할 수 있습니다.' }, { status: 403 });
     }
     if (transfer.status === 'pending_source_chair') {
-      return NextResponse.json({ message: '기존 동호회 회장의 서명 확인이 완료되지 않았습니다.' }, { status: 409 });
+      return NextResponse.json({ message: '기존 소속 동호회 회장의 승인이 아직 없습니다.' }, { status: 409 });
     }
     if (action === 'approve' && (!transfer.draft_member_id || !transfer.birth_date)) {
       return NextResponse.json({ message: '이전 형식의 신청은 선수명부 자동 이전을 지원하지 않습니다.' }, { status: 409 });
@@ -49,7 +47,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (outcome !== 'ok') {
       const messages: Record<string, string> = {
         already_processed: '이미 처리된 신청입니다.',
-        missing_consents: '기존 회장 서명과 새 소속 회장 확인이 필요합니다.',
+        missing_consents: '새 소속 회장의 신청과 기존 소속 회장의 승인이 모두 필요합니다.',
         source_missing: '기존 동호회 선수명부가 없습니다.',
         player_missing: '기존 명부에 이적 선수가 없습니다.',
         player_changed: '이적 신청 후 선수 정보가 변경되었습니다.',
