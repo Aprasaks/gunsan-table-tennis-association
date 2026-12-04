@@ -42,6 +42,14 @@ export function isPersonalClub(club: string) {
   return PERSONAL_CLUBS.some((value) => value === club);
 }
 
+/** 동호회 직책에 따라 따라오는 권한 (회장: 이적 신청·결재 + 회원등록, 총무: 회원등록). 개인 소속은 없음. */
+export function clubPermissionLabels(position: string, club: string) {
+  if (isPersonalClub(club)) return [];
+  if (position === '회장') return ['이적 신청', '회원등록'];
+  if (position === '총무') return ['회원등록'];
+  return [];
+}
+
 export function canSubmitClubRoster(user: MvpUser | null | undefined) {
   return Boolean(user && user.memberStatus !== 'withdrawn' &&
     !isPersonalClub(user.club) && ['회장', '총무'].includes(user.position));

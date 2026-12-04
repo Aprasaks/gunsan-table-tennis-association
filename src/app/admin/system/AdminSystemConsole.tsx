@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { ASSOCIATION_TITLES, CLUB_POSITIONS, defaultPermissions, isPersonalClub, PERMISSIONS, permissionsOf, SINGLE_ASSOCIATION_TITLES, type MvpUser, type PermissionKey, type Permissions } from '@/lib/mvpAuth';
+import { ASSOCIATION_TITLES, CLUB_POSITIONS, clubPermissionLabels, defaultPermissions, isPersonalClub, PERMISSIONS, permissionsOf, SINGLE_ASSOCIATION_TITLES, type MvpUser, type PermissionKey, type Permissions } from '@/lib/mvpAuth';
 import styles from './system.module.css';
 
 type RoleDraft = { associationTitle: string; position: string; permissions: Permissions };
@@ -215,7 +215,7 @@ export default function AdminSystemConsole() {
             </div>
             <div className={styles.tableScroll}>
               <table className={styles.roleTable}>
-                <thead><tr><th>이름</th><th>소속</th><th>상태</th><th>협회 직책</th><th>업무 권한</th><th>동호회 직책</th><th>적용</th></tr></thead>
+                <thead><tr><th>이름</th><th>소속</th><th>상태</th><th>협회 직책</th><th>업무 권한</th><th>동호회 직책</th><th>동호회 권한</th><th>적용</th></tr></thead>
                 <tbody>
                   {filtered.map((member) => {
                     const draft = roleFor(member);
@@ -256,16 +256,22 @@ export default function AdminSystemConsole() {
                             {CLUB_POSITIONS.map((position) => <option key={position} value={position}>{position}</option>)}
                           </select>
                         </td>
+                        <td>
+                          {(() => {
+                            const labels = clubPermissionLabels(draft.position, member.club);
+                            return labels.length ? <span className={styles.clubPermissions}>{labels.join(' · ')}</span> : <span className={styles.muted}>-</span>;
+                          })()}
+                        </td>
                         <td><button className={styles.saveButton} type="button" disabled={!changed || inactive || !!saving}
                           onClick={() => saveRole(member)}>{isSaving ? '저장 중' : changed ? '변경 저장' : '저장됨'}</button></td>
                       </tr>
                     );
                   })}
-                  {!filtered.length && <tr><td colSpan={7} className={styles.empty}>조건에 맞는 가입 계정이 없습니다.</td></tr>}
+                  {!filtered.length && <tr><td colSpan={8} className={styles.empty}>조건에 맞는 가입 계정이 없습니다.</td></tr>}
                 </tbody>
               </table>
             </div>
-            <p className={styles.footnote}>‘개인’과 ‘개인(타지역)’ 계정에는 동호회 회장·총무 직책을 줄 수 없습니다. 동호회 회장은 이적 신청 결재(보내는 쪽·받는 쪽)와 소속 회원 조회를, 회장·총무는 선수등록 명단 제출을 할 수 있습니다. 이적 최종 승인·가입 승인·공지사항 작성·게시판 글 삭제는 해당 업무 권한이 체크된 임원만 할 수 있습니다.</p>
+            <p className={styles.footnote}>‘개인’과 ‘개인(타지역)’ 계정에는 동호회 회장·총무 직책을 줄 수 없습니다. 동호회 권한은 동호회 직책에 따라 정해집니다: 회장은 이적 신청(보내는 쪽 결재·받는 쪽 확인)과 회원등록, 총무는 회원등록을 할 수 있습니다. 이적 최종 승인·가입 승인·공지사항 작성·게시판 글 삭제는 해당 업무 권한이 체크된 임원만 할 수 있습니다.</p>
           </section>
         </>
       )}
