@@ -78,6 +78,10 @@ export type MvpUser = {
   permNotice?: boolean;
   permBoard?: boolean;
   createdAt?: string;
+  /** 동호회 직책 신청: 신청한 직책과 상태(pending 승인 대기, rejected 반려) */
+  positionRequest?: '' | '회장' | '총무';
+  positionRequestStatus?: '' | 'pending' | 'rejected';
+  positionRequestedAt?: string;
 };
 
 export type MvpSession = {

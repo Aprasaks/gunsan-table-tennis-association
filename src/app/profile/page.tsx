@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from '../auth.module.css';
 import SignatureModal from '../SignatureModal';
+import PositionRequest from './PositionRequest';
 import { normalizePhone, refreshCurrentUser, saveUsers, type MvpUser } from '@/lib/mvpAuth';
 
 export default function ProfilePage() {
@@ -159,6 +160,8 @@ export default function ProfilePage() {
             <input readOnly value={user.associationTitle || '미지정'} className={styles.readOnly} />
           </div>
 
+          <PositionRequest user={user} />
+
           {user.position === '회장' && (
             <div className={styles.signatureBox}>
               <div>
@@ -171,7 +174,7 @@ export default function ProfilePage() {
           )}
 
           <p className={styles.note}>
-            소속과 직책은 관리자가 처리합니다. 구장 회장은 이적동의서에 사용할 서명을 이 화면에서 등록할 수 있습니다.
+            소속 변경은 협회에 문의해주세요. 동호회 회장은 이적동의서에 들어갈 서명을 이 화면에서 등록할 수 있습니다.
           </p>
 
           <div className={styles.row}>

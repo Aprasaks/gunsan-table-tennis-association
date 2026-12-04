@@ -55,18 +55,16 @@ export default function AccountForm({ onCreated }: { onCreated: () => void }) {
     }
   }
 
-  return <section className={styles.panel}>
-    <div className={styles.panelHead}><div>
-      <h3>계정 등록</h3>
-      <p className={styles.note}>직접 가입하기 어려운 회원의 계정을 대신 만들어 줍니다. 아이디는 휴대폰번호이고, 만든 계정은 바로 가입 승인 상태가 됩니다.</p>
-    </div></div>
+  return <section className={styles.section}>
+    <h3>계정 만들기</h3>
+    <p className={styles.sub}>직접 가입이 어려운 분의 계정을 만들어 드립니다. 아이디는 휴대폰번호이고, 바로 가입 승인 상태가 됩니다.</p>
 
     {created && <div className={styles.created} role="status">
-      <strong>{created.name} 회원 계정을 만들었습니다.</strong>
+      <strong>{created.name} 님 계정을 만들었습니다.</strong>
       <span>아이디(휴대폰번호) <b>{created.phone}</b></span>
       <span>처음 비밀번호 <b>{created.password}</b></span>
-      <small>본인에게 알려주고, 로그인한 뒤 [정보수정]에서 비밀번호를 바꾸도록 안내해주세요. 이 화면을 벗어나면 비밀번호는 다시 볼 수 없습니다.</small>
-      <button type="button" className={styles.reject} onClick={() => setCreated(null)}>확인</button>
+      <small>본인에게 알려주고, 로그인 후 [정보수정]에서 비밀번호를 바꾸도록 안내해주세요. 이 창을 닫으면 비밀번호는 다시 볼 수 없습니다.</small>
+      <button type="button" className={styles.plain} onClick={() => setCreated(null)}>확인</button>
     </div>}
 
     <form className={styles.formGrid} onSubmit={submit}>
@@ -84,11 +82,11 @@ export default function AccountForm({ onCreated }: { onCreated: () => void }) {
       <label className={styles.formWide}><span>처음 비밀번호 <small>8자 이상</small></span>
         <span className={styles.inline}>
           <input value={form.password} maxLength={40} autoComplete="off" onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="직접 입력하거나 자동 생성" />
-          <button type="button" className={styles.reject} onClick={() => setForm({ ...form, password: generatePassword() })}>자동 생성</button>
+          <button type="button" className={styles.plain} onClick={() => setForm({ ...form, password: generatePassword() })}>자동 생성</button>
         </span>
       </label>
       {error && <p className={styles.error + ' ' + styles.formWide} role="alert">{error}</p>}
-      <div className={styles.formWide}><button type="submit" className={styles.approve} disabled={saving}>{saving ? '등록 중…' : '계정 만들기'}</button></div>
+      <div className={styles.formWide}><button type="submit" className={styles.primary} disabled={saving}>{saving ? '등록 중…' : '계정 만들기'}</button></div>
     </form>
   </section>;
 }

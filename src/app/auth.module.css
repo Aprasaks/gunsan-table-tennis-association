@@ -50,3 +50,8 @@
 .row input:focus,.row select:focus{box-shadow:0 0 0 3px rgba(163,40,53,.1)}
 .note{background:#fcf7f7;border-left-color:#a32835}
 .action:hover{background:#85202c}
+/* 정보수정 > 동호회 직책 신청 */
+.requestActions{display:flex;gap:6px}
+.requestActions select{height:40px;padding:0 8px;border:1px solid #cfd3d5;background:#fff;font:inherit;font-size:14px}
+.requestError{color:#a33232 !important}
+@media(max-width:600px){.requestActions select{flex:1;height:48px;font-size:15px}.requestActions button{flex:1}}

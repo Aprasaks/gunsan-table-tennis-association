@@ -1,56 +1,107 @@
-/* 협회관리: 협회 임원진 전용 대시보드 */
-.page{display:grid;gap:20px}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
-.head h2{margin:0;font-size:24px;font-weight:800;color:#15202b}
-.head p{margin:4px 0 0;font-size:14px;color:#647784}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.stat{display:flex;flex-direction:column;gap:6px;padding:18px;background:#fff;border:1px solid #dedfdd;border-top:3px solid #a32835;text-align:left;cursor:pointer;font:inherit;color:#2a3034}
-.stat:hover,.stat:focus-visible{background:#fcf7f7}
-.stat span{font-size:13.5px;font-weight:800}.stat strong{font-size:28px;color:#a32835;line-height:1.1}.stat small{font-size:12px;color:#6d7c87}
-.statHope{border-top-color:#1d7a46}.statHope strong{color:#1d7a46}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid #e6e1df}
-.tab{padding:11px 16px;border:0;background:none;font:inherit;font-size:15px;font-weight:800;color:#5a626a;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
-.tab[aria-selected="true"]{color:#a32835;border-bottom-color:#a32835}
-.tab em{font-style:normal;margin-left:5px;padding:1px 7px;border-radius:999px;background:#f1eceb;font-size:12px;color:#7a3b42}
-.panel{background:#fff;border:1px solid #dedfdd;padding:20px;display:grid;gap:14px}
-.panelHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.panelHead h3{margin:0;font-size:18px;font-weight:800}
-.note{margin:0;font-size:13px;color:#6d7c87}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filters select,.filters input{padding:8px 10px;border:1px solid #cfd5da;border-radius:4px;font:inherit;font-size:14px;background:#fff}
-.filters input{min-width:160px}
+/* 협회관리: 총무가 매일 쓰는 업무 화면. 사이트 게시판과 같은 단정한 표 형식. */
+.page{display:grid;gap:18px}
+.titleRow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid #282d31}
+.titleRow h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.05em;color:#282d31}
+.titleRow span{font-size:14px;color:#5d666c}
+
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}
+
+/* 왼쪽 메뉴 */
+.menu{display:flex;flex-direction:column;border:1px solid #d9dcdd;background:#fff;position:sticky;top:16px}
+.menu button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;border:0;border-bottom:1px solid #eceeef;background:none;font:inherit;font-size:15px;color:#3a4146;text-align:left;cursor:pointer}
+.menu button:last-child{border-bottom:0}
+.menu button:hover{background:#f6f7f7}
+.menu button[aria-current="page"]{background:#282d31;color:#fff;font-weight:700}
+.count{font-size:13px;color:#8a9297}
+.menu button[aria-current="page"] .count{color:#c7cbce}
+.alert{min-width:22px;padding:1px 6px;background:#a32835;color:#fff;font-size:13px;font-weight:700;text-align:center}
+
+.content{display:grid;gap:30px;min-width:0}
+.section{display:grid;gap:10px}
+.section h3{margin:0;font-size:19px;font-weight:800;color:#282d31}
+.section h3 small{margin-left:6px;font-size:15px;font-weight:700;color:#a32835}
+.sub{margin:0;font-size:14px;color:#6a7378}
+.empty{margin:0;padding:22px 16px;border-top:2px solid #282d31;border-bottom:1px solid #d9dcdd;text-align:center;color:#6a7378;font-size:15px}
+.error{margin:0;padding:12px 14px;border:1px solid #efc4c4;background:#fff5f5;color:#a33232;font-size:14px}
+
+/* 검색줄 */
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+.total{font-size:14px;color:#3a4146}.total b{color:#a32835}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filters select,.filters input{height:38px;padding:0 10px;border:1px solid #cfd3d5;border-radius:0;font:inherit;font-size:14px;background:#fff;color:#2e3438}
+.filters input{width:120px}
+
+/* 표: 공지사항 목록과 같은 형식 */
 .tableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
-.table th{padding:9px 10px;background:#f6f4f3;font-size:12.5px;color:#5d6875;text-align:left;font-weight:800;white-space:nowrap}
-.table td{padding:10px;border-top:1px solid #eee9e7;vertical-align:top}
-.table td.num,.table th.num{text-align:right;font-variant-numeric:tabular-nums}
-.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left;white-space:nowrap}
-.matrix td button{border:0;background:none;font:inherit;color:#1d5fbf;cursor:pointer;font-weight:700;padding:2px 6px}
-.matrix td.zero{color:#c5cbd0}
-.matrix tfoot td{font-weight:800;background:#faf8f7}
-.hopeCol{background:#f1f8f3}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;background:#eef1f4;color:#45515e}
-.badgeWarn{background:#fff3d6;color:#8a5a00}.badgeOk{background:#e6f6ec;color:#0f7f40}.badgeNo{background:#fde8e8;color:#c62f32}.badgeHope{background:#e6f6ec;color:#1d7a46}
-.empty{padding:26px;text-align:center;color:#6d7c87;font-size:14px;border:1px dashed #d8dde1}
-.error{padding:14px;background:#fff2f2;color:#a33232}
-.actions{display:flex;gap:6px}
-.approve,.reject{border-radius:3px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-.approve{border:1px solid #a82b39;background:#a32835;color:#fff}.reject{border:1px solid #d4cfcd;background:#fff;color:#5a626a}
-.approve:disabled,.reject:disabled{opacity:.55;cursor:default}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{padding:9px 13px;border:1px solid #d4cfcd;color:#8b2733;text-decoration:none;font-size:13.5px;font-weight:800;background:#fff}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1fr}}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.panel{padding:14px}.tab{padding:9px 10px;font-size:14px}}
-/* 계정 등록 */
-.formGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
-.formGrid label{display:grid;gap:6px;font-size:13.5px;font-weight:800;color:#3c4852}
-.formGrid label small{font-weight:500;color:#7a8591}
-.formGrid input,.formGrid select{padding:9px 10px;border:1px solid #cfd5da;border-radius:4px;font:inherit;font-size:15px;font-weight:400;background:#fff;width:100%;box-sizing:border-box}
+.table{width:100%;border-collapse:collapse;border-top:2px solid #282d31;font-size:15px;min-width:620px}
+.table th{padding:11px 8px;background:#f5f6f6;border-bottom:1px solid #d9dcdd;font-size:14px;font-weight:700;color:#3a4146;white-space:nowrap;text-align:center}
+.table td{padding:11px 8px;border-bottom:1px solid #e6e8e9;text-align:center;vertical-align:middle;color:#2e3438;white-space:nowrap}
+.table tbody tr:hover{background:#fafafa}
+.num{color:#8a9297;font-size:13.5px}
+.name{font-weight:700}
+.left{text-align:left !important;white-space:normal !important}
+.hope{color:#1d7a46;font-weight:700}
+.wait{color:#a32835;font-weight:700}
+.no{color:#8a9297}
+
+/* 현황표 */
+.matrix td button{border:0;background:none;font:inherit;color:#1f5f99;cursor:pointer;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+.matrix td button:hover{color:#a32835}
+.zero{color:#c6cacd}
+.clubCell{text-align:left !important}
+.matrix tfoot td{background:#f5f6f6;font-weight:700;border-bottom:2px solid #282d31}
+.sum{font-weight:700;background:#fafafa}
+.hopeCol{background:#f2f8f4}
+
+/* 버튼 */
+.actions{display:flex;justify-content:center;gap:6px}
+.primary,.plain{height:34px;padding:0 14px;border-radius:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.primary{border:1px solid #282d31;background:#282d31;color:#fff}
+.primary:hover{background:#a32835;border-color:#a32835}
+.plain{border:1px solid #cfd3d5;background:#fff;color:#3a4146}
+.plain:hover{border-color:#8a9297}
+.primary:disabled,.plain:disabled{opacity:.5;cursor:default}
+.primaryLink{display:inline-block;padding:6px 12px;background:#282d31;color:#fff !important;font-size:14px;font-weight:700;text-decoration:none}
+.primaryLink:hover{background:#a32835}
+.shortcuts{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid #e6e8e9}
+.shortcuts a,.shortcuts button{padding:10px 14px;border:1px solid #cfd3d5;background:#fff;color:#3a4146;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.shortcuts a:hover,.shortcuts button:hover{border-color:#282d31}
+
+/* 계정 만들기 */
+.formGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;padding:18px 0;border-top:2px solid #282d31;border-bottom:1px solid #d9dcdd}
+.formGrid label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#3a4146}
+.formGrid label small{font-weight:400;color:#8a9297;margin-left:4px}
+.formGrid input,.formGrid select{height:42px;padding:0 10px;border:1px solid #cfd3d5;border-radius:0;font:inherit;font-size:15px;font-weight:400;background:#fff;width:100%;box-sizing:border-box}
 .formWide{grid-column:1/-1}
-.inline{display:flex;gap:8px}.inline input{flex:1}
-.created{display:grid;gap:6px;padding:16px;border:1px solid #b9dcc6;background:#f0f9f3;font-size:14.5px}
-.created b{font-size:17px;letter-spacing:.3px;margin-left:6px}
-.created small{color:#4d6656}
+.inline{display:flex;gap:6px}.inline input{flex:1}.inline button{height:42px}
+.created{display:grid;gap:6px;padding:16px 18px;border:1px solid #282d31;background:#fafafa;font-size:15px}
+.created b{font-size:18px;margin-left:8px;letter-spacing:.5px}
+.created small{color:#5d666c;font-size:13.5px}
 .created button{justify-self:start;margin-top:4px}
-@media(max-width:760px){.formGrid{grid-template-columns:1fr}}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;gap:16px}
+  .menu{flex-direction:row;overflow-x:auto;position:static;border:0;border-bottom:1px solid #d9dcdd}
+  .menu button{flex:0 0 auto;border:0;border-bottom:3px solid transparent;padding:10px 12px;white-space:nowrap}
+  .menu button[aria-current="page"]{background:none;color:#282d31;border-bottom-color:#282d31}
+  .menu button[aria-current="page"] .count{color:#8a9297}
+  .formGrid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .titleRow h2{font-size:24px}
+  .filters{width:100%}
+  .filters select,.filters input{flex:1 1 calc(50% - 6px);min-width:0;width:auto}
+}
+
+/* 처리할 일 표는 휴대폰에서 한 사람씩 카드로 */
+@media(max-width:620px){
+  .stack{min-width:0;border-top:2px solid #282d31}
+  .stack thead{display:none}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:12px 2px;border-bottom:1px solid #e6e8e9}
+  .stack td{display:block;padding:0;border:0;text-align:left;white-space:normal;font-size:14.5px}
+  .stack td[data-label]::before{content:attr(data-label);display:inline-block;min-width:52px;margin-right:6px;color:#8a9297;font-size:13px}
+  .stack td.name{grid-column:1/-1;font-size:16.5px}
+  .stack td.actions{display:flex;grid-column:1/-1;justify-content:flex-start;margin-top:6px}
+  .stack td.actions .primary,.stack td.actions .plain{flex:1;height:42px}
+  .stack td.actions .primaryLink{flex:1;text-align:center;padding:11px 12px}
+}

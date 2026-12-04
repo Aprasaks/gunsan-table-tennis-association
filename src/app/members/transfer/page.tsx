@@ -70,14 +70,14 @@ export default function TransferPage() {
   const outgoing = useMemo(() => requests.filter((request) => request.requestedBy === user?.id), [requests, user?.id]);
   const incoming = useMemo(() => requests.filter((request) =>
     request.fromClub === user?.club && request.requestedBy !== user?.id), [requests, user?.club, user?.id]);
-  const ready = !!fromClub && !!name.trim() && /^\d{4}-\d{2}-\d{2}$/.test(birthDate);
+  const ready = !!fromClub && !!name.trim() && /^\d{6}$/.test(birthDate);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
     setMessage('');
     if (!ready) {
-      setError('기존 소속 동호회, 선수 이름, 생년월일을 모두 입력해주세요.');
+      setError('기존 소속 동호회, 선수 이름, 생년월일 6자리를 모두 입력해주세요.');
       return;
     }
     if (!window.confirm(
@@ -161,8 +161,9 @@ export default function TransferPage() {
               <input id="member-name" value={name} maxLength={30} onChange={(event) => setName(event.target.value)} placeholder="예) 홍길동" />
             </div>
             <div className={styles.field}>
-              <label htmlFor="member-birth">생년월일</label>
-              <input id="member-birth" type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} />
+              <label htmlFor="member-birth">생년월일 (6자리)</label>
+              <input id="member-birth" inputMode="numeric" maxLength={6} value={birthDate} placeholder="예: 900101"
+                onChange={(event) => setBirthDate(event.target.value.replace(/\D/g, '').slice(0, 6))} />
             </div>
           </div>
           <p className={styles.helper}>A동호회 명부에서 이름과 생년월일이 일치하는 선수 한 명을 찾아 신청합니다. 다른 동호회 명부 전체는 보이지 않습니다.</p>

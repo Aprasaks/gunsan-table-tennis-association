@@ -81,7 +81,9 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => null);
     const source = String(body?.fromClub ?? '').trim();
     const wantedName = String(body?.name ?? '').replace(/\s/g, '');
-    const wantedBirth = String(body?.birthDate ?? '').replace(/\D/g, '');
+    // 명부의 생년월일은 6자리(900101). 8자리(19900101)로 와도 뒤 6자리로 맞춘다.
+    const birthDigits = String(body?.birthDate ?? '').replace(/\D/g, '');
+    const wantedBirth = birthDigits.length === 8 ? birthDigits.slice(2) : birthDigits;
     const destination = current.user.club;
     if (!source || source.length > 100 || source === destination || isPersonalClub(source) ||
         !wantedName || wantedName.length > 80 || !/^\d{6}$/.test(wantedBirth)) {
