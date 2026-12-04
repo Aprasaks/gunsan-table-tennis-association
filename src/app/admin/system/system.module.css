@@ -38,3 +38,6 @@
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #dedcda}}
 @media(max-width:600px){.top{flex-direction:column}.top h1{font-size:26px}.stats{margin-bottom:16px}.stat{padding:16px}.stat strong{font-size:26px}.sectionHeading{align-items:flex-start;flex-direction:column;padding:17px}.officerRows{padding:0 17px}.officerRow{grid-template-columns:100px 1fr;font-size:13px}.filters{padding:14px 17px}.filters label,.filters input,.filters select{width:100%}.filters>span{margin-left:0}.summaryTable{min-width:540px}.footnote{padding:14px 17px}}
 .approvalToggle { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 14px; cursor: pointer; }
+/* 표가 화면보다 넓을 때도 '적용'(저장) 버튼 칸은 오른쪽에 붙어 보이게 */
+.roleTable th:last-child,.roleTable td:last-child:not([colspan]){position:sticky;right:0;z-index:1;background:#fff;box-shadow:-8px 0 8px -8px rgba(0,0,0,.18)}
+.roleTable th:last-child{background:#f6f5f4}

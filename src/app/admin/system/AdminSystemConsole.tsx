@@ -250,7 +250,7 @@ export default function AdminSystemConsole() {
                 </tbody>
               </table>
             </div>
-            <p className={styles.footnote}>‘개인’과 ‘개인(타지역)’ 계정에는 동호회 회장·총무 직책을 줄 수 없습니다. 동호회 회장·총무는 회원등록 업무 권한을 갖고, 이적 업무는 이후 단계에서 연결합니다.</p>
+            <p className={styles.footnote}>‘개인’과 ‘개인(타지역)’ 계정에는 동호회 회장·총무 직책을 줄 수 없습니다. 동호회 회장은 이적 신청 결재(보내는 쪽·받는 쪽)와 소속 회원 조회를, 회장·총무는 선수등록 명단 제출을 할 수 있습니다. 이적 최종 승인은 협회장·총무와 ‘승인 가능’을 켠 임원이 합니다.</p>
           </section>
         </>
       )}
