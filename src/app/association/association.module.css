@@ -42,3 +42,15 @@
 .links a{padding:9px 13px;border:1px solid #d4cfcd;color:#8b2733;text-decoration:none;font-size:13.5px;font-weight:800;background:#fff}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1fr}}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.panel{padding:14px}.tab{padding:9px 10px;font-size:14px}}
+/* 계정 등록 */
+.formGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+.formGrid label{display:grid;gap:6px;font-size:13.5px;font-weight:800;color:#3c4852}
+.formGrid label small{font-weight:500;color:#7a8591}
+.formGrid input,.formGrid select{padding:9px 10px;border:1px solid #cfd5da;border-radius:4px;font:inherit;font-size:15px;font-weight:400;background:#fff;width:100%;box-sizing:border-box}
+.formWide{grid-column:1/-1}
+.inline{display:flex;gap:8px}.inline input{flex:1}
+.created{display:grid;gap:6px;padding:16px;border:1px solid #b9dcc6;background:#f0f9f3;font-size:14.5px}
+.created b{font-size:17px;letter-spacing:.3px;margin-left:6px}
+.created small{color:#4d6656}
+.created button{justify-self:start;margin-top:4px}
+@media(max-width:760px){.formGrid{grid-template-columns:1fr}}

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db, passwordDigest, sameOrigin } from '@/lib/mvpServer';
+import { isSignupClub } from '@/lib/clubs';
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 403 });
@@ -10,7 +11,7 @@ export async function POST(request: Request) {
   }
   if (!String(body?.name ?? '').trim() || !/^\d{6}$/.test(body?.birthDate) ||
       !['남', '여'].includes(body?.gender) || !/^\d{10,11}$/.test(phone) ||
-      !String(body?.club ?? '').trim() || !String(body?.rank ?? '').trim() ||
+      !isSignupClub(String(body?.club ?? '')) || !String(body?.rank ?? '').trim() ||
       String(body?.password ?? '').length < 8) {
     return NextResponse.json({ message: '필수 정보와 8자 이상의 비밀번호를 확인해주세요.' }, { status: 400 });
   }

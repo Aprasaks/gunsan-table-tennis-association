@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { canApproveSignup, isAdmin, isAssociationOfficer, isPersonalClub, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import type { TransferRequest } from '@/lib/mvpTransfer';
 import styles from './association.module.css';
+import AccountForm from './AccountForm';
 
 /** 협회에 제출된 동호회 선수등록 명단의 한 줄 */
 type RosterMember = {
@@ -21,7 +22,7 @@ type RosterMember = {
 type Roster = { club: string; submittedAt: string; members: RosterMember[] };
 type Player = RosterMember & { club: string; year: string; division: string };
 
-type Tab = 'roster' | 'hope' | 'site' | 'transfer' | 'signup';
+type Tab = 'roster' | 'hope' | 'site' | 'transfer' | 'signup' | 'account';
 
 const DIVISIONS = ['Ace', '1부', '2부', '3부', '4부', '5부', '6부', '7부', '희망부'];
 const HOPE = '희망부';
@@ -155,6 +156,11 @@ export default function AssociationPage() {
     document.getElementById('roster-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  async function reloadMembers() {
+    const response = await fetch('/api/mvp/members', { cache: 'no-store' }).catch(() => null);
+    if (response?.ok) setMembers(((await response.json()).users ?? []) as MvpUser[]);
+  }
+
   async function decideSignup(member: MvpUser, action: 'approve' | 'reject') {
     const label = action === 'approve' ? '승인' : '거절';
     if (!window.confirm(member.name + ' (' + member.club + ') 회원의 가입을 ' + label + '하시겠습니까?')) return;
@@ -202,6 +208,7 @@ export default function AssociationPage() {
     { key: 'transfer', label: '이적 신청', count: activeTransfers.length },
     { key: 'signup', label: '신규 가입', count: pendingSignups.length },
   ];
+  const canCreateAccount = isAdmin(viewer) || canApproveSignup(viewer);
 
   return <>
     <h1 className="visuallyHidden">협회관리</h1>
@@ -227,7 +234,11 @@ export default function AssociationPage() {
       <div className={styles.tabs} role="tablist">
         {tabs.map((item) => <button key={item.key} type="button" role="tab" aria-selected={tab === item.key}
           className={styles.tab} onClick={() => setTab(item.key)}>{item.label}<em>{item.count}</em></button>)}
+        {canCreateAccount && <button type="button" role="tab" aria-selected={tab === 'account'} className={styles.tab}
+          onClick={() => setTab('account')}>+ 계정 등록</button>}
       </div>
+
+      {tab === 'account' && canCreateAccount && <AccountForm onCreated={reloadMembers} />}
 
       {tab === 'roster' && <>
         <section className={styles.panel}>

@@ -36,7 +36,8 @@ function officerHas(user: MvpUser | null | undefined, key: PermissionKey) {
   return isAssociationOfficer(user) && user?.[key] === true;
 }
 export const CLUB_POSITIONS = ['회원', '회장', '총무'] as const;
-export const PERSONAL_CLUBS = ['개인', '개인(타지역)'] as const;
+// 동호회가 아닌 소속: 동호회 회장·총무 직책을 줄 수 없고 동호회 목록·이적에서 빠진다.
+export const PERSONAL_CLUBS = ['개인', '개인(타지역)', '협회'] as const;
 
 export function isPersonalClub(club: string) {
   return PERSONAL_CLUBS.some((value) => value === club);

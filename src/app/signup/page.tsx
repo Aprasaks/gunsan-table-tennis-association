@@ -5,57 +5,9 @@ import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from '../auth.module.css';
 import { normalizePhone } from '@/lib/mvpAuth';
+import { SIGNUP_CLUBS, ranksFor } from '@/lib/clubs';
 
-const clubs = [
-  '개인',
-  '개인(타지역)',
-  '코리아',
-  '최강탁구클럽',
-  '미룡탁구클럽',
-  '박승기 탁구클럽',
-  '자유탁구클럽',
-  '티엘탁구클럽',
-  '더원탁구클럽',
-  'JK탁구동호회',
-  '드림허브',
-  '탁구1번지 동호회',
-  '부부탁구클럽',
-  '웰빙 탁구 동호회',
-  '행복탁구클럽',
-  '스타탁구장',
-  '시티탁구클럽',
-  '온리원 탁구클럽',
-  '더샾 탁구',
-  '금강노인복지관 한마음 탁구동우회',
-  '중앙노인복지관',
-  '나운사회복지관 신바람 탁구동우회',
-  '오성탁구클럽',
-  '이영출탁구클럽',
-  '에이스탁구동호회',
-];
-
-const maleRanks = [
-  ['남 Ace', '선수부 (Ace)'],
-  ['남 1부', '1부'],
-  ['남 2부', '2부'],
-  ['남 3부', '3부'],
-  ['남 4부', '4부'],
-  ['남 5부', '5부'],
-  ['남 6부', '6부'],
-  ['남 7부', '7부'],
-  ['남 희망부', '희망부'],
-];
-
-const femaleRanks = [
-  ['여 Ace', '선수부 (Ace)'],
-  ['여 1부', '1부'],
-  ['여 2부', '2부'],
-  ['여 3부', '3부'],
-  ['여 4부', '4부'],
-  ['여 5부', '5부'],
-  ['여 6부', '6부'],
-  ['여 희망부', '희망부'],
-];
+const clubs = SIGNUP_CLUBS;
 
 export default function SignupPage() {
   const router = useRouter();
@@ -72,7 +24,7 @@ export default function SignupPage() {
     privacyAgreed: false,
   });
 
-  const rankOptions = form.gender === '남' ? maleRanks : form.gender === '여' ? femaleRanks : [];
+  const rankOptions = ranksFor(form.gender);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
