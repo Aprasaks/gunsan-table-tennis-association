@@ -19,6 +19,7 @@ export async function POST(request: Request) {
       name: String(body.name).trim().slice(0, 80), birth_date: body.birthDate,
       gender: body.gender, phone, club: String(body.club).trim().slice(0, 100),
       rank: String(body.rank).slice(0, 40), position: '회원', association_title: '',
+      signup_status: 'pending', // 협회 임원이 승인해야 게시판 글쓰기 가능
       password_hash: passwordDigest(body.password),
     });
     if (error?.code === '23505') return NextResponse.json({ message: '이미 가입된 휴대폰번호입니다.' }, { status: 409 });

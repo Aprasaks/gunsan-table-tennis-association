@@ -19,7 +19,7 @@ export async function POST(request: Request) {
         birth_date: user.birthDate, gender: user.gender, phone,
         club: String(user.club).trim().slice(0, 100), rank: String(user.rank ?? '').slice(0, 40),
         position: !isPersonalClub(user.club) && ['회장', '총무'].includes(user.position) ? user.position : '회원',
-        association_title: '', password_hash: user.passwordHash,
+        association_title: '', signup_status: 'approved', password_hash: user.passwordHash,
         signature_data_url: /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(user.signatureDataUrl ?? '') &&
           user.signatureDataUrl.length <= 300_000 ? user.signatureDataUrl : null,
         member_status: user.memberStatus === 'withdrawn' ? 'withdrawn' : 'active',

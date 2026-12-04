@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { canApproveAssociation, isAdmin, isAssociationOfficer, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
+import { canApproveAssociation, canApproveSignup, isAdmin, isAssociationOfficer, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import type { TransferRequest } from '@/lib/mvpTransfer';
 import styles from './dashboard.module.css';
 
@@ -20,6 +20,7 @@ type Overview = {
   requests: TransferRequest[];
   alerts: AlertItem[];
   rosterCount: number;
+  signups: MvpUser[] | null;
 };
 
 export default function AdminPage() {
@@ -41,22 +42,24 @@ export default function AdminPage() {
         }
         if (!cancelled) setViewer(current);
 
-        const [transfersResponse, alertsResponse, rostersResponse, membersResponse] = await Promise.all([
+        const [transfersResponse, alertsResponse, rostersResponse, membersResponse, signupsResponse] = await Promise.all([
           fetch('/api/mvp/transfers', { cache: 'no-store' }),
           fetch('/api/mvp/alerts', { cache: 'no-store' }),
           fetch('/api/mvp/rosters', { cache: 'no-store' }),
           admin ? fetch('/api/mvp/members', { cache: 'no-store' }) : Promise.resolve(null),
+          canApproveSignup(current) ? fetch('/api/mvp/signups', { cache: 'no-store' }) : Promise.resolve(null),
         ]);
 
-        if (!transfersResponse.ok || !alertsResponse.ok || !rostersResponse.ok || (membersResponse && !membersResponse.ok)) {
+        if (!transfersResponse.ok || !alertsResponse.ok || !rostersResponse.ok || (membersResponse && !membersResponse.ok) || (signupsResponse && !signupsResponse.ok)) {
           throw new Error('협회 운영 현황을 불러오지 못했습니다. 데이터베이스 설정을 확인해주세요.');
         }
 
-        const [transfers, alerts, rosters, members] = await Promise.all([
+        const [transfers, alerts, rosters, members, signups] = await Promise.all([
           transfersResponse.json(),
           alertsResponse.json(),
           rostersResponse.json(),
           membersResponse ? membersResponse.json() : Promise.resolve(null),
+          signupsResponse ? signupsResponse.json() : Promise.resolve(null),
         ]);
 
         if (!cancelled) {
@@ -65,6 +68,7 @@ export default function AdminPage() {
             requests: transfers.requests ?? [],
             alerts: alerts.alerts ?? [],
             rosterCount: (rosters.rosters ?? []).length,
+            signups: signups ? signups.members ?? [] : null,
           });
         }
       } catch (cause) {
@@ -81,6 +85,26 @@ export default function AdminPage() {
   const pendingAdmin = overview?.requests.filter((request) => request.status === 'pending_admin') ?? [];
   const canApprove = canApproveAssociation(viewer);
   const unreadAlerts = overview?.alerts.filter((alert) => !alert.read).length ?? 0;
+  const [deciding, setDeciding] = useState('');
+
+  /** 가입 신청 승인·거절. 승인된 회원만 게시판에 글을 쓸 수 있다. */
+  async function decideSignup(member: MvpUser, action: 'approve' | 'reject') {
+    const label = action === 'approve' ? '승인' : '거절';
+    if (!window.confirm(member.name + ' (' + member.club + ') 회원의 가입을 ' + label + '하시겠습니까?')) return;
+    setDeciding(member.id);
+    setError('');
+    try {
+      const response = await fetch('/api/mvp/signups', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: member.id, action }) });
+      const result = await response.json().catch(() => ({})) as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? '가입 ' + label + '을 처리하지 못했습니다.');
+      setOverview((current) => current && { ...current, signups: (current.signups ?? []).filter((item) => item.id !== member.id) });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '가입 ' + label + '을 처리하지 못했습니다.');
+    } finally {
+      setDeciding('');
+    }
+  }
 
   return <>
     <h1 className="visuallyHidden">협회 임원진 대시보드</h1>
@@ -91,10 +115,22 @@ export default function AdminPage() {
         <div className={styles.stats}>
           {admin && <div className={styles.stat}><span>활동 회원</span><strong>{activeMembers.length}명</strong><small>전체 등록 {overview.members?.length ?? 0}명</small></div>}
           {admin && <div className={styles.stat}><span>협회 직책 회원</span><strong>{officers.length}명</strong><small>협회장 · 총무 · 사무국장 · 운영지원</small></div>}
+          {overview.signups && <a href="#signup-heading" className={styles.stat}><span>가입 승인 대기</span><strong>{overview.signups.length}명</strong><small>승인하면 게시판 글쓰기 가능</small></a>}
           {canApprove && <Link href="/members/approvals" className={styles.stat}><span>협회 승인 대기</span><strong>{pendingAdmin.length}건</strong><small>협회 임원진 최종 확인 업무</small></Link>}
           <Link href="/admin/notifications" className={styles.stat}><span>읽지 않은 알림</span><strong>{unreadAlerts}건</strong><small>회원등록 · 이적 · 희망부 알림</small></Link>
           <Link href="/admin/registrations" className={styles.stat}><span>제출 선수등록</span><strong>{overview.rosterCount}건</strong><small>협회에 제출된 구장별 명단</small></Link>
         </div>
+        {overview.signups && <section className={styles.panel + ' ' + styles.signupPanel} aria-labelledby="signup-heading">
+          <div className={styles.heading}><h2 id="signup-heading">가입 승인 대기</h2><span className={styles.headingNote}>승인 전에도 게시판·공지·대회일정은 볼 수 있습니다</span></div>
+          {overview.signups.length === 0 ? <p className={styles.empty}>현재 가입 승인 대기 중인 회원이 없습니다.</p> :
+            overview.signups.map((member) => <div className={styles.row} key={member.id}>
+              <strong>{member.name} <small className={styles.signupMeta}>{member.club} · {member.rank} · {member.phone}{member.createdAt ? ' · ' + new Date(member.createdAt).toLocaleDateString('ko-KR') + ' 신청' : ''}</small></strong>
+              <span className={styles.signupActions}>
+                <button type="button" className={styles.approveButton} disabled={!!deciding} onClick={() => decideSignup(member, 'approve')}>{deciding === member.id ? '처리 중' : '승인'}</button>
+                <button type="button" className={styles.rejectButton} disabled={!!deciding} onClick={() => decideSignup(member, 'reject')}>거절</button>
+              </span>
+            </div>)}
+        </section>}
         <div className={styles.columns}>
           {canApprove && <section className={styles.panel} aria-labelledby="pending-heading">
             <div className={styles.heading}><h2 id="pending-heading">협회 승인 대기</h2><Link href="/members/approvals">전체 승인 업무 →</Link></div>

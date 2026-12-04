@@ -9,6 +9,32 @@ export const DEFAULT_APPROVER_TITLES = ['협회장', '총무'] as const;
 export function isDefaultApproverTitle(title: string | undefined) {
   return DEFAULT_APPROVER_TITLES.some((value) => value === title);
 }
+
+/** 협회 임원 업무 권한. 관리자가 직책 표에서 사람마다 체크한다. */
+export const PERMISSIONS = [
+  { key: 'permSignup', label: '가입 승인' },
+  { key: 'permTransfer', label: '이적 승인' },
+  { key: 'permNotice', label: '공지사항' },
+  { key: 'permBoard', label: '게시판 관리' },
+] as const;
+export type PermissionKey = (typeof PERMISSIONS)[number]['key'];
+export type Permissions = Record<PermissionKey, boolean>;
+
+/** 직책을 처음 줄 때의 기본 권한: 협회장·총무는 모두, 다른 임원은 공지사항·게시판 관리 */
+export function defaultPermissions(title: string | undefined): Permissions {
+  const top = isDefaultApproverTitle(title);
+  const officer = Boolean(title);
+  return { permSignup: top, permTransfer: top, permNotice: officer, permBoard: officer };
+}
+
+export function permissionsOf(user: MvpUser | null | undefined): Permissions {
+  return { permSignup: user?.permSignup === true, permTransfer: user?.permTransfer === true,
+    permNotice: user?.permNotice === true, permBoard: user?.permBoard === true };
+}
+
+function officerHas(user: MvpUser | null | undefined, key: PermissionKey) {
+  return isAssociationOfficer(user) && user?.[key] === true;
+}
 export const CLUB_POSITIONS = ['회원', '회장', '총무'] as const;
 export const PERSONAL_CLUBS = ['개인', '개인(타지역)'] as const;
 
@@ -36,8 +62,12 @@ export type MvpUser = {
   role?: UserRole;
   loginId?: string;
   associationTitle?: '' | (typeof ASSOCIATION_TITLES)[number];
-  /** 사무국장·운영지원에게 관리자가 따로 준 승인 권한 */
-  approvalGranted?: boolean;
+  /** 가입 승인 상태: 승인된 회원만 게시판에 글을 쓸 수 있다 */
+  signupStatus?: 'pending' | 'approved' | 'rejected';
+  permSignup?: boolean;
+  permTransfer?: boolean;
+  permNotice?: boolean;
+  permBoard?: boolean;
   createdAt?: string;
 };
 
@@ -93,9 +123,29 @@ export function canReviewAssociation(user: MvpUser | null | undefined) {
   return isAdmin(user) || isAssociationOfficer(user);
 }
 
-/** 이적 최종 승인 등 협회 승인 업무: 협회장·총무는 기본, 다른 임원은 관리자가 권한을 준 경우만 */
+/** 이적 최종 승인: '이적 승인' 권한을 받은 임원 */
 export function canApproveAssociation(user: MvpUser | null | undefined) {
-  return isAssociationOfficer(user) && (isDefaultApproverTitle(user?.associationTitle) || user?.approvalGranted === true);
+  return officerHas(user, 'permTransfer');
+}
+
+/** 가입 승인: 관리자 또는 '가입 승인' 권한을 받은 임원 */
+export function canApproveSignup(user: MvpUser | null | undefined) {
+  return isAdmin(user) || officerHas(user, 'permSignup');
+}
+
+/** 공지사항 작성·수정·삭제: 관리자 또는 '공지사항' 권한을 받은 임원 */
+export function canWriteNotice(user: MvpUser | null | undefined) {
+  return isAdmin(user) || officerHas(user, 'permNotice');
+}
+
+/** 게시판 남의 글 삭제: 관리자 또는 '게시판 관리' 권한을 받은 임원 */
+export function canModerateBoard(user: MvpUser | null | undefined) {
+  return isAdmin(user) || officerHas(user, 'permBoard');
+}
+
+/** 게시판 글쓰기: 가입 승인을 받은 활동 회원(관리자 포함) */
+export function canWriteBoard(user: MvpUser | null | undefined) {
+  return isAdmin(user) || Boolean(user && user.memberStatus !== 'withdrawn' && user.signupStatus === 'approved');
 }
 
 export function getUsers(): MvpUser[] {

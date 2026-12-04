@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isAssociationOfficer } from '@/lib/mvpAuth';
+import { canModerateBoard, canWriteBoard, canWriteNotice, isAssociationOfficer } from '@/lib/mvpAuth';
 import { actor, db, logServerError, sameOrigin } from '@/lib/mvpServer';
 import { authorKey, postView, validPostInput } from '@/lib/mvpPostsServer';
 import {
@@ -44,8 +44,8 @@ export async function PATCH(request: Request, context: Context) {
     const { data: existing } = await db().from('mvp_posts').select('*').eq('id', id).single();
     const ownsPost = existing?.author_key === authorKey(current);
     const canEdit = existing?.kind === 'notice'
-      ? isAssociationOfficer(current.user)
-      : ownsPost;
+      ? current.admin || canWriteNotice(current.user)
+      : ownsPost && (current.admin || canWriteBoard(current.user));
     if (!existing || !canEdit)
       return NextResponse.json({ message: '수정 권한이 없습니다.' }, { status: 403 });
     const body = await request.json().catch(() => null);
@@ -98,9 +98,10 @@ export async function DELETE(request: Request, context: Context) {
     if (!current) return NextResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
     const { id } = await context.params;
     const { data: existing } = await db().from('mvp_posts').select('kind,author_key').eq('id', id).single();
+    // 공지: 공지사항 권한 / 게시판: 글쓴이 본인 또는 게시판 관리 권한(임원·관리자)
     if (!existing || (existing.kind === 'notice'
-      ? !isAssociationOfficer(current.user)
-      : existing.author_key !== authorKey(current) && !current.admin))
+      ? !(current.admin || canWriteNotice(current.user))
+      : existing.author_key !== authorKey(current) && !(current.admin || canModerateBoard(current.user))))
       return NextResponse.json({ message: '삭제 권한이 없습니다.' }, { status: 403 });
     const files = await postFiles(id);
     const { error } = await db().from('mvp_posts').delete().eq('id', id);

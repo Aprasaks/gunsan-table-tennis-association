@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { refreshCurrentUser } from '@/lib/mvpAuth';
+import { canWriteBoard, refreshCurrentUser } from '@/lib/mvpAuth';
 import type { BoardPost } from '@/lib/mvpBoard';
 
 const PAGE_SIZE = 15;
@@ -60,6 +60,11 @@ export default function BoardPage() {
     setWriting(true);
     try {
       const user = await refreshCurrentUser();
+      if (user && !canWriteBoard(user)) {
+        alert('게시판 글쓰기는 협회 임원의 가입 승인 후 이용할 수 있습니다.\n승인 전에도 게시판·공지사항·대회일정은 모두 볼 수 있습니다.');
+        setWriting(false);
+        return;
+      }
       router.push(user ? '/board/write' : '/login');
     } catch {
       setError('로그인 정보를 확인하지 못했습니다. 다시 시도해주세요.');

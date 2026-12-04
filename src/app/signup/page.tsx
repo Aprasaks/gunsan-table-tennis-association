@@ -107,7 +107,7 @@ export default function SignupPage() {
     const response = await fetch('/api/mvp/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, phone }) });
     const result = await response.json();
     if (!response.ok) { setMessage(result.message ?? '가입하지 못했습니다.'); return; }
-    alert('회원가입이 완료되었습니다. 로그인해 주세요.');
+    alert('회원가입 신청이 완료되었습니다. 로그인해 주세요.\n게시판 글쓰기는 협회 임원의 가입 승인 후 이용할 수 있습니다. (게시판·공지·대회일정 보기는 바로 가능합니다)');
     router.push('/login');
   }
 

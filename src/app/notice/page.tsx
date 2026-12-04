@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { actor, db, logServerError } from '@/lib/mvpServer';
-import { isAssociationOfficer } from '@/lib/mvpAuth';
+import { isAssociationOfficer, canWriteNotice } from '@/lib/mvpAuth';
 import { postView } from '@/lib/mvpPostsServer';
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +29,7 @@ export default async function NoticePage({ searchParams }: Props) {
   let canWrite = false;
   try {
     const current = await actor();
-    canWrite = isAssociationOfficer(current?.user);
+    canWrite = Boolean(current?.admin || canWriteNotice(current?.user));
     const canSeePrivate = Boolean(current?.admin || isAssociationOfficer(current?.user));
     let query = db().from('mvp_posts').select('*', { count: 'exact' })
       .eq('kind', 'notice')

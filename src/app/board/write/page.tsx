@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import PostEditor from '@/app/PostEditor';
-import { refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
+import { canWriteBoard, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 
 export default function BoardWritePage() {
   const router = useRouter();
@@ -17,6 +17,7 @@ export default function BoardWritePage() {
     refreshCurrentUser().then((current) => {
       if (!active) return;
       if (!current) { router.replace('/login'); return; }
+      if (!canWriteBoard(current)) { alert('게시판 글쓰기는 협회 임원의 가입 승인 후 이용할 수 있습니다.\n승인 전에도 게시판·공지사항·대회일정은 모두 볼 수 있습니다.'); router.replace('/board'); return; }
       setUser(current);
       setPostId(crypto.randomUUID());
     }).catch(() => {

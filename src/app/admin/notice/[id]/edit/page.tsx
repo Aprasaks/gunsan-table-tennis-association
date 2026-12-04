@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import PostEditor from '@/app/PostEditor';
-import { isAssociationOfficer, refreshCurrentUser } from '@/lib/mvpAuth';
+import { canWriteNotice, refreshCurrentUser } from '@/lib/mvpAuth';
 import type { NoticeVisibility } from '@/lib/mvpContent';
 import type { PostAttachment } from '@/lib/postUploads';
 
@@ -30,7 +30,7 @@ export default function EditNoticePage() {
       try {
         const current = await refreshCurrentUser();
         if (!active) return;
-        if (!isAssociationOfficer(current)) { router.replace('/notice'); return; }
+        if (!canWriteNotice(current)) { router.replace('/notice'); return; }
         const response = await fetch('/api/mvp/posts/' + params.id, { cache: 'no-store' });
         const result = await response.json().catch(() => null) as { post?: EditableNotice; message?: string } | null;
         if (!active) return;

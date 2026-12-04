@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isAssociationOfficer } from '@/lib/mvpAuth';
+import { canWriteBoard, canWriteNotice, isAssociationOfficer } from '@/lib/mvpAuth';
 import { actor, db, logServerError, sameOrigin } from '@/lib/mvpServer';
 import { authorKey, authorName, postView, validPostInput, type PostKind } from '@/lib/mvpPostsServer';
 import { materializeUploads, normalizePostHtml, parseUploadDescriptors, PostFileInputError, removeStoredFiles } from '@/lib/postFilesServer';
@@ -49,8 +49,12 @@ export async function POST(request: NextRequest) {
   let insertedPost = false;
   try {
     const current = await actor();
-    if (!current || (kind === 'notice' && !isAssociationOfficer(current.user)))
-      return NextResponse.json({ message: '글쓰기 권한이 없습니다.' }, { status: 403 });
+    if (!current) return NextResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
+    // 공지: 관리자·공지사항 권한 임원 / 게시판: 관리자·가입 승인된 회원
+    if (kind === 'notice' && !(current.admin || canWriteNotice(current.user)))
+      return NextResponse.json({ message: '공지사항 작성 권한이 없습니다.' }, { status: 403 });
+    if (kind === 'board' && !(current.admin || canWriteBoard(current.user)))
+      return NextResponse.json({ message: '가입 승인 후 게시판에 글을 쓸 수 있습니다.' }, { status: 403 });
     const body = await request.json().catch(() => null);
     const postId = body?.id;
     if (!isUuid(postId)) return NextResponse.json({ message: '게시글 정보를 확인해주세요.' }, { status: 400 });

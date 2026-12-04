@@ -13,3 +13,13 @@ a.stat:hover,a.stat:focus-visible{background:#fcf7f7;border-color:#cdaeb1;border
 .quickLinks a{background:#fff;border:1px solid #d4cfcd;color:#8b2733}
 .quickLinks a:hover,.quickLinks a:focus-visible{background:#fcf4f4;border-color:#c99da3}
 @media(prefers-reduced-motion:reduce){.stat{transition:none}}
+
+/* 가입 승인 대기 */
+.signupPanel{margin-bottom:18px}
+.headingNote{font-size:12.5px;color:#6d7c87}
+.signupMeta{display:block;margin-top:3px;font-weight:400;font-size:12.5px;color:#6d7c87}
+.signupActions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.approveButton,.rejectButton{border-radius:3px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.approveButton{border:1px solid #a82b39;background:#a32835;color:#fff}
+.rejectButton{border:1px solid #d4cfcd;background:#fff;color:#5a626a}
+.approveButton:disabled,.rejectButton:disabled{opacity:.55;cursor:default}

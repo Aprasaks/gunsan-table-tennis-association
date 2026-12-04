@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { isAdmin, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
+import { canModerateBoard, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import type { BoardPost } from '@/lib/mvpBoard';
 import RichContentViewer from '@/app/RichContentViewer';
 
@@ -45,7 +45,7 @@ export default function BoardDetailPage() {
 
   async function removePost() {
     if (!post || post.kind !== 'board' || !user || deleting) return;
-    if (post.authorId !== user.id && !isAdmin(user)) return;
+    if (post.authorId !== user.id && !canModerateBoard(user)) return;
     if (!window.confirm('이 게시글을 삭제하시겠습니까? 삭제 후에는 복구할 수 없습니다.')) return;
 
     setDeleting(true);
@@ -75,7 +75,7 @@ export default function BoardDetailPage() {
   }
 
   const isOwner = Boolean(user && user.id === post.authorId);
-  const canDelete = Boolean(user && (isOwner || isAdmin(user)));
+  const canDelete = Boolean(user && (isOwner || canModerateBoard(user)));
 
   return (
     <div className="siteShell pageContent boardDetailWrap">

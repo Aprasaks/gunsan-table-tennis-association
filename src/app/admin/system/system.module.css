@@ -41,3 +41,4 @@
 /* 표가 화면보다 넓을 때도 '적용'(저장) 버튼 칸은 오른쪽에 붙어 보이게 */
 .roleTable th:last-child,.roleTable td:last-child:not([colspan]){position:sticky;right:0;z-index:1;background:#fff;box-shadow:-8px 0 8px -8px rgba(0,0,0,.18)}
 .roleTable th:last-child{background:#f6f5f4}
+.permissionGrid{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 14px}

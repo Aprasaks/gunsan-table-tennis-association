@@ -33,7 +33,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       return NextResponse.json({ ok: true });
     }
     if (!['approve', 'reject'].includes(action) || !current.user || !canApproveAssociation(current.user)) {
-      return NextResponse.json({ message: '협회장·총무 또는 승인 권한을 받은 임원만 승인할 수 있습니다.' }, { status: 403 });
+      return NextResponse.json({ message: '이적 승인 권한을 받은 협회 임원만 승인할 수 있습니다.' }, { status: 403 });
     }
     if (transfer.status === 'pending_source_chair') {
       return NextResponse.json({ message: '기존 동호회 회장의 서명 확인이 완료되지 않았습니다.' }, { status: 409 });

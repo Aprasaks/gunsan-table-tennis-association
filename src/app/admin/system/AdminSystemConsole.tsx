@@ -2,17 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { ASSOCIATION_TITLES, CLUB_POSITIONS, isDefaultApproverTitle, isPersonalClub, SINGLE_ASSOCIATION_TITLES, type MvpUser } from '@/lib/mvpAuth';
+import { ASSOCIATION_TITLES, CLUB_POSITIONS, defaultPermissions, isPersonalClub, PERMISSIONS, permissionsOf, SINGLE_ASSOCIATION_TITLES, type MvpUser, type PermissionKey, type Permissions } from '@/lib/mvpAuth';
 import styles from './system.module.css';
 
-type RoleDraft = { associationTitle: string; position: string; approvalGranted: boolean };
+type RoleDraft = { associationTitle: string; position: string; permissions: Permissions };
 
 function originalRole(user: MvpUser): RoleDraft {
-  return { associationTitle: user.associationTitle ?? '', position: user.position, approvalGranted: user.approvalGranted === true };
+  return { associationTitle: user.associationTitle ?? '', position: user.position, permissions: permissionsOf(user) };
 }
 
-function canGrantApproval(title: string) {
-  return Boolean(title) && !isDefaultApproverTitle(title);
+function permissionSummary(permissions: Permissions) {
+  const granted = PERMISSIONS.filter(({ key }) => permissions[key]).map(({ label }) => label);
+  return granted.length ? granted.join(', ') : '없음';
 }
 
 function nameLabel(user: MvpUser) {
@@ -63,27 +64,40 @@ export default function AdminSystemConsole() {
   function roleChanged(user: MvpUser, role: RoleDraft) {
     const original = originalRole(user);
     return role.associationTitle !== original.associationTitle || role.position !== original.position ||
-      (canGrantApproval(role.associationTitle) && role.approvalGranted !== original.approvalGranted);
+      (Boolean(role.associationTitle) && PERMISSIONS.some(({ key }) => role.permissions[key] !== original.permissions[key]));
   }
 
   function roleFor(user: MvpUser) {
     return drafts[user.id] ?? originalRole(user);
   }
 
-  function changeRole<K extends keyof RoleDraft>(user: MvpUser, field: K, value: RoleDraft[K]) {
+  function changeRole(user: MvpUser, field: 'associationTitle' | 'position', value: string) {
     setNotice('');
     setError('');
-    setDrafts((current) => ({
-      ...current,
-      [user.id]: { ...(current[user.id] ?? originalRole(user)), [field]: value },
-    }));
+    setDrafts((current) => {
+      const base = current[user.id] ?? originalRole(user);
+      // 협회 직책을 바꾸면 그 직책의 기본 권한으로 체크를 다시 맞춘다 (협회장·총무 = 모두)
+      const next = field === 'associationTitle'
+        ? { ...base, associationTitle: value, permissions: value === (user.associationTitle ?? '') ? permissionsOf(user) : defaultPermissions(value) }
+        : { ...base, position: value };
+      return { ...current, [user.id]: next };
+    });
+  }
+
+  function togglePermission(user: MvpUser, key: PermissionKey, value: boolean) {
+    setNotice('');
+    setError('');
+    setDrafts((current) => {
+      const base = current[user.id] ?? originalRole(user);
+      return { ...current, [user.id]: { ...base, permissions: { ...base.permissions, [key]: value } } };
+    });
   }
 
   async function saveRole(user: MvpUser) {
     const role = roleFor(user);
     if (!roleChanged(user, role)) return;
-    const approval = !role.associationTitle ? '없음' : isDefaultApproverTitle(role.associationTitle) ? '기본 부여' : role.approvalGranted ? '부여' : '없음';
-    if (!window.confirm(nameLabel(user) + ' 계정의 직책을 변경하시겠습니까?\n\n협회 직책: ' + (role.associationTitle || '없음') + '\n승인 권한: ' + approval + '\n동호회 직책: ' + role.position)) return;
+    const granted = role.associationTitle ? permissionSummary(role.permissions) : '없음';
+    if (!window.confirm(nameLabel(user) + ' 계정의 직책을 변경하시겠습니까?\n\n협회 직책: ' + (role.associationTitle || '없음') + '\n업무 권한: ' + granted + '\n동호회 직책: ' + role.position)) return;
     setSaving(user.id);
     setError('');
     setNotice('');
@@ -95,7 +109,7 @@ export default function AdminSystemConsole() {
           associationTitle: role.associationTitle,
           position: role.position,
           memberStatus: user.memberStatus ?? 'active',
-          approvalGranted: role.approvalGranted,
+          ...(role.associationTitle ? { permissions: role.permissions } : {}),
         }),
       });
       const result = await response.json() as { user?: MvpUser; message?: string };
@@ -140,7 +154,7 @@ export default function AdminSystemConsole() {
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
-              <div><h2>협회 임원 지정 현황</h2><p>협회 직책은 동호회 직책과 별개로 부여합니다. 이적 최종 승인 등 승인 업무는 협회장·총무가 기본으로 맡고, 사무국장·운영지원은 아래 표에서 ‘승인 가능’을 켜야 할 수 있습니다.</p></div>
+              <div><h2>협회 임원 지정 현황</h2><p>협회 직책은 동호회 직책과 별개로 부여합니다. 업무 권한(가입 승인·이적 승인·공지사항·게시판 관리)은 아래 표에서 사람마다 체크합니다. 협회장·총무는 처음에 모두 체크되고, 다른 임원은 공지사항·게시판 관리만 체크됩니다.</p></div>
               <a href="#role-management" className={styles.textLink}>직책 지정하기 ↓</a>
             </div>
             <div className={styles.officerRows}>
@@ -150,7 +164,7 @@ export default function AdminSystemConsole() {
                   <div className={styles.officerRow} key={title}>
                     <strong>{title}</strong>
                     <span>{assigned.length ? assigned.map((member) => nameLabel(member) +
-                      (isDefaultApproverTitle(title) || member.approvalGranted ? ' · 승인 권한' : '')).join(', ') : '미지정'}</span>
+                      ' · 권한: ' + permissionSummary(permissionsOf(member))).join(' / ') : '미지정'}</span>
                   </div>
                 );
               })}
@@ -201,7 +215,7 @@ export default function AdminSystemConsole() {
             </div>
             <div className={styles.tableScroll}>
               <table className={styles.roleTable}>
-                <thead><tr><th>이름</th><th>소속</th><th>상태</th><th>협회 직책</th><th>승인 권한</th><th>동호회 직책</th><th>적용</th></tr></thead>
+                <thead><tr><th>이름</th><th>소속</th><th>상태</th><th>협회 직책</th><th>업무 권한</th><th>동호회 직책</th><th>적용</th></tr></thead>
                 <tbody>
                   {filtered.map((member) => {
                     const draft = roleFor(member);
@@ -226,13 +240,14 @@ export default function AdminSystemConsole() {
                           </select>
                         </td>
                         <td>
-                          {!draft.associationTitle ? <span className={styles.muted}>-</span>
-                            : isDefaultApproverTitle(draft.associationTitle) ? <span>기본 부여</span>
-                            : <label className={styles.approvalToggle}>
-                                <input type="checkbox" checked={draft.approvalGranted} disabled={inactive || !!saving}
-                                  onChange={(event) => changeRole(member, 'approvalGranted', event.target.checked)} />
-                                승인 가능
-                              </label>}
+                          {!draft.associationTitle ? <span className={styles.muted}>협회 직책을 먼저 지정</span>
+                            : <div className={styles.permissionGrid}>
+                                {PERMISSIONS.map(({ key, label }) => <label className={styles.approvalToggle} key={key}>
+                                  <input type="checkbox" checked={draft.permissions[key]} disabled={inactive || !!saving}
+                                    onChange={(event) => togglePermission(member, key, event.target.checked)} />
+                                  {label}
+                                </label>)}
+                              </div>}
                         </td>
                         <td>
                           <select aria-label={member.name + ' 동호회 직책'} value={draft.position}
@@ -250,7 +265,7 @@ export default function AdminSystemConsole() {
                 </tbody>
               </table>
             </div>
-            <p className={styles.footnote}>‘개인’과 ‘개인(타지역)’ 계정에는 동호회 회장·총무 직책을 줄 수 없습니다. 동호회 회장은 이적 신청 결재(보내는 쪽·받는 쪽)와 소속 회원 조회를, 회장·총무는 선수등록 명단 제출을 할 수 있습니다. 이적 최종 승인은 협회장·총무와 ‘승인 가능’을 켠 임원이 합니다.</p>
+            <p className={styles.footnote}>‘개인’과 ‘개인(타지역)’ 계정에는 동호회 회장·총무 직책을 줄 수 없습니다. 동호회 회장은 이적 신청 결재(보내는 쪽·받는 쪽)와 소속 회원 조회를, 회장·총무는 선수등록 명단 제출을 할 수 있습니다. 이적 최종 승인·가입 승인·공지사항 작성·게시판 글 삭제는 해당 업무 권한이 체크된 임원만 할 수 있습니다.</p>
           </section>
         </>
       )}

@@ -52,7 +52,7 @@ export default function MembersPage() {
     }
 
     if (!canApproveAssociation(currentUser)) {
-      alert('이적 최종 승인은 협회장·총무 또는 승인 권한을 받은 임원만 이용할 수 있습니다.');
+      alert('이적 최종 승인은 이적 승인 권한을 받은 협회 임원만 이용할 수 있습니다.');
       return;
     }
     router.push('/members/approvals');
@@ -75,7 +75,7 @@ export default function MembersPage() {
           </article>
           <article className="memberServiceCard">
             <span>03</span><h2>협회 승인 업무</h2>
-            <p className="memberServiceAccess"><span>이용 권한</span><strong>협회장 · 총무 (다른 임원은 관리자가 권한 부여)</strong></p>
+            <p className="memberServiceAccess"><span>이용 권한</span><strong>이적 승인 권한을 받은 협회 임원</strong></p>
             <Link href="/members/approvals" onClick={openApprovals}>승인 업무 보기</Link>
           </article>
         </div>

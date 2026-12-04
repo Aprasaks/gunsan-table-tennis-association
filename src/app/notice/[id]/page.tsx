@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { actor, db, logServerError } from '@/lib/mvpServer';
 import { postView } from '@/lib/mvpPostsServer';
-import { isAssociationOfficer } from '@/lib/mvpAuth';
+import { isAssociationOfficer, canWriteNotice } from '@/lib/mvpAuth';
 import { postFiles } from '@/lib/postFilesServer';
 import RichContentViewer from '@/app/RichContentViewer';
 import NoticeActions from './NoticeActions';
@@ -28,7 +28,7 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
     return [];
   });
   const notice = postView(row, files);
-  const canEdit = isAssociationOfficer(current?.user);
+  const canEdit = Boolean(current?.admin || canWriteNotice(current?.user));
 
   return (
     <div className="siteShell pageContent noticeDetailWrap">

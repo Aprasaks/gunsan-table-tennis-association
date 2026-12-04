@@ -63,7 +63,10 @@ export function publicMember(row: Record<string, any>): MvpUser {
   return {
     id: row.id, name: row.name, birthDate: row.birth_date, gender: row.gender,
     phone: row.phone, club: row.club, rank: row.rank, position: row.position,
-    associationTitle: row.association_title, approvalGranted: row.approval_granted === true, memberStatus: row.member_status,
+    associationTitle: row.association_title, memberStatus: row.member_status,
+    signupStatus: row.signup_status ?? 'approved',
+    permSignup: row.perm_signup === true, permTransfer: row.perm_transfer === true,
+    permNotice: row.perm_notice === true, permBoard: row.perm_board === true,
     createdAt: row.created_at,
     signatureDataUrl: row.signature_data_url ?? undefined, passwordHash: '',
     role: 'member',

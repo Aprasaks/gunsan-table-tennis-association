@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import PostEditor from '@/app/PostEditor';
-import { isAssociationOfficer, refreshCurrentUser } from '@/lib/mvpAuth';
+import { canWriteNotice, refreshCurrentUser } from '@/lib/mvpAuth';
 
 export default function NewNoticePage() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export default function NewNoticePage() {
     let active = true;
     refreshCurrentUser().then((current) => {
       if (!active) return;
-      if (!isAssociationOfficer(current)) { router.replace('/notice'); return; }
+      if (!canWriteNotice(current)) { router.replace('/notice'); return; }
       setPostId(crypto.randomUUID());
       setReady(true);
     }).catch(() => {
