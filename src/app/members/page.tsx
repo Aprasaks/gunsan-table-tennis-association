@@ -1,12 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { MouseEvent } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { canApproveAssociation, canSubmitClubRoster, getCurrentUser, isAdmin, isPersonalClub } from '@/lib/mvpAuth';
+import { canApproveAssociation, canSubmitClubRoster, getCurrentUser, isAdmin, isAssociationOfficer, isPersonalClub, refreshCurrentUser } from '@/lib/mvpAuth';
 
 export default function MembersPage() {
   const router = useRouter();
+  // 협회 승인 업무 카드는 협회 직책(협회장·총무·사무국장·운영지원)이 있는 사람에게만 보인다
+  const [officer, setOfficer] = useState(false);
+  useEffect(() => {
+    let active = true;
+    refreshCurrentUser().then((user) => { if (active) setOfficer(isAssociationOfficer(user)); }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   function openRegistration(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
@@ -62,7 +69,7 @@ export default function MembersPage() {
     <>
       <h1 className="visuallyHidden">회원등록 · 이적</h1>
       <section className="siteShell pageContent">
-        <div className="memberServiceGrid">
+        <div className={'memberServiceGrid' + (officer ? '' : ' memberServiceGridTwo')}>
           <article className="memberServiceCard">
             <span>01</span><h2>회원등록</h2>
             <p className="memberServiceAccess"><span>이용 권한</span><strong>동호회 회장 · 총무만</strong></p>
@@ -73,11 +80,11 @@ export default function MembersPage() {
             <p className="memberServiceAccess"><span>이용 권한</span><strong>동호회 회장만</strong></p>
             <Link href="/members/transfer" onClick={openTransfer}>이적 신청하기</Link>
           </article>
-          <article className="memberServiceCard">
+          {officer && <article className="memberServiceCard">
             <span>03</span><h2>협회 승인 업무</h2>
             <p className="memberServiceAccess"><span>이용 권한</span><strong>이적 승인 권한을 받은 협회 임원</strong></p>
             <Link href="/members/approvals" onClick={openApprovals}>승인 업무 보기</Link>
-          </article>
+          </article>}
         </div>
       </section>
     </>

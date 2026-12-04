@@ -153,3 +153,6 @@ svg{display:block}
 
 /* 협회 인사말 단독 페이지는 빈 조직 안내 영역 없이 마무리한다. */
 .associationPage > .presidentGreeting:last-child { margin-bottom: 0; }
+
+/* 협회 승인 업무 카드가 없을 때(임원이 아닌 사람) 두 칸으로 */
+@media(min-width:721px){.memberServiceGridTwo{grid-template-columns:repeat(2,1fr)}}
