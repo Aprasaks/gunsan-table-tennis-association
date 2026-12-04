@@ -208,6 +208,28 @@ export default function AssociationPage() {
     }
   }
 
+  /** 홈페이지 회원 아이디 삭제. 되돌릴 수 없다. */
+  async function deleteMember(member: MvpUser) {
+    const question = member.name + ' (' + member.club + ' · ' + member.phone + ') 회원의 아이디를 삭제할까요?\n\n' +
+      '· 삭제하면 되돌릴 수 없고, 이 회원은 로그인할 수 없습니다.\n' +
+      '· 같은 휴대폰번호로 다시 가입할 수 있습니다.\n' +
+      '· 이적 기록은 이름으로 남습니다.';
+    if (!window.confirm(question)) return;
+    if (!window.confirm('정말 삭제할까요? ' + member.name + ' 님의 아이디가 완전히 지워집니다.')) return;
+    setDeciding(member.id);
+    setError('');
+    try {
+      const response = await fetch('/api/mvp/members/' + member.id + '/delete', { method: 'POST' });
+      const result = await response.json().catch(() => ({})) as { message?: string };
+      if (!response.ok) throw new Error(result.message ?? '삭제하지 못했습니다.');
+      setMembers((current) => current.filter((item) => item.id !== member.id));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '삭제하지 못했습니다.');
+    } finally {
+      setDeciding('');
+    }
+  }
+
   async function decideSignup(member: MvpUser, action: 'approve' | 'reject') {
     const label = action === 'approve' ? '승인' : '거절';
     if (!window.confirm(member.name + ' (' + member.club + ') 님의 가입을 ' + label + '할까요?')) return;
@@ -408,17 +430,21 @@ export default function AssociationPage() {
 
           {view === 'site' && <section className={styles.section}>
             <h3>홈페이지 회원</h3>
-            <p className={styles.sub}>홈페이지에 가입한 회원입니다. 선수등록 명단과는 따로 관리됩니다.</p>
+            <p className={styles.sub}>홈페이지에 가입한 회원입니다. 선수등록 명단과는 따로 관리됩니다.{canSignup ? ' [삭제]를 누르면 아이디가 완전히 지워집니다.' : ''}</p>
             {filterBar(false, filteredSite.length)}
             {filteredSite.length === 0 ? <p className={styles.empty}>해당하는 회원이 없습니다.</p> :
               <div className={styles.tableWrap}><table className={styles.table}>
-                <thead><tr><th>번호</th><th>소속</th><th>이름</th><th>성별</th><th>부수</th><th>직책</th><th>가입</th><th>가입일</th><th>연락처</th></tr></thead>
+                <thead><tr><th>번호</th><th>소속</th><th>이름</th><th>성별</th><th>부수</th><th>직책</th><th>가입</th><th>가입일</th><th>연락처</th>{canSignup && <th>처리</th>}</tr></thead>
                 <tbody>{filteredSite.map((m, i) => { const d = divisionOf(m.rank); return <tr key={m.id}>
                   <td className={styles.num}>{i + 1}</td><td>{m.club}</td><td className={styles.name}>{m.name}</td><td>{m.gender}</td>
                   <td className={d === HOPE ? styles.hope : ''}>{d}</td>
                   <td>{[m.associationTitle && '협회 ' + m.associationTitle, m.position !== '회원' && m.position].filter(Boolean).join(', ') || '-'}</td>
                   <td className={m.signupStatus === 'pending' ? styles.wait : m.signupStatus === 'rejected' ? styles.no : ''}>{signupLabels[m.signupStatus ?? 'approved']}</td>
                   <td>{dateText(m.createdAt)}</td><td>{m.phone}</td>
+                  {canSignup && <td>{m.id === viewer.id ? <span className={styles.zero}>본인</span>
+                    : m.associationTitle && !isAdmin(viewer) ? <span className={styles.zero}>임원</span>
+                    : <button type="button" className={styles.danger} disabled={!!deciding}
+                      onClick={() => deleteMember(m)}>{deciding === m.id ? '삭제 중' : '삭제'}</button>}</td>}
                 </tr>; })}</tbody>
               </table></div>}
           </section>}
