@@ -2,6 +2,12 @@ export type TournamentStatus = '예정' | '접수중' | '마감' | '종료';
 export type TournamentVisibility = 'public' | 'private';
 export type TournamentFileKind = 'guideline_image' | 'attachment';
 
+/** 전북탁구협회 게시글 주소에서 글 번호(wr_id)만 뽑는다. 주소 뒤에 page 같은 값이 붙어도 같은 글로 본다. */
+export function jbttaPostId(url: string | null | undefined) {
+  if (!url) return '';
+  return url.match(/[?&]wr_id=(\d+)/)?.[1] ?? '';
+}
+
 export type TournamentFile = {
   id: string;
   fileName: string;

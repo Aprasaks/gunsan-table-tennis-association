@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createAdminServerSupabase } from '@/lib/supabase/server';
 import { staticTournaments } from '@/lib/staticTournaments';
+import { jbttaPostId } from '@/lib/tournaments';
 import styles from './home.module.css';
 import MosaicHero from './MosaicHero';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site';
@@ -61,15 +62,13 @@ function staticToHome(): HomeTournament[] {
     }));
 }
 
-function combineTournaments(rows: HomeTournament[], imported: HomeTournament[]) {
+function combineTournaments(rows: HomeTournament[], curated: HomeTournament[]) {
   const selected = new Map<string, HomeTournament>();
-  for (const tournament of [...rows, ...imported]) {
+  // 정리된 목록을 먼저 넣고, 같은 원문 글(wr_id)의 DB 수집본은 건너뛴다.
+  for (const tournament of [...curated, ...rows]) {
     if (!tournament.event_start_date) continue;
-    // 같은 출처의 수집 대회와 관리자 등록 대회는 한 번만 표시한다.
-    const key = tournament.source_url || tournament.id;
-    if (!Array.from(selected.values()).some((item) => item.source_url && item.source_url === tournament.source_url)) {
-      if (!selected.has(key)) selected.set(key, tournament);
-    }
+    const key = jbttaPostId(tournament.source_url) || tournament.source_url || tournament.id;
+    if (!selected.has(key)) selected.set(key, tournament);
   }
   return Array.from(selected.values());
 }

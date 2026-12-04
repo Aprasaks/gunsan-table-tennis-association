@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { hasAdminSession } from '@/lib/adminSession';
 import { createAdminServerSupabase, createPublicServerSupabase } from '@/lib/supabase/server';
 import {
-  dayParts, daysUntil, formatDayRange, scheduleStage,
+  dayParts, daysUntil, formatDayRange, jbttaPostId, scheduleStage,
   type Tournament, type TournamentStatus, type TournamentVisibility,
 } from '@/lib/tournaments';
 import { staticTournaments } from '@/lib/staticTournaments';
@@ -119,8 +119,9 @@ export default async function SchedulePage() {
     const { data, error } = await query;
     if (!error && data) {
       const databaseItems = (data as TournamentRow[]).map(normalize);
-      const sourceUrls = new Set(staticTournaments.map((item) => item.sourceUrl).filter(Boolean));
-      items = [...staticTournaments, ...databaseItems.filter((item) => !item.sourceUrl || !sourceUrls.has(item.sourceUrl))];
+      // 같은 원문 글(wr_id)이면 정리된 목록만 남긴다. 주소 뒤 page 값은 무시한다.
+      const postIds = new Set(staticTournaments.map((item) => jbttaPostId(item.sourceUrl)).filter(Boolean));
+      items = [...staticTournaments, ...databaseItems.filter((item) => !postIds.has(jbttaPostId(item.sourceUrl)))];
     }
   }
 

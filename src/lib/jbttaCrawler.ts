@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto';
 import * as cheerio from 'cheerio';
 import { documentText, open } from 'js-hwp';
 import { createAdminServerSupabase } from '@/lib/supabase/server';
-import type { TournamentStatus, TournamentFileKind } from '@/lib/tournaments';
+import { jbttaPostId, type TournamentStatus, type TournamentFileKind } from '@/lib/tournaments';
+import { staticTournaments } from '@/lib/staticTournaments';
 
 const SOURCE_ORIGIN = 'http://jbtta.pingpongkorea.com';
 const SOURCE_BOARD = SOURCE_ORIGIN + '/bbs/board.php?bo_table=community_09';
@@ -251,7 +252,7 @@ async function listCandidates(pages: number) {
       if (!wrId || map.has(wrId)) return;
       const rowText = cleanText($(element).closest('tr').text());
       const region = JEONBUK_AREAS.find((area) => rowText.includes(area));
-      map.set(wrId, { wrId, title, url, region });
+      map.set(wrId, { wrId, title, url: SOURCE_BOARD + '&wr_id=' + wrId, region });
     });
   }
   return Array.from(map.values()).sort((a, b) => Number(b.wrId) - Number(a.wrId));
@@ -351,7 +352,7 @@ export async function scanJbtta2026Page(page: number): Promise<{ page: number; i
     const region = JEONBUK_AREAS.find((area) => rowText.includes(area));
     if (!region) return;
 
-    map.set(wrId, { wrId, title, url, region });
+    map.set(wrId, { wrId, title, url: SOURCE_BOARD + '&wr_id=' + wrId, region });
   });
 
   const items: JbttaScanItem[] = [];
@@ -402,17 +403,18 @@ export async function syncJbttaTournaments(options?: { pages?: number; maxImport
     importedItems: [],
   };
 
-  const sourceUrls = candidates.map((item) => item.url);
-  const { data: existingRows, error: existingError } = sourceUrls.length
-    ? await adminSupabase.from('tournaments').select('source_url').in('source_url', sourceUrls)
-    : { data: [], error: null };
-
+  // 이미 DB나 정리된 2026 목록에 있는 글은 글 번호로 판단해 다시 넣지 않는다.
+  const { data: existingRows, error: existingError } = await adminSupabase
+    .from('tournaments').select('source_url').like('source_url', '%wr_id=%');
   if (existingError) throw new Error(existingError.message);
-  const existing = new Set((existingRows ?? []).map((row) => String(row.source_url || '')));
+  const existing = new Set([
+    ...(existingRows ?? []).map((row) => jbttaPostId(String(row.source_url || ''))),
+    ...staticTournaments.map((item) => jbttaPostId(item.sourceUrl)),
+  ].filter(Boolean));
 
   let attempts = 0;
   for (const candidate of candidates) {
-    if (existing.has(candidate.url)) {
+    if (existing.has(candidate.wrId)) {
       result.skippedExisting += 1;
       continue;
     }
