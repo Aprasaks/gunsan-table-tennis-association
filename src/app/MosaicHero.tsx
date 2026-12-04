@@ -26,6 +26,17 @@ const PREVIEW_WIDTH = 220;
 const pad = (index: number) => String(index).padStart(3, '0');
 const photoSrc = (index: number) => '/mosaic/photos/' + pad(index) + '.webp';
 const thumbSrc = (index: number) => '/mosaic/thumbs/' + pad(index) + '.webp';
+/** 휴대폰 화면에는 720px(평균 35KB)이면 충분하다. 원본은 1280px(평균 78KB). */
+const mediumSrc = (index: number) => '/mosaic/medium/' + pad(index) + '.webp';
+const viewerSrc = (index: number) =>
+  typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches ? mediumSrc(index) : photoSrc(index);
+
+/** 앞뒤 사진을 미리 받아 두어 넘길 때 바로 뜨게 한다. */
+function preload(src: string) {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = src;
+}
 
 /** object-position 값("62% 50%")을 0~1 비율로 바꾼다. */
 function positionRatio(value: string, axis: 0 | 1) {
@@ -44,6 +55,7 @@ export default function MosaicHero({ className }: { className?: string }) {
   const frameRef = useRef(0);
   const [hover, setHover] = useState<Hover | null>(null);
   const [photo, setPhoto] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState<number | null>(null);
 
   const loadMap = useCallback(async () => {
     if (!mapRef.current) mapRef.current = await fetch('/mosaic/map.json').then((r) => r.json());
@@ -139,6 +151,16 @@ export default function MosaicHero({ className }: { className?: string }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [photo]);
 
+  // 사진을 열면 앞뒤 사진의 작은 판과 큰 판을 미리 받아 둔다.
+  useEffect(() => {
+    const count = mapRef.current?.count ?? 0;
+    if (photo == null || !count) return;
+    for (const next of [(photo + 1) % count, (photo - 1 + count) % count]) {
+      preload(thumbSrc(next));
+      preload(viewerSrc(next));
+    }
+  }, [photo]);
+
   const count = mapRef.current?.count ?? 0;
 
   // 미리보기는 커서 오른쪽 아래에 두고, 화면 끝에 닿으면 반대편으로 넘긴다.
@@ -153,7 +175,8 @@ export default function MosaicHero({ className }: { className?: string }) {
 
   return (
     <>
-      <picture className={className} onClick={onClick} onMouseMove={onMouseMove} onMouseLeave={onMouseLeave} onMouseEnter={loadMap}>
+      <picture className={className} onClick={onClick} onMouseMove={onMouseMove} onMouseLeave={onMouseLeave} onMouseEnter={loadMap}
+        onTouchStart={() => { void loadMap(); }}>
         <source media={MOBILE_QUERY} srcSet="/images/hero-mosaic-mobile.webp" />
         <img
           ref={imgRef}
@@ -190,8 +213,16 @@ export default function MosaicHero({ className }: { className?: string }) {
         {photo != null && (
           <figure className={styles.figure}>
             <button type="button" autoFocus className={styles.close} aria-label="닫기" onClick={() => setPhoto(null)}>×</button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photoSrc(photo)} alt={'2026 군산시 한마음 탁구대회 사진 ' + (photo + 1)} />
+            {/* 작은 사진(이미 받아 둔 썸네일)을 먼저 보여주고, 큰 사진이 다 오면 그 위에 덮는다. */}
+            <div className={styles.frame}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.thumb} src={thumbSrc(photo)} alt="" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img key={photo} className={styles.full} data-ready={loaded === photo ? '' : undefined}
+                src={viewerSrc(photo)} alt={'2026 군산시 한마음 탁구대회 사진 ' + (photo + 1)}
+                decoding="async" onLoad={() => setLoaded(photo)}
+                ref={(el) => { if (el?.complete && el.naturalWidth) setLoaded(photo); }} />
+            </div>
             <figcaption>
               <span>2026 군산시 한마음 탁구대회</span>
               <span className={styles.counter}>{photo + 1} / {count}</span>
