@@ -12,6 +12,7 @@ export type BoardPost = {
   date: string;
   createdAt: string;
   updatedAt?: string;
+  viewCount?: number;
   attachments: BoardAttachment[];
 };
 

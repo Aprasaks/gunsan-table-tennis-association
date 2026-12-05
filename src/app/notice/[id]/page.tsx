@@ -6,6 +6,7 @@ import { postFiles } from '@/lib/postFilesServer';
 import RichContentViewer from '@/app/RichContentViewer';
 import NoticeActions from './NoticeActions';
 import PostComments from '@/app/PostComments';
+import PostViewCount from '@/app/PostViewCount';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,6 +39,7 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
           <h1>{notice.title}{notice.visibility === 'private' && <span className="noticePrivateBadge noticePrivateBadgeDetail">비공개</span>}</h1>
           <div className="noticeDetailMeta">
             <span><strong>등록일</strong> <time dateTime={notice.createdAt.slice(0, 10)}>{notice.date}</time></span>
+            <PostViewCount postId={notice.id} initial={notice.viewCount} />
             {notice.updatedAt && new Date(notice.updatedAt).getTime() > new Date(notice.createdAt).getTime() + 1000 && <span>수정된 글</span>}
           </div>
         </header>

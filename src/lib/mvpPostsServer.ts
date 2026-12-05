@@ -16,7 +16,7 @@ export function postView(row: Record<string, any>, files: StoredPostFile[] = [])
   return { id: row.id, kind: row.kind, title: row.title, contentHtml: row.content_html,
     visibility: row.visibility, authorId: row.author_key, authorName: row.author_name,
     attachments: [...storedAttachments, ...legacyAttachments], date: new Date(row.created_at).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }).replace(/\s/g, ''),
-    createdAt: row.created_at, updatedAt: row.updated_at };
+    createdAt: row.created_at, updatedAt: row.updated_at, viewCount: Number(row.view_count) || 0 };
 }
 
 export function sanitizeHtml(html: string) {

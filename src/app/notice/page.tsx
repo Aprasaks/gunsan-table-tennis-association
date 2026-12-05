@@ -77,10 +77,11 @@ export default async function NoticePage({ searchParams }: Props) {
           <th scope="col">제목</th>
           <th scope="col" className="boardAuthorColumn">작성자</th>
           <th scope="col" className="boardDateColumn">등록일</th>
+          <th scope="col" className="boardViewColumn">조회</th>
         </tr></thead>
         <tbody>
           {notices.length === 0 && (
-            <tr><td colSpan={4} className="boardEmpty">
+            <tr><td colSpan={5} className="boardEmpty">
               {error ? '목록을 표시할 수 없습니다.' : search ? '검색 결과가 없습니다.' : '등록된 공지사항이 없습니다.'}
             </td></tr>
           )}
@@ -93,6 +94,7 @@ export default async function NoticePage({ searchParams }: Props) {
               </td>
               <td className="boardAuthorCell">{notice.authorName}</td>
               <td className="boardDateCell"><time dateTime={notice.createdAt.slice(0, 10)}>{notice.date}</time></td>
+              <td className="boardViewCell">{(notice.viewCount ?? 0).toLocaleString('ko-KR')}</td>
             </tr>
           ))}
         </tbody>

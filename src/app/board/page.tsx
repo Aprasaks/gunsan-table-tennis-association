@@ -121,21 +121,23 @@ export default function BoardPage() {
             <th scope="col">제목</th>
             <th scope="col" className="boardAuthorColumn">작성자</th>
             <th scope="col" className="boardDateColumn">작성일</th>
+            <th scope="col" className="boardViewColumn">조회</th>
           </tr>
         </thead>
         <tbody>
           {loading ? (
-            <tr><td colSpan={4} className="boardEmpty" role="status">게시글을 불러오는 중입니다.</td></tr>
+            <tr><td colSpan={5} className="boardEmpty" role="status">게시글을 불러오는 중입니다.</td></tr>
           ) : error ? (
-            <tr><td colSpan={4} className="boardEmpty">목록을 표시할 수 없습니다.</td></tr>
+            <tr><td colSpan={5} className="boardEmpty">목록을 표시할 수 없습니다.</td></tr>
           ) : posts.length === 0 ? (
-            <tr><td colSpan={4} className="boardEmpty">{search ? '검색 결과가 없습니다.' : '아직 등록된 게시글이 없습니다.'}</td></tr>
+            <tr><td colSpan={5} className="boardEmpty">{search ? '검색 결과가 없습니다.' : '아직 등록된 게시글이 없습니다.'}</td></tr>
           ) : posts.map((post, index) => (
             <tr key={post.id}>
               <td className="boardNumber">{total - (page - 1) * PAGE_SIZE - index}</td>
               <td className="boardTitleCell"><Link href={'/board/' + post.id}>{post.title}</Link></td>
               <td className="boardAuthorCell">{post.authorName}</td>
               <td className="boardDateCell"><time dateTime={post.createdAt.slice(0, 10)}>{post.date}</time></td>
+              <td className="boardViewCell">{(post.viewCount ?? 0).toLocaleString('ko-KR')}</td>
             </tr>
           ))}
         </tbody>

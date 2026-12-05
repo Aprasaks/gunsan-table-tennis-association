@@ -7,6 +7,7 @@ import { canModerateBoard, refreshCurrentUser, type MvpUser } from '@/lib/mvpAut
 import type { BoardPost } from '@/lib/mvpBoard';
 import RichContentViewer from '@/app/RichContentViewer';
 import PostComments from '@/app/PostComments';
+import PostViewCount from '@/app/PostViewCount';
 
 export default function BoardDetailPage() {
   const params = useParams<{ id: string }>();
@@ -86,6 +87,7 @@ export default function BoardDetailPage() {
           <div className="boardDetailMeta">
             <span><strong>작성자</strong> {post.authorName}</span>
             <span><strong>등록일</strong> <time dateTime={post.createdAt.slice(0, 10)}>{post.date}</time></span>
+            <PostViewCount postId={post.id} initial={post.viewCount ?? 0} />
             {post.updatedAt && new Date(post.updatedAt).getTime() > new Date(post.createdAt).getTime() + 1000 && <span>수정된 글</span>}
           </div>
         </header>

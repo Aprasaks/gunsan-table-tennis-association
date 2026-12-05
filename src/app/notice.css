@@ -309,6 +309,7 @@
  .noticeListTable .boardNumber{display:none}
  .noticeListTable .boardAuthorColumn{width:90px}
  .noticeListTable .boardDateColumn{width:106px}
+ .noticeListTable .boardViewColumn{width:48px}
  .noticeListTable .boardTitleCell{padding-left:10px}
  .noticeSearchReset{padding:0 10px}
  .noticeDetailHeader{text-align:left;padding:22px 17px}
@@ -320,6 +321,7 @@
 @media(max-width:410px){
  .noticeListTable .boardAuthorColumn{width:70px}
  .noticeListTable .boardDateColumn{width:94px}
+ .noticeListTable .boardViewColumn{width:42px}
  .noticeListTable .boardAuthorCell{font-size:12px}
  .noticeListTable .boardDateCell{font-size:11px!important}
 }

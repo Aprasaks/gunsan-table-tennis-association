@@ -23,6 +23,8 @@
 .boardListTable .boardNumber{width:76px;color:#879096;font-variant-numeric:tabular-nums}
 .boardListTable .boardAuthorColumn{width:140px}
 .boardListTable .boardDateColumn{width:145px}
+.boardListTable .boardViewColumn{width:72px}
+.boardViewCell{color:#717a81!important;font-size:13px!important;font-variant-numeric:tabular-nums;text-align:center}
 .boardListTable .boardTitleCell{text-align:left;padding-left:15px;padding-right:12px}
 .boardTitleCell a{display:block;color:#282e32;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-.025em;overflow-wrap:anywhere}
 .boardTitleCell a:hover{color:#a32835;text-decoration:underline;text-underline-offset:3px}
@@ -111,6 +113,9 @@
   .boardListTable .boardNumber{display:none}
   .boardListTable .boardAuthorColumn{width:90px}
   .boardListTable .boardDateColumn{width:106px}
+  .boardListTable .boardViewColumn{width:50px}
+  .boardListTable th.boardViewColumn,.boardListTable td.boardViewCell{padding-left:2px;padding-right:2px}
+  .boardViewCell{font-size:12px!important}
   .boardListTable th{height:42px;font-size:13px;padding:9px 7px}
   .boardListTable td{padding:12px 7px;font-size:13px}
   .boardListTable .boardTitleCell{padding-left:10px;padding-right:5px}
@@ -124,6 +129,8 @@
 @media(max-width:410px){
   .boardListTable .boardAuthorColumn{width:70px}
   .boardListTable .boardDateColumn{width:94px}
+  .boardListTable .boardViewColumn{width:42px}
+  .boardViewCell{font-size:11px!important}
   .boardListTable .boardAuthorCell{font-size:12px}
   .boardDateCell{font-size:11px!important}
   .boardSearch{gap:5px}
