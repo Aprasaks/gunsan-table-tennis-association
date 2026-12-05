@@ -27,3 +27,10 @@ export function pageMetadata(path: string, title: string, description: string, o
     ...(opts.noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
+
+/** 협회 SNS 주소. 비워 둔 곳은 첫 화면에 「준비 중」으로 나온다. */
+export const SITE_SOCIAL: { key: 'band' | 'instagram' | 'facebook'; name: string; url: string; desc: string }[] = [
+  { key: 'band', name: '밴드', url: 'https://www.band.us/band/82687308', desc: '대회·모임 소식' },
+  { key: 'instagram', name: '인스타그램', url: 'https://www.instagram.com/gunsan_pingpong/', desc: '대회 사진·영상' },
+  { key: 'facebook', name: '페이스북', url: 'https://www.facebook.com/groups/886644458775415/', desc: '협회 그룹' },
+];

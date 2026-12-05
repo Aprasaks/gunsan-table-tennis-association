@@ -5,6 +5,7 @@ import { jbttaPostId } from '@/lib/tournaments';
 import styles from './home.module.css';
 import MosaicHero from './MosaicHero';
 import AdPopup from './AdPopup';
+import SocialLinks from './SocialLinks';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site';
 import { Black_Han_Sans } from 'next/font/google';
 
@@ -207,14 +208,7 @@ export default async function Home() {
             </div>
           </section>
 
-          <section className={styles.infoSection} aria-labelledby="home-info-heading">
-            <div className={styles.sectionHeading}>
-              <h2 id="home-info-heading">협회 안내</h2>
-              <Link href="/organization">조직도 보기 <span aria-hidden="true">›</span></Link>
-            </div>
-            <p>회원등록과 이적신청은 로그인 후 소속 클럽의 담당자 권한에 따라 이용할 수 있습니다.</p>
-            <Link href="/members" className={styles.infoLink}>회원등록 · 이적 이용안내 <span aria-hidden="true">›</span></Link>
-          </section>
+          <SocialLinks headingClass={styles.sectionHeading} />
         </div>
       </div>
       <AdPopup />

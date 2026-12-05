@@ -1,0 +1,20 @@
+.wrap{min-width:0}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;box-sizing:border-box;padding:16px 14px 14px;border:1px solid #dfe6eb;border-radius:8px;background:#fff;color:#263945;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,50,65,.1);border-color:#b9c9d4}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;color:#fff}
+.icon svg{width:24px;height:24px}
+.band .icon{background:#06c755}
+.instagram .icon{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.facebook .icon{background:#1877f2}
+.text{display:flex;flex-direction:column;gap:2px}
+.text strong{font-size:15px;font-weight:750;letter-spacing:-.03em}
+.text small{font-size:12px;color:#6b7c88}
+.go{margin-top:auto;font-size:12px;font-weight:700;color:#225d83}
+.soon{opacity:.6}
+.soon .go{color:#8a99a4;font-weight:600}
+@media(max-width:520px){
+  .list{grid-template-columns:1fr;gap:8px}
+  .card{flex-direction:row;align-items:center;padding:12px 14px}
+  .go{margin:0 0 0 auto}
+}
