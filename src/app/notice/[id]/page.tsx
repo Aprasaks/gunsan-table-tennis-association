@@ -5,6 +5,7 @@ import { isAssociationOfficer, canWriteNotice } from '@/lib/mvpAuth';
 import { postFiles } from '@/lib/postFilesServer';
 import RichContentViewer from '@/app/RichContentViewer';
 import NoticeActions from './NoticeActions';
+import PostComments from '@/app/PostComments';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,6 +52,7 @@ export default async function NoticeDetailPage({ params }: { params: Promise<{ i
         )}
       </article>
       <NoticeActions noticeId={notice.id} canEdit={canEdit} canDelete={canEdit} />
+      <PostComments postId={notice.id} />
     </div>
   );
 }

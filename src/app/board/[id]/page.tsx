@@ -6,6 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { canModerateBoard, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import type { BoardPost } from '@/lib/mvpBoard';
 import RichContentViewer from '@/app/RichContentViewer';
+import PostComments from '@/app/PostComments';
 
 export default function BoardDetailPage() {
   const params = useParams<{ id: string }>();
@@ -109,6 +110,7 @@ export default function BoardDetailPage() {
         {isOwner && <Link href={'/board/' + post.id + '/edit'} className="boardEditButton">수정</Link>}
         {canDelete && <button type="button" className="boardDeleteButton" onClick={removePost} disabled={deleting}>{deleting ? '삭제 중…' : '삭제'}</button>}
       </div>
+      <PostComments postId={post.id} />
     </div>
   );
 }
