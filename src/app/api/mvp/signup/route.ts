@@ -15,6 +15,10 @@ export async function POST(request: Request) {
       String(body?.password ?? '').length < 8) {
     return NextResponse.json({ message: '필수 정보와 8자 이상의 비밀번호를 확인해주세요.' }, { status: 400 });
   }
+  const signature = String(body?.signatureDataUrl ?? '');
+  if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(signature) || signature.length > 300_000) {
+    return NextResponse.json({ message: '본인 서명을 등록해주세요.' }, { status: 400 });
+  }
   try {
     const { error } = await db().from('mvp_members').insert({
       name: String(body.name).trim().slice(0, 80), birth_date: body.birthDate,
@@ -22,6 +26,7 @@ export async function POST(request: Request) {
       rank: String(body.rank).slice(0, 40), position: '회원', association_title: '',
       signup_status: 'pending', // 협회 임원이 승인해야 게시판 글쓰기 가능
       password_hash: passwordDigest(body.password),
+      signature_data_url: signature,
     });
     if (error?.code === '23505') return NextResponse.json({ message: '이미 가입된 휴대폰번호입니다.' }, { status: 409 });
     if (error) throw error;

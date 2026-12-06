@@ -12,6 +12,7 @@ type Props = {
   onClose: () => void;
   onDownload: () => void;
   downloading: boolean;
+  secretary?: { name: string; signatureDataUrl: string } | null;
 };
 
 const columns = ['성명', '성별', '부수', '기존동호회(클럽)', '이적동호회(클럽)', '연락처'];
@@ -73,7 +74,7 @@ const rules = [
   '5. 동호회 등록을 2년 이상 하지 않았을 경우 이적 신청서 없이 등록이 가능하다. 단, 기 가입된 동호회가 등록된 경우에는 반드시 이적 신청서가 첨부되어야 한다.',
 ];
 
-function Application({ request }: { request: TransferRequest }) {
+function Application({ request, secretary }: { request: TransferRequest; secretary?: Props['secretary'] }) {
   return <>
     <h3 className={styles.documentTitle}>동호회(클럽) 이적, 소속변경 신청서</h3>
     <PlayerTable request={request} blanks={4} />
@@ -85,13 +86,14 @@ function Application({ request }: { request: TransferRequest }) {
     </div>
     <p className={styles.declaration}>상기와 같이 동호회 이적(소속변경)을 신청 합니다.</p>
     <p className={styles.date}>{dateText(request.requestDate)}</p>
-    <div className={styles.approvalLine}>사무국장 <span>(인)&nbsp; 서명</span></div>
+    <div className={styles.approvalLine}>사무국장{secretary?.name ? <>&nbsp; {secretary.name}</> : null} <span>(인)&nbsp; 서명</span>
+      {secretary?.signatureDataUrl && <img src={secretary.signatureDataUrl} className={styles.signature} alt="사무국장 서명" />}</div>
     <div className={styles.approvalLine}>(시,군)탁구협회장 <span>(인)&nbsp; 직인</span></div>
     <p className={styles.recipient}>전 라 북 도 탁 구 협 회 귀중</p>
   </>;
 }
 
-export default function TransferDocumentPreview({ request, kind, onClose, onDownload, downloading }: Props) {
+export default function TransferDocumentPreview({ request, kind, onClose, onDownload, downloading, secretary }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -127,7 +129,7 @@ export default function TransferDocumentPreview({ request, kind, onClose, onDown
           이적 신청 데이터로 구성한 화면 미리보기입니다. 실제 HWP 파일과 글꼴·줄바꿈·페이지 배치는 다를 수 있습니다.
         </p>
         <div className={styles.paper}>
-          {kind === 'consent' ? <Consent request={request} /> : <Application request={request} />}
+          {kind === 'consent' ? <Consent request={request} /> : <Application request={request} secretary={secretary} />}
         </div>
       </div>
       <footer className={styles.footer}>

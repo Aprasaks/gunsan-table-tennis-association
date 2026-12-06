@@ -6,12 +6,16 @@ import { useRouter } from 'next/navigation';
 import styles from '../auth.module.css';
 import { normalizePhone } from '@/lib/mvpAuth';
 import { SIGNUP_CLUBS, ranksFor } from '@/lib/clubs';
+import SignatureModal from '../SignatureModal';
 
 const clubs = SIGNUP_CLUBS;
 
 export default function SignupPage() {
   const router = useRouter();
   const [message, setMessage] = useState('');
+  const [signatureOpen, setSignatureOpen] = useState(false);
+  const [signatureDataUrl, setSignatureDataUrl] = useState('');
+  const [sending, setSending] = useState(false);
   const [form, setForm] = useState({
     name: '',
     birthDate: '',
@@ -51,13 +55,21 @@ export default function SignupPage() {
       setMessage('비밀번호가 서로 다릅니다.');
       return;
     }
+    if (!signatureDataUrl) {
+      setMessage('본인 서명을 등록해주세요. 나중에 이적·회원등록 서류에 자동으로 들어갑니다.');
+      setSignatureOpen(true);
+      return;
+    }
     if (!form.privacyAgreed) {
       setMessage('개인정보 수집·이용에 동의해주세요.');
       return;
     }
 
-    const response = await fetch('/api/mvp/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, phone }) });
-    const result = await response.json();
+    if (sending) return;
+    setSending(true);
+    const response = await fetch('/api/mvp/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, phone, signatureDataUrl }) });
+    const result = await response.json().catch(() => ({}));
+    setSending(false);
     if (!response.ok) { setMessage(result.message ?? '가입하지 못했습니다.'); return; }
     alert('회원가입 신청이 완료되었습니다. 로그인해 주세요.\n게시판 글쓰기는 협회 임원의 가입 승인 후 이용할 수 있습니다. (게시판·공지·대회일정 보기는 바로 가능합니다)');
     router.push('/login');
@@ -84,15 +96,25 @@ export default function SignupPage() {
           <div className={styles.row}><label htmlFor="password">비밀번호</label><input id="password" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="비밀번호를 입력하세요" autoComplete="new-password" /></div>
           <div className={styles.row}><label htmlFor="password-confirm">비밀번호 확인</label><input id="password-confirm" type="password" value={form.passwordConfirm} onChange={(e) => setForm({ ...form, passwordConfirm: e.target.value })} placeholder="비밀번호를 다시 입력하세요" autoComplete="new-password" /></div>
 
+          <div className={styles.signatureBox}>
+            <div>
+              <strong>본인 서명 <small>(필수)</small></strong>
+              <span>{signatureDataUrl ? '서명이 등록되었습니다. 이적·회원등록 서류에 자동으로 들어가서 다시 서명할 필요가 없습니다.' : '한 번만 서명해 두면 이적·회원등록 등 협회 서류에 자동으로 들어갑니다.'}</span>
+            </div>
+            {signatureDataUrl && <img src={signatureDataUrl} alt="등록한 본인 서명" />}
+            <button type="button" onClick={() => setSignatureOpen(true)}>{signatureDataUrl ? '다시 서명' : '서명하기'}</button>
+          </div>
+
           <label className={styles.consent}>
             <input type="checkbox" checked={form.privacyAgreed} onChange={(e) => setForm({ ...form, privacyAgreed: e.target.checked })} />
             <span><strong>[필수]</strong> 회원 관리, 회원등록·이적 및 협회 행정 처리를 위한 개인정보 수집·이용에 동의합니다. <Link href="/privacy">내용 보기</Link></span>
           </label>
 
-          <button className={styles.action} type="submit">가입하기</button>
+          <button className={styles.action} type="submit" disabled={sending}>{sending ? '가입 중…' : '가입하기'}</button>
           <div className={styles.links}><Link href="/login">이미 회원이신가요? 로그인</Link></div>
         </form>
       </div>
+      <SignatureModal open={signatureOpen} initialValue={signatureDataUrl} onClose={() => setSignatureOpen(false)} onSave={(value) => { setSignatureDataUrl(value); setMessage(''); }} />
 
     </>
   );

@@ -19,6 +19,7 @@ export default function ApprovalsPage() {
   const [downloading, setDownloading] = useState('');
   const [working, setWorking] = useState('');
   const [message, setMessage] = useState('');
+  const [secretary, setSecretary] = useState<{ name: string; signatureDataUrl: string } | null>(null);
   const [preview, setPreview] = useState<{ request: TransferRequest; kind: TransferDocumentKind } | null>(null);
 
   const sync = useCallback(async () => {
@@ -27,6 +28,7 @@ export default function ApprovalsPage() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.message);
       setRequests((result.requests as TransferRequest[]).filter((item) => item.status !== 'pending_source_chair'));
+      setSecretary(result.secretary ?? null);
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : '승인 목록을 불러오지 못했습니다.');
     }
@@ -106,7 +108,7 @@ export default function ApprovalsPage() {
           </article>;
         })}</div>}
     </div></section>
-    {preview && <TransferDocumentPreview request={preview.request} kind={preview.kind}
+    {preview && <TransferDocumentPreview request={preview.request} kind={preview.kind} secretary={secretary}
       onClose={() => setPreview(null)} onDownload={() => download(preview.request, preview.kind)}
       downloading={!!downloading} />}
   </>;

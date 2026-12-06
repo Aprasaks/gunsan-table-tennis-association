@@ -1,3 +1,4 @@
+import { secretarySignature } from '@/lib/secretarySignature';
 import { NextRequest, NextResponse } from 'next/server';
 import { DocumentBuilder, save } from 'js-hwp';
 import { actor, db, sameOrigin } from '@/lib/mvpServer';
@@ -65,7 +66,7 @@ function buildConsent(request: TransferPayload) {
   return save(builder.build(), 'hwp');
 }
 
-function buildApplication(request: TransferPayload) {
+function buildApplication(request: TransferPayload, secretary: { name: string; signatureDataUrl: string }) {
   const date = dateParts(request.requestDate);
   const builder = new DocumentBuilder().meta({ title: request.memberName + ' 이적 소속변경 신청서', author: '군산시탁구협회' }).page({ paper: 'A4', margins: { left: '25mm', right: '25mm', top: '20mm', bottom: '20mm' } }).defaultTextStyle({ size: 9.5 });
 
@@ -84,7 +85,13 @@ function buildApplication(request: TransferPayload) {
   builder.paragraph('5. 동호회 등록을 2년 이상 하지 않았을 경우 이적 신청서 없이 등록이 가능하다. 단, 기 가입된 동호회가 등록된 경우에는 반드시 이적 신청서가 첨부되어야 한다.', { spaceAfter: '6mm' });
   builder.paragraph('상기와 같이 동호회 이적(소속변경)을 신청 합니다.', { align: 'center', spaceAfter: '5mm' });
   builder.paragraph(date.year + '년   ' + date.month + '월   ' + date.day + '일', { align: 'center', spaceAfter: '6mm' });
-  builder.paragraph('사무국장                         (인)    서명', { align: 'right', spaceAfter: '4mm' });
+  builder.paragraph('사무국장   ' + (secretary.name || '          ') + '            (인)    서명', { align: 'right', spaceAfter: secretary.signatureDataUrl ? '1mm' : '4mm' });
+  const secretaryMark = signatureBytes(secretary.signatureDataUrl);
+  if (secretaryMark) {
+    builder.defaultParagraphStyle({ align: 'right' });
+    builder.image(secretaryMark, { format: 'png', width: '30mm', height: '11mm', alt: '사무국장 서명' });
+    builder.defaultParagraphStyle({ align: 'left' });
+  }
   builder.paragraph('(시,군)탁구협회장                (인)    직인', { align: 'right', spaceAfter: '9mm' });
   builder.paragraph('전 라 북 도 탁 구 협 회 귀중', { align: 'center' });
   return save(builder.build(), 'hwp');
@@ -111,7 +118,7 @@ export async function POST(request: NextRequest) {
     }
     const transfer = transferView(data) as TransferPayload;
 
-    const bytes = body.kind === 'consent' ? buildConsent(transfer) : buildApplication(transfer);
+    const bytes = body.kind === 'consent' ? buildConsent(transfer) : buildApplication(transfer, await secretarySignature().catch(() => ({ name: '', signatureDataUrl: '' })));
     const filename = body.kind === 'consent' ? transfer.memberName + '_이적동의서.hwp' : transfer.memberName + '_이적_소속변경신청서.hwp';
 
     return new NextResponse(Buffer.from(bytes), {

@@ -1,3 +1,4 @@
+import { secretarySignature } from '@/lib/secretarySignature';
 import { NextResponse } from 'next/server';
 import { isAssociationOfficer, isPersonalClub } from '@/lib/mvpAuth';
 import { actor, db, logServerError, sameOrigin } from '@/lib/mvpServer';
@@ -53,7 +54,8 @@ export async function GET() {
       }
       return row.source_chair_user_id === current.user.id ? view : { ...view, sourceChairSignatureDataUrl: '' };
     });
-    return NextResponse.json({ requests });
+    const secretary = officerView ? await secretarySignature().catch(() => null) : null;
+    return NextResponse.json({ requests, secretary });
   } catch (cause) {
     logServerError('[api/mvp/transfers] list failed', cause);
     return NextResponse.json({ message: '이적 신청을 불러오지 못했습니다.' }, { status: 503 });

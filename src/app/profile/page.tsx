@@ -162,19 +162,17 @@ export default function ProfilePage() {
 
           <PositionRequest user={user} />
 
-          {user.position === '회장' && (
-            <div className={styles.signatureBox}>
-              <div>
-                <strong>회장 서명</strong>
-                <span>{signatureDataUrl ? '문서용 서명이 등록되어 있습니다.' : '이적동의서 등에 사용할 서명을 등록해주세요.'}</span>
-              </div>
-              {signatureDataUrl && <img src={signatureDataUrl} alt="등록된 회장 서명" />}
-              <button type="button" onClick={() => setSignatureOpen(true)}>{signatureDataUrl ? '서명 변경' : '서명 등록'}</button>
+          <div className={styles.signatureBox}>
+            <div>
+              <strong>내 서명</strong>
+              <span>{signatureDataUrl ? '서명이 등록되어 있습니다. 이적·회원등록 등 협회 서류에 자동으로 들어갑니다.' : '서명을 한 번 등록해 두면 협회 서류에 자동으로 들어갑니다.'}</span>
             </div>
-          )}
+            {signatureDataUrl && <img src={signatureDataUrl} alt="등록된 내 서명" />}
+            <button type="button" onClick={() => setSignatureOpen(true)}>{signatureDataUrl ? '서명 변경' : '서명 등록'}</button>
+          </div>
 
           <p className={styles.note}>
-            소속 변경은 협회에 문의해주세요. 동호회 회장은 이적동의서에 들어갈 서명을 이 화면에서 등록할 수 있습니다.
+            소속 변경은 협회에 문의해주세요. 서명은 이 화면에서 언제든 바꿀 수 있습니다.
           </p>
 
           <div className={styles.row}>

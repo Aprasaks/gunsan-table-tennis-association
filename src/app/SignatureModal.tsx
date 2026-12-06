@@ -8,9 +8,11 @@ type SignatureModalProps = {
   initialValue?: string;
   onClose: () => void;
   onSave: (dataUrl: string) => void;
+  title?: string;
+  notice?: string;
 };
 
-export default function SignatureModal({ open, initialValue, onClose, onSave }: SignatureModalProps) {
+export default function SignatureModal({ open, initialValue, onClose, onSave, title = '본인 서명 등록', notice = '등록한 서명은 이적동의서·회원등록 등 협회 서류에 자동으로 들어갑니다. 한 번만 등록하면 됩니다.' }: SignatureModalProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
   const [hasInk, setHasInk] = useState(Boolean(initialValue));
@@ -103,7 +105,7 @@ export default function SignatureModal({ open, initialValue, onClose, onSave }: 
       <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="signature-title">
         <div className={styles.header}>
           <div>
-            <h2 id="signature-title">회장 서명 등록</h2>
+            <h2 id="signature-title">{title}</h2>
             <p>마우스, 터치펜 또는 휴대폰 화면에서 손가락으로 서명하세요.</p>
           </div>
           <button type="button" className={styles.close} onClick={onClose} aria-label="닫기">×</button>
@@ -124,7 +126,7 @@ export default function SignatureModal({ open, initialValue, onClose, onSave }: 
           <span>위 영역에 서명</span>
         </div>
 
-        <p className={styles.notice}>등록한 서명은 이적동의서 등 회장 확인이 필요한 문서에 사용할 수 있습니다.</p>
+        <p className={styles.notice}>{notice}</p>
 
         <div className={styles.actions}>
           <button type="button" className={styles.secondary} onClick={clear}>다시 쓰기</button>
