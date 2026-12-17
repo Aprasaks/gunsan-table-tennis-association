@@ -291,3 +291,53 @@
   color: #a32835;
   font-weight: 800;
 }
+
+/* 회원관리처럼 하위 메뉴가 있는 항목: 데스크톱은 마우스를 올리면 아래로 펼친다 */
+.navGroup { position: relative; display: flex; min-width: 0; }
+.navGroup > a { flex: 1; }
+.navSub {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  min-width: 150px;
+  z-index: 60;
+  padding: 6px 0;
+  background: #fff;
+  border: 1px solid #dcdcda;
+  border-top: 0;
+  box-shadow: 0 10px 24px rgba(20, 24, 28, .14);
+}
+.navGroup:hover .navSub,
+.navGroup:focus-within .navSub { display: block; }
+.desktopNav .navSub a,
+.desktopNav .navSub a:last-child {
+  display: block;
+  padding: 11px 16px;
+  border: 0;
+  background: #fff;
+  color: #2f3539;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+}
+.desktopNav .navSub a:hover,
+.desktopNav .navSub a:focus-visible { background: #f6eeee; color: #8b2733; }
+.desktopNav .navSub a[aria-current="page"] { background: #fbf2f2; color: #8b2733; }
+.desktopNav .navSub a[aria-current="page"]::after { display: none; }
+.desktopNav .navGroup > a { border-right: 0; }
+
+/* 모바일 전체메뉴: 하위 메뉴는 들여쓰기 */
+.mobileNavGroup { display: flex; flex-direction: column; }
+@media (max-width: 960px) {
+  .mobileNav .mobileNavSub {
+    min-height: 42px;
+    padding: 10px 18px 10px 34px;
+    font-size: 14px;
+    color: #4a5761;
+    background: #fbfbfa;
+  }
+  .mobileNav .mobileNavSub::before { content: "–"; margin-right: 8px; color: #a3a9ad; }
+  .mobileNav .mobileNavSub[aria-current="page"] { padding-left: 31px; }
+}

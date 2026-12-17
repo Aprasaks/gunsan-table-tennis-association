@@ -110,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/organization">협회소개</Link>
               <Link href="/notice">공지사항</Link>
               <Link href="/schedule">대회일정</Link>
-              <Link href="/members">회원등록 · 이적</Link>
+              <Link href="/members">회원관리</Link>
               <Link href="/ads">광고문의</Link>
               <Link href="/privacy">개인정보 처리 안내</Link>
             </nav>

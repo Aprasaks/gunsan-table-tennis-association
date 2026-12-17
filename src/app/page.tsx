@@ -124,7 +124,7 @@ export default async function Home() {
             <h1 id="home-title" className={heroTitleFont.className}>군산시 <span>탁구협회</span></h1>
             <div className={styles.heroActions}>
               <Link href="/schedule" className={styles.heroPrimary}>대회일정 확인 <span aria-hidden="true">↗</span></Link>
-              <Link href="/members" className={styles.heroSecondary}>회원등록 · 이적 <span aria-hidden="true">↗</span></Link>
+              <Link href="/members" className={styles.heroSecondary}>회원관리 <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
         </div>

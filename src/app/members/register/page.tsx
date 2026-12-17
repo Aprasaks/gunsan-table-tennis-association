@@ -127,7 +127,7 @@ export default function MemberRegistrationPage() {
     async function load() {
       const currentUser = await refreshCurrentUser();
       if (!currentUser) { router.replace('/login'); return; }
-      if (!canSubmitClubRoster(currentUser)) { router.replace('/members'); return; }
+      if (!canSubmitClubRoster(currentUser)) { router.replace('/members?need=register'); return; }
       try {
         const response = await fetch('/api/mvp/roster', { cache: 'no-store' });
         const result = await response.json();

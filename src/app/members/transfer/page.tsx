@@ -44,7 +44,7 @@ export default function TransferPage() {
         if (cancelled) return;
         if (!current) { router.replace('/login'); return; }
         if (current.role === 'admin' || current.position !== '회장' || isPersonalClub(current.club)) {
-          router.replace('/members');
+          router.replace('/members?need=transfer');
           return;
         }
         setUser(current);

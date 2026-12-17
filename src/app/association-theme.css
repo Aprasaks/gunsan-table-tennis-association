@@ -138,3 +138,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   white-space: nowrap;
   border: 0;
 }
+.memberServiceNotice{margin:0 0 16px;padding:13px 15px;background:#fcf4f4;border-left:3px solid #a32835;color:#49606f;font-size:15px;line-height:1.6}
