@@ -55,10 +55,10 @@ function AssociationLogo() {
   return (
     <Image
       className="associationLogoImage"
-      src="/images/association-logo-2026.webp"
+      src="/images/association-logo-gtta.webp"
       alt="군산시탁구협회 로고"
-      width={600}
-      height={167}
+      width={640}
+      height={170}
       priority
     />
   );
