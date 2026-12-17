@@ -1,6 +1,7 @@
 /**
  * 군산시탁구협회 사이트 아이콘 생성.
- * 현재 헤더에서 사용하는 로고의 왼쪽 심볼만 추출합니다.
+ * 협회 공식 GTTa 엠블럼(public/images/association-emblem.png)으로 아이콘을 만듭니다.
+ * 엠블럼을 바꾸려면 그 파일만 교체하면 됩니다. 빌드(prebuild)·개발(predev) 때마다 실행됩니다.
  * 실행: node scripts/generate-site-icons.mjs
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -9,7 +10,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = path.join(root, 'public/images/association-logo-2026.webp');
+const source = path.join(root, 'public/images/association-emblem.png');
 const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
 
 async function iconPng(symbolBuffer, size) {
@@ -55,19 +56,10 @@ async function save(relative, buffer) {
 async function main() {
   const input = await readFile(source);
   const metadata = await sharp(input).metadata();
-  if (metadata.width !== 600 || metadata.height !== 167) {
-    throw new Error('협회 로고 크기가 변경됐습니다. 심볼 영역을 다시 확인해주세요.');
+  if (!metadata.width || metadata.width !== metadata.height || !metadata.hasAlpha) {
+    throw new Error('협회 엠블럼은 배경이 투명한 정사각형 PNG여야 합니다.');
   }
-
-  // 심볼은 x=7~173, 문구는 x=181부터 시작하며 사이에 투명한 공간이 있습니다.
-  const cropped = await sharp(input)
-    .extract({ left: 0, top: 0, width: 174, height: 167 })
-    .png()
-    .toBuffer();
-  const symbol = await sharp(cropped)
-    .trim({ background: '#00000000', threshold: 8 })
-    .png()
-    .toBuffer();
+  const symbol = input;
 
   const sizes = [16, 32, 48, 180, 192, 512];
   const variants = new Map();
@@ -82,7 +74,8 @@ async function main() {
 
   await save('src/app/favicon.ico', multiSizeIco([16, 32, 48].map((size) => [size, variants.get(size)])));
   await save('src/app/icon.png', variants.get(512));
-  await save('src/app/apple-icon.png', variants.get(180));
+  // iOS 홈 화면은 투명 배경을 검게 칠하므로 흰 바탕에 올립니다.
+  await save('src/app/apple-icon.png', await sharp(variants.get(180)).flatten({ background: '#ffffff' }).png().toBuffer());
   await save('public/icons/icon-192.png', variants.get(192));
   await save('public/icons/icon-512.png', variants.get(512));
   console.log('사이트 아이콘 생성 완료: ICO 16/32/48, PNG 180/192/512');
