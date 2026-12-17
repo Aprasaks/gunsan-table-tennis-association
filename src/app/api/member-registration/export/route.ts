@@ -37,23 +37,6 @@ function noteFor(member: RegistrationMember) {
   return member.nationality.trim() ? `${base} / ${member.nationality.trim()}` : base;
 }
 
-function applyBorder(cell: ExcelJS.Cell) {
-  cell.border = {
-    top: { style: 'thin', color: { argb: 'FF000000' } },
-    left: { style: 'thin', color: { argb: 'FF000000' } },
-    bottom: { style: 'thin', color: { argb: 'FF000000' } },
-    right: { style: 'thin', color: { argb: 'FF000000' } },
-  };
-}
-
-function applyRangeBorder(sheet: ExcelJS.Worksheet, fromRow: number, toRow: number, fromCol: number, toCol: number) {
-  for (let row = fromRow; row <= toRow; row += 1) {
-    for (let col = fromCol; col <= toCol; col += 1) {
-      applyBorder(sheet.getCell(row, col));
-    }
-  }
-}
-
 function buildWorkbook(clubName: string, clubAddress: string, officers: Officers, members: RegistrationMember[]) {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = '군산시탁구협회';
@@ -74,18 +57,17 @@ function buildWorkbook(clubName: string, clubAddress: string, officers: Officers
   });
 
   sheet.properties.defaultRowHeight = 16.5;
-  sheet.views = [{ showGridLines: false }];
 
   sheet.getColumn('A').width = 1.5;
   sheet.getColumn('B').width = 7.375;
-  sheet.getColumn('C').width = 8.43;
+  sheet.getColumn('C').width = 10.5;
   sheet.getColumn('D').width = 9.375;
   sheet.getColumn('E').width = 11.25;
   sheet.getColumn('F').width = 10.5;
-  sheet.getColumn('G').width = 40.5;
+  sheet.getColumn('G').width = 36;
   sheet.getColumn('H').width = 8.43;
   sheet.getColumn('I').width = 15.5;
-  sheet.getColumn('J').width = 19.875;
+  sheet.getColumn('J').width = 21;
 
   sheet.getRow(2).height = 32.45;
   for (const row of [3, 4, 5, 6, 8, 10, 11, 12, 13, 14]) sheet.getRow(row).height = 17.25;
@@ -151,54 +133,101 @@ function buildWorkbook(clubName: string, clubAddress: string, officers: Officers
     sheet.getCell(row, 10).value = noteFor(member);
   }
 
-  const yellow = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } } as ExcelJS.Fill;
-  const cyan = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF00FFFF' } } as ExcelJS.Fill;
+  // ── 서식: 양식 칸 구성은 도 협회 양식 그대로, 색·글씨만 정돈한다 ──
+  const FONT = '맑은 고딕';
+  const solid = (argb: string) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb }, bgColor: { argb } }) as ExcelJS.Fill;
+  const LINE = { style: 'thin', color: { argb: 'FFC3CAD1' } } as ExcelJS.Border;
+  const BOLD_LINE = { style: 'medium', color: { argb: 'FF333B42' } } as ExcelJS.Border;
+  const TITLE_FILL = solid('FFFFF2B3');
+  const LABEL_FILL = solid('FFEEF1F4');
+  const HEADER_FILL = solid('FFDCE4EC');
+  const NOTICE_FILL = solid('FFFFF8E1');
+  const NEW_FILL = solid('FFFFF3B0');
+  const TRANSFER_FILL = solid('FFD6EEF8');
+  const ZEBRA_FILL = solid('FFF8FAFB');
+  const style = (cell: ExcelJS.Cell, font: Partial<ExcelJS.Font>, horizontal: ExcelJS.Alignment['horizontal'] = 'center', extra: Partial<ExcelJS.Alignment> = {}) => {
+    cell.font = { name: FONT, size: 10.5, color: { argb: 'FF1F2933' }, ...font };
+    cell.alignment = { horizontal, vertical: 'middle', ...extra };
+  };
 
-  sheet.getCell('B2').fill = yellow;
-  sheet.getCell('B7').fill = yellow;
-  sheet.getCell('B2').font = { name: '맑은 고딕', size: 20, bold: false, color: { argb: 'FF000000' } };
-  sheet.getCell('B2').alignment = { horizontal: 'center', vertical: 'middle' };
+  // 제목
+  style(sheet.getCell('B2'), { size: 18, bold: true });
+  sheet.getCell('B2').fill = TITLE_FILL;
 
-  sheet.getCell('B3').font = { name: '맑은 고딕', size: 11, color: { argb: 'FF0000FF' }, underline: true };
-  sheet.getCell('B7').font = { name: '맑은 고딕', size: 11, color: { argb: 'FFFF0000' } };
-  sheet.getCell('B7').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
-
+  // 동호회·주소·임원 칸: 항목 이름은 회색 바탕 굵게, 입력값은 흰 바탕
   for (let row = 3; row <= 8; row += 1) {
-    for (let col = 2; col <= 10; col += 1) {
-      const cell = sheet.getCell(row, col);
-      if (row !== 7) {
-        cell.font = cell.font?.color ? cell.font : { name: '맑은 고딕', size: 11, color: { argb: 'FF000000' } };
-        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
-      }
-    }
+    if (row === 7) continue;
+    for (let col = 2; col <= 10; col += 1) style(sheet.getCell(row, col), {}, 'center', { wrapText: true });
   }
+  for (const address of ['B3', 'B4', 'B5', 'B6', 'C5', 'F5', 'H5', 'B8']) {
+    const cell = sheet.getCell(address);
+    cell.fill = LABEL_FILL;
+    cell.font = { ...cell.font, bold: true };
+  }
+  for (const address of ['E3', 'E8']) sheet.getCell(address).font = { name: FONT, size: 12, bold: true, color: { argb: 'FF1F2933' } };
+  sheet.getCell('E4').alignment = { horizontal: 'left', vertical: 'middle', indent: 1, wrapText: true };
 
+  // 안내문
+  style(sheet.getCell('B7'), { size: 9.5, color: { argb: 'FFB42318' } }, 'center', { wrapText: true });
+  sheet.getCell('B7').fill = NOTICE_FILL;
+
+  // 명단 머리글
   for (let col = 2; col <= 10; col += 1) {
     const cell = sheet.getCell(9, col);
-    cell.font = { name: '맑은 고딕', size: 10.5, color: { argb: 'FF000000' } };
-    cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    style(cell, { size: 10, bold: true }, 'center', { wrapText: true });
+    cell.fill = HEADER_FILL;
   }
 
+  // 명단: 검은 글씨, 한 줄 걸러 옅은 바탕, 신규·이적은 비고 칸에 색
   for (let row = 10; row <= finalRow; row += 1) {
+    const member = members[row - 10];
     for (let col = 2; col <= 10; col += 1) {
       const cell = sheet.getCell(row, col);
-      cell.font = {
-        name: '맑은 고딕',
-        size: 11,
-        color: { argb: col === 2 ? 'FF000000' : 'FFFF0000' },
+      const left = col === 7;
+      style(cell, { color: { argb: col === 2 ? 'FF6B7680' : 'FF1F2933' } }, left ? 'left' : 'center', { indent: left ? 1 : 0, shrinkToFit: true });
+      if (row % 2 === 1) cell.fill = ZEBRA_FILL;
+    }
+    if (member?.registrationType === '신규') sheet.getCell(row, 10).fill = NEW_FILL;
+    if (member?.registrationType === '이적') sheet.getCell(row, 10).fill = TRANSFER_FILL;
+    if (member && member.registrationType !== '기존') sheet.getCell(row, 10).font = { name: FONT, size: 10.5, bold: true, color: { argb: 'FF1F2933' } };
+  }
+
+  // 테두리: 안쪽은 옅은 회색, 바깥과 구역 경계는 진하게
+  for (let row = 2; row <= finalRow; row += 1) {
+    for (let col = 2; col <= 10; col += 1) {
+      sheet.getCell(row, col).border = {
+        top: row === 2 || row === 9 || row === 10 ? BOLD_LINE : LINE,
+        bottom: row === finalRow || row === 9 ? BOLD_LINE : LINE,
+        left: col === 2 ? BOLD_LINE : LINE,
+        right: col === 10 ? BOLD_LINE : LINE,
       };
-      cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: false };
     }
   }
 
-  members.forEach((member, index) => {
-    const noteCell = sheet.getCell(index + 10, 10);
-    if (member.registrationType === '신규') noteCell.fill = yellow;
-    if (member.registrationType === '이적') noteCell.fill = cyan;
-  });
+  // 표 아래 합계와 색 설명
+  const counts = { 기존: 0, 신규: 0, 이적: 0 } as Record<string, number>;
+  members.forEach((member) => { counts[member.registrationType] = (counts[member.registrationType] ?? 0) + 1; });
+  const summaryRow = finalRow + 2;
+  sheet.mergeCells(`B${summaryRow}:G${summaryRow}`);
+  const summary = sheet.getCell(`B${summaryRow}`);
+  summary.value = `합계 ${members.length}명  (기존 ${counts.기존} · 신규 ${counts.신규} · 이적 ${counts.이적})`;
+  style(summary, { bold: true, size: 11 }, 'left');
+  const newLegend = sheet.getCell(`I${summaryRow}`);
+  newLegend.value = '신규';
+  newLegend.fill = NEW_FILL;
+  const transferLegend = sheet.getCell(`J${summaryRow}`);
+  transferLegend.value = '이적';
+  transferLegend.fill = TRANSFER_FILL;
+  for (const cell of [newLegend, transferLegend]) {
+    style(cell, { bold: true, size: 10 });
+    cell.border = { top: LINE, bottom: LINE, left: LINE, right: LINE };
+  }
+  sheet.getRow(summaryRow).height = 20;
 
-  applyRangeBorder(sheet, 2, finalRow, 2, 10);
-  sheet.pageSetup.printArea = `B2:J${finalRow}`;
+  // 화면에서는 머리글을 고정하고, 인쇄할 때는 머리글을 페이지마다 반복
+  sheet.views = [{ state: 'frozen', ySplit: 9, xSplit: 0, topLeftCell: 'A10', showGridLines: false }];
+  sheet.pageSetup.printTitlesRow = '9:9';
+  sheet.pageSetup.printArea = `B2:J${finalRow + 2}`;
 
   return workbook;
 }
