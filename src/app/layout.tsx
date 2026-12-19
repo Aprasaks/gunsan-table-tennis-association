@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import Script from 'next/script';
 import SiteNavigation from './SiteNavigation';
 import AuthStatus from './AuthStatus';
 import VisitBeacon from './VisitBeacon';
@@ -69,6 +70,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        {/* Google 애널리틱스 4 (속성 '군산탁구.com'). 개인정보처리방침 '방문 통계'에 적어 둠. */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-RVR7PCH96X" strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RVR7PCH96X');`}
+        </Script>
         <a href="#main-content" className="skipToContent">본문 바로가기</a>
         <header className="siteHeader">
           <div className="utilityBar">
