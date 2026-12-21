@@ -12,8 +12,8 @@ export async function POST(request: Request) {
   if (!String(body?.name ?? '').trim() || !/^\d{6}$/.test(body?.birthDate) ||
       !['남', '여'].includes(body?.gender) || !/^\d{10,11}$/.test(phone) ||
       !isSignupClub(String(body?.club ?? '')) || !String(body?.rank ?? '').trim() ||
-      String(body?.password ?? '').length < 8) {
-    return NextResponse.json({ message: '필수 정보와 8자 이상의 비밀번호를 확인해주세요.' }, { status: 400 });
+      String(body?.password ?? '').length < 6) {
+    return NextResponse.json({ message: '필수 정보와 6자 이상의 비밀번호를 확인해주세요.' }, { status: 400 });
   }
   const signature = String(body?.signatureDataUrl ?? '');
   if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(signature) || signature.length > 300_000) {

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from '../auth.module.css';
+import PasswordInput from '../PasswordInput';
 import { normalizePhone, setAdminSession, setSession, saveUsers, type MvpUser } from '@/lib/mvpAuth';
 
 export default function LoginPage() {
@@ -60,7 +61,7 @@ export default function LoginPage() {
           </div>
           <div className={styles.row}>
             <label htmlFor="password">비밀번호</label>
-            <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+            <PasswordInput id="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </div>
 
           <button type="submit" className={styles.action}>로그인</button>

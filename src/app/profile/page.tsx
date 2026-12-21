@@ -90,8 +90,8 @@ export default function ProfilePage() {
       setMessage('비밀번호를 변경하려면 현재 비밀번호를 입력해주세요.');
       return;
     }
-    if (form.password && form.password.length < 8) {
-      setMessage('새 비밀번호는 8자 이상 입력해주세요.');
+    if (form.password && form.password.length < 6) {
+      setMessage('새 비밀번호는 6자 이상 입력해주세요.');
       return;
     }
     if (form.password !== form.passwordConfirm) {

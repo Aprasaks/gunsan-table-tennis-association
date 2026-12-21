@@ -55,3 +55,9 @@
 .requestActions select{height:40px;padding:0 8px;border:1px solid #cfd3d5;background:#fff;font:inherit;font-size:14px}
 .requestError{color:#a33232 !important}
 @media(max-width:600px){.requestActions select{flex:1;height:48px;font-size:15px}.requestActions button{flex:1}}
+
+.passwordField{position:relative}
+.passwordField input{padding-right:50px}
+.eyeButton{position:absolute;top:0;right:0;bottom:0;width:48px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#7b8790;cursor:pointer}
+.eyeButton:hover,.eyeButton[aria-pressed="true"]{color:#a32835}
+.confirmModal .loginPhone{display:block;margin:-10px 0 22px;padding:12px;border-radius:4px;background:#f4f6f8;color:#243746;font-size:22px;font-weight:800;letter-spacing:.04em}

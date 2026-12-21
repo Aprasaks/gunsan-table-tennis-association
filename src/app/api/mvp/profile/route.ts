@@ -14,7 +14,7 @@ export async function PATCH(request: Request) {
       name: String(body.name).trim().slice(0, 80), gender: body.gender, phone,
     };
     if (body.password) {
-      if (String(body.password).length < 8) return NextResponse.json({ message: '비밀번호는 8자 이상이어야 합니다.' }, { status: 400 });
+      if (String(body.password).length < 6) return NextResponse.json({ message: '비밀번호는 6자 이상이어야 합니다.' }, { status: 400 });
       const currentPassword = String(body.currentPassword ?? '');
       if (!currentPassword) return NextResponse.json({ message: '현재 비밀번호를 입력해주세요.' }, { status: 400 });
       const { data: credential, error: credentialError } = await db()
