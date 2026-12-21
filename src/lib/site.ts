@@ -12,7 +12,8 @@ export const SITE_KEYWORDS = [
 /** 각 메뉴 페이지의 제목·설명·대표주소를 한 번에 만든다. */
 export function pageMetadata(path: string, title: string, description: string, opts: { noindex?: boolean } = {}) {
   return {
-    title,
+    // 하위 페이지(/members/grade 등)에서도 「| 군산시탁구협회」가 붙도록 완성된 제목을 쓴다
+    title: { absolute: title + ' | ' + SITE_NAME },
     description,
     alternates: { canonical: path },
     openGraph: {

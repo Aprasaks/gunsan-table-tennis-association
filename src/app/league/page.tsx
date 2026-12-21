@@ -1,3 +1,41 @@
-const teams=[['웰빙탁구클럽','8','6','2','75.0%'],['A클럽','8','5','3','62.5%'],['B클럽','7','4','3','57.1%'],['C클럽','7','3','4','42.9%']];
-const games=[['09.10','웰빙탁구클럽','4 : 2','A클럽'],['09.08','B클럽','3 : 3','C클럽'],['09.05','D클럽','1 : 5','웰빙탁구클럽'],['09.03','A클럽','4 : 2','B클럽']];
-export default function LeaguePage(){return <><h1 className="visuallyHidden">2026 군산시 동호인리그</h1><div className="siteShell pageContent"><div className="subTabs"><button className="active">팀 전적</button><button>경기 결과</button><button>선수 전적</button></div><table className="dataTable"><thead><tr><th>클럽</th><th>경기</th><th>승</th><th>패</th><th>승률</th></tr></thead><tbody>{teams.map(t=><tr key={t[0]}>{t.map((v,i)=><td key={v+i}>{i===0?<strong>{v}</strong>:v}</td>)}</tr>)}</tbody></table><div style={{height:40}}></div><div className="sectionBar"><h2>최근 경기 결과</h2><span>최종 등록 기준</span></div><div className="matchBoard">{games.map(g=><div className="matchBoardRow" key={g[0]+g[1]}><time>{g[0]}</time><strong>{g[1]}</strong><b>{g[2]}</b><strong>{g[3]}</strong></div>)}</div></div></>}
+import Link from 'next/link';
+import styles from './league.module.css';
+
+/** 동호인리그 첫 화면 — 키오스크처럼 「전적표」「선수등록」 두 개만 크게 보여 준다 */
+export default function LeaguePage() {
+  return (
+    <>
+      <h1 className="visuallyHidden">2026 군산시 동호인리그</h1>
+      <div className="siteShell pageContent">
+        <p className={styles.lead}>원하시는 메뉴를 눌러 주세요.</p>
+        <nav className={styles.kiosk} aria-label="동호인리그 메뉴">
+          <Link href="/league/records" className={styles.tile}>
+            <i className={styles.icon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M3 15h18M9 3v18" />
+              </svg>
+            </i>
+            <div>
+              <strong>전적표</strong>
+              <span>팀 전적과 경기 결과 보기</span>
+            </div>
+          </Link>
+          <Link href="/league/players" className={`${styles.tile} ${styles.tilePlayers}`}>
+            <i className={styles.icon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="9" cy="8" r="4" />
+                <path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1" />
+                <path d="M19 8v6M16 11h6" />
+              </svg>
+            </i>
+            <div>
+              <strong>선수등록</strong>
+              <span>리그 출전 선수 등록하기</span>
+            </div>
+          </Link>
+        </nav>
+      </div>
+    </>
+  );
+}
