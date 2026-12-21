@@ -46,3 +46,10 @@
   .editor{padding:18px}
   .tabs button{height:54px;font-size:18px}
 }
+.officerBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px;padding:14px 16px;border:1px solid #cbd9e3;border-left:4px solid #245f86;border-radius:6px;background:#f4f8fb}
+.officerBar>div{display:flex;flex-direction:column;gap:3px}
+.officerBar strong{font-size:16px;color:#243746}.officerBar span{font-size:14px;color:#52636f}
+.officerBar button{height:44px;padding:0 18px;border:0;border-radius:6px;background:#245f86;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.officerBar button:disabled{opacity:.6}
+.officerBar p{flex-basis:100%;margin:0;color:#a33232;font-size:14px}
+@media(max-width:600px){.officerBar button{width:100%;height:48px}}

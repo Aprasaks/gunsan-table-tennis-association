@@ -8,6 +8,7 @@ import {
   LEAGUE_PLAYERS, LEAGUE_SUBS, teamName,
   type LeagueGender, type LeagueRosterMember, type LeagueTeam,
 } from '@/lib/league';
+import { canReviewAssociation, refreshCurrentUser } from '@/lib/mvpAuth';
 
 type LoadState =
   | { kind: 'loading' }
@@ -40,6 +41,10 @@ export default function LeaguePlayersPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  // 협회 임원(관리자 포함)에게만 전체 명단 엑셀 받기를 보여 준다
+  const [officer, setOfficer] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
 
   async function load() {
     const response = await fetch('/api/mvp/league/teams', { cache: 'no-store' }).catch(() => null);
@@ -51,7 +56,26 @@ export default function LeaguePlayersPage() {
     setState({ kind: 'ready', ...result });
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    refreshCurrentUser().then((user) => setOfficer(canReviewAssociation(user))).catch(() => {});
+  }, []);
+
+  async function downloadExcel() {
+    setDownloading(true); setDownloadError('');
+    try {
+      const response = await fetch('/api/mvp/league/teams/export', { cache: 'no-store' });
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).message ?? '명단을 내려받지 못했습니다.');
+      const disposition = response.headers.get('Content-Disposition') ?? '';
+      const name = decodeURIComponent(disposition.match(/filename\*=UTF-8''([^;]+)/)?.[1] ?? '동호인리그_선수등록명단.xlsx');
+      const url = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement('a');
+      anchor.href = url; anchor.download = name;
+      document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
+    } catch (cause) {
+      setDownloadError(cause instanceof Error ? cause.message : '명단을 내려받지 못했습니다.');
+    } finally { setDownloading(false); }
+  }
 
   const ready = state.kind === 'ready' ? state : null;
   const teamsOfGender = (ready?.teams ?? []).filter((team) => team.gender === gender);
@@ -173,6 +197,17 @@ export default function LeaguePlayersPage() {
       <div className="siteShell pageContent">
         <Link href="/league" className={styles.back}>← 동호인리그 처음으로</Link>
 
+        {officer && (
+          <div className={ui.officerBar}>
+            <div>
+              <strong>협회 임원 메뉴</strong>
+              <span>전체 클럽의 선수등록 명단을 엑셀로 받습니다. (임시 양식)</span>
+            </div>
+            <button type="button" onClick={downloadExcel} disabled={downloading}>{downloading ? '만드는 중…' : '엑셀 명단 받기'}</button>
+            {downloadError && <p role="alert">{downloadError}</p>}
+          </div>
+        )}
+
         {state.kind === 'loading' && <p className={ui.status} role="status">불러오는 중입니다…</p>}
         {state.kind === 'login' && (
           <div className={styles.ready}>
@@ -181,7 +216,7 @@ export default function LeaguePlayersPage() {
             <p><Link href="/login" className={ui.primary}>로그인하러 가기</Link></p>
           </div>
         )}
-        {(state.kind === 'blocked' || state.kind === 'error') && (
+        {((state.kind === 'blocked' && !officer) || state.kind === 'error') && (
           <div className={styles.ready}><strong>선수등록을 이용할 수 없습니다</strong>{state.message}</div>
         )}
 
