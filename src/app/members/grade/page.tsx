@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { isAdmin, refreshCurrentUser, type MvpUser } from '@/lib/mvpAuth';
 import {
-  GRADE_KIND_LABEL, GRADE_SEASON, GRADE_STATUS_LABEL, gradeOptions, seasonOpen,
+  GRADE_KIND_LABEL, GRADE_SEASON, GRADE_STATUS_LABEL, birthYear, gradeOptions, seasonOpen,
   type GradeKind, type GradeRequest, type GradeStatus,
 } from '@/lib/gradeAdjust';
 import styles from '../transfer/transfer.module.css';
@@ -14,6 +14,15 @@ import MyRecords from './MyRecords';
 function koreanDate(value: string) {
   const [y, m, d] = value.split('-').map(Number);
   return `${y}년 ${m}월 ${d}일`;
+}
+
+/** 회원가입·회원등록 때 적은 생년월일(YYMMDD)을 '1992년 5월 3일생'으로 */
+function birthLabel(birthDate: string | undefined) {
+  const digits = String(birthDate ?? '').replace(/\D/g, '');
+  const year = birthYear(birthDate);
+  if (!year) return '생년월일 없음';
+  const rest = digits.slice(-4);
+  return `${year}년 ${Number(rest.slice(0, 2))}월 ${Number(rest.slice(2))}일생`;
 }
 
 const badgeClass: Record<GradeStatus, string> = {
@@ -201,7 +210,7 @@ export default function GradePage() {
               <form onSubmit={submit} className={mine.length ? styles.sectionGap : ''}>
                 <div className={styles.grid}>
                   <div className={styles.field}><label>이름 · 소속</label><input readOnly value={`${user.name} · ${user.club}`} /></div>
-                  <div className={styles.field}><label>지금 부수 · 만 나이</label><input readOnly value={`${user.rank ?? ''} · 만 ${eligibility?.age ?? '?'}세 (${GRADE_SEASON.baseYear}년 기준)`} /></div>
+                  <div className={styles.field}><label>지금 부수 · 생년월일</label><input readOnly value={`${user.rank ?? ''} · ${birthLabel(user.birthDate)} (만 ${eligibility?.age ?? '?'}세)`} /></div>
                   <div className={styles.field + ' ' + styles.fieldWide}>
                     <label>무엇을 신청하나요?</label>
                     <div className={grade.kinds}>
