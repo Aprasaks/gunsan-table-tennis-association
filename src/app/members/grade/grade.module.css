@@ -29,6 +29,10 @@
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .filters button{height:36px;padding:0 12px;border:1px solid #d1d3d2;border-radius:999px;background:#fff;color:#4d5f6c;font-size:13px;font-weight:700;cursor:pointer}
 .filters .filterOn{border-color:#a32835;background:#a32835;color:#fff}
+/* 신청서의 고정 값: 눌러도 고칠 수 없다 */
+.fixedLabel{font-size:14px;font-weight:800;color:#3d515f}
+.fixed{position:relative;display:flex;align-items:center;min-height:48px;margin:0;padding:0 12px;border:1px solid #d1d3d2;border-radius:4px;background:#f5f7f8;color:#5e6c75;font-size:15px;user-select:none;cursor:default}
+
 /* 내 대회 출전 기록 */
 .records{border:1px solid #e2dfdc;background:#fbfaf9;padding:16px;margin-bottom:18px}
 .recordsHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
@@ -56,6 +60,8 @@
 .others summary{cursor:pointer;font-size:14px;font-weight:700;color:#4d5f6c;padding:6px 0}
 @media(max-width:720px){
   .recordsHead{flex-direction:column}
+  .fixedLabel{font-size:15px}
+  .fixed{min-height:50px;font-size:16px}
   .recordSummary{grid-template-columns:1fr}
   .recordSummary div{border-left:0;border-top:1px solid #e2dfdc}
   .recordSummary div:first-child{border-top:0}

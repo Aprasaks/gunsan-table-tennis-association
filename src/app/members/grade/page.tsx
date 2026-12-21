@@ -209,8 +209,11 @@ export default function GradePage() {
               Object.keys(eligibility?.options ?? {}).length === 0 ? <p className={styles.notice}>회원님의 나이(만 {eligibility?.age ?? '?'}세)와 부수({user.rank})로는 이번에 신청할 수 있는 조정이 없습니다. 생년월일·부수가 틀렸다면 협회 사무국에 알려주세요.</p> :
               <form onSubmit={submit} className={mine.length ? styles.sectionGap : ''}>
                 <div className={styles.grid}>
-                  <div className={styles.field}><label>이름 · 소속</label><input readOnly value={`${user.name} · ${user.club}`} /></div>
-                  <div className={styles.field}><label>지금 부수 · 생년월일</label><input readOnly value={`${user.rank ?? ''} · ${birthLabel(user.birthDate)} (만 ${eligibility?.age ?? '?'}세)`} /></div>
+                  <div className={styles.field}><span className={grade.fixedLabel}>이름 · 소속</span><p className={grade.fixed}>{user.name} · {user.club}</p></div>
+                  <div className={styles.field}><span className={grade.fixedLabel}>지금 부수 · 생년월일</span>
+                    <p className={grade.fixed}>{user.rank ?? ''} · {birthLabel(user.birthDate)} (만 {eligibility?.age ?? '?'}세)
+                    </p></div>
+                  <p className={styles.helper + ' ' + styles.fieldWide}>이름·소속·부수·생년월일이 틀렸다면 협회 사무국에 알려주세요.</p>
                   <div className={styles.field + ' ' + styles.fieldWide}>
                     <label>무엇을 신청하나요?</label>
                     <div className={grade.kinds}>
