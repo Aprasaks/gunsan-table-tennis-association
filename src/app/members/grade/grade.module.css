@@ -29,6 +29,37 @@
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .filters button{height:36px;padding:0 12px;border:1px solid #d1d3d2;border-radius:999px;background:#fff;color:#4d5f6c;font-size:13px;font-weight:700;cursor:pointer}
 .filters .filterOn{border-color:#a32835;background:#a32835;color:#fff}
+/* 내 대회 출전 기록 */
+.records{border:1px solid #e2dfdc;background:#fbfaf9;padding:16px;margin-bottom:18px}
+.recordsHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
+.recordsHead h3{margin:0 0 4px;font-size:16px;color:#2a3034}
+.recordsHead p{margin:0;font-size:14px;color:#5b6a74;line-height:1.55}
+.recordsHead button{flex-shrink:0}
+.recordSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;border:1px solid #e2dfdc;background:#fff}
+.recordSummary div{padding:12px 14px;border-left:1px solid #e2dfdc}
+.recordSummary div:first-child{border-left:0}
+.recordSummary dt{font-size:13px;font-weight:800;color:#8b2733;margin-bottom:4px}
+.recordSummary dd{margin:0;font-size:18px;font-weight:800;color:#2a3034}
+.recordSummary small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#6d7c87}
+.recordList{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.recordList li{background:#fff;border:1px solid #e2dfdc;padding:12px 14px}
+.recordList li p{margin:4px 0 0}
+.recordExcluded{opacity:.6}
+.recordTop{display:flex;gap:8px;align-items:baseline}
+.recordTop strong{font-size:15px;color:#2a3034;line-height:1.45}
+.level{flex-shrink:0;font-size:12px;font-weight:800;color:#fff;background:#1f3576;border-radius:3px;padding:2px 6px}
+.recordEvent{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:#3d4a53}
+.recordEvent a{color:#1f3576;text-decoration:none}
+.recordEvent a:hover{text-decoration:underline}
+.podium{color:#a32835;font-weight:800}
+.others{margin:4px 0 12px}
+.others summary{cursor:pointer;font-size:14px;font-weight:700;color:#4d5f6c;padding:6px 0}
+@media(max-width:720px){
+  .recordsHead{flex-direction:column}
+  .recordSummary{grid-template-columns:1fr}
+  .recordSummary div{border-left:0;border-top:1px solid #e2dfdc}
+  .recordSummary div:first-child{border-top:0}
+}
 @media(max-width:720px){
   .dates,.rules,.kinds{grid-template-columns:1fr}
   .dates div{border-left:0;border-top:1px solid #e2dfdc}

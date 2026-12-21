@@ -9,6 +9,7 @@ import {
 } from '@/lib/gradeAdjust';
 import styles from '../transfer/transfer.module.css';
 import grade from './grade.module.css';
+import MyRecords from './MyRecords';
 
 function koreanDate(value: string) {
   const [y, m, d] = value.split('-').map(Number);
@@ -190,6 +191,8 @@ export default function GradePage() {
                 {item.status === 'pending' && <div className={styles.itemActions}><button type="button" disabled={!!busy} onClick={() => cancel(item)}>{busy === item.id ? '취소 중…' : '신청 취소'}</button></div>}
               </article>
             ))}</div>}
+
+            <MyRecords onUseInReason={open && !active ? (text) => setReason((prev) => (prev.trim() ? prev.trim() + '\n' : '') + text) : undefined} />
 
             {!active && (!open ? <p className={styles.empty}>지금은 신청기간이 아닙니다.</p> :
               eligibility?.blocked ? <p className={styles.notice}>{eligibility.blocked}</p> :
