@@ -1,0 +1,48 @@
+.status{padding:40px 0;text-align:center;color:#52636f}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;padding-bottom:18px;border-bottom:2px solid #243746}
+.season{font-size:14px;font-weight:700;color:#a32835}
+.head h2{margin:4px 0 0;font-size:30px;letter-spacing:-.04em;color:#243746}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{padding:6px 12px;border-radius:999px;background:#f4f6f8;color:#394a58;font-size:14px;font-weight:600}
+.warn{margin:0 0 16px;padding:12px 14px;border-radius:4px;background:#fff2f2;color:#a33232;font-size:15px;line-height:1.6}
+.ok{margin:0 0 16px;padding:12px 14px;border-radius:4px;background:#eef8f1;color:#247044;font-size:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.tabs button{height:60px;border:2px solid #dedfdd;border-radius:10px;background:#fff;color:#52636f;font-size:20px;font-weight:800;cursor:pointer}
+.tabs button small{font-size:14px;font-weight:600;color:#7b8790}
+.tabs .tabActive{border-color:#243746;background:#243746;color:#fff}
+.tabs .tabActive small{color:#c8d3db}
+.teamGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.team{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid #dedfdd;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(21,59,91,.06)}
+.team header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #eceeed}
+.team h3{margin:0;font-size:24px;color:#a32835;letter-spacing:-.03em}
+.team header span{font-size:14px;color:#687985}.team header b{color:#243746}
+.team ol{margin:0;padding-left:22px;display:grid;gap:4px;font-size:16px;color:#243746}
+.team ol em{font-style:normal;font-size:13px;color:#7b8790}
+.subs{margin:0;font-size:14px;color:#52636f}
+.teamActions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.teamActions button{flex:1;height:40px;border:1px solid #9fb9cb;border-radius:6px;background:#fff;color:#245f86;font-weight:800;cursor:pointer}
+.teamActions .danger{border-color:#e3b9bd;color:#a33232}
+.newTeam{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:240px;border:2px dashed #c9cfd3;border-radius:12px;background:#fafbfb;color:#245f86;cursor:pointer}
+.newTeam b{font-size:44px;line-height:1}.newTeam span{font-size:20px;font-weight:800}.newTeam small{font-size:14px;color:#687985}
+.newTeam:hover:not(:disabled){border-color:#245f86;background:#f2f7fb}
+.newTeam:disabled{opacity:.5;cursor:not-allowed}
+.editor{max-width:720px;margin:0 auto;padding:24px;border:1px solid #dedfdd;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(21,59,91,.06)}
+.editor h3{margin:0 0 18px;font-size:28px;color:#a32835}.editor h3 small{font-size:15px;color:#687985;font-weight:600}
+.editor h4{margin:22px 0 10px;font-size:18px;color:#243746}.editor h4 small{font-size:14px;color:#7b8790;font-weight:500}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.slot{display:flex;flex-direction:column;gap:6px}
+.slot span{font-size:14px;font-weight:700;color:#394a58}.slot span small{font-weight:500;color:#7b8790}
+.slot select{width:100%;height:50px;border:1px solid #d1d3d2;border-radius:6px;background:#fff;padding:0 12px;font-size:16px;color:#222}
+.slot select:focus{border-color:#a32835;outline:none}
+.hint{margin:18px 0 0;font-size:14px;color:#687985;line-height:1.6}
+.editorActions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px}
+.editorActions button{height:54px;border:1px solid #d1d3d2;border-radius:6px;background:#fff;font-size:17px;font-weight:800;color:#52636f;cursor:pointer}
+.primary{display:inline-flex;align-items:center;justify-content:center;border:0 !important;background:#a32835 !important;color:#fff !important;border-radius:6px;padding:0 22px;min-height:48px;font-weight:800}
+.primary:disabled{opacity:.6}
+@media(max-width:600px){
+  .head h2{font-size:26px}
+  .rules li{font-size:13px}
+  .slots{grid-template-columns:1fr}
+  .editor{padding:18px}
+  .tabs button{height:54px;font-size:18px}
+}
