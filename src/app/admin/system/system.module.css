@@ -11,7 +11,7 @@
 .sectionHeading{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #e6e3e0}
 .sectionHeading h2{margin:0 0 5px;font-size:19px;color:#303338;letter-spacing:-.035em}
 .sectionHeading p{margin:0;font-size:13px;color:#73808a;line-height:1.6}
-.textLink{flex-shrink:0;font-size:13px;font-weight:700;color:#8d2a35;text-decoration:none}
+.textLink{padding:0;border:0;background:none;font-family:inherit;cursor:pointer;flex-shrink:0;font-size:13px;font-weight:700;color:#8d2a35;text-decoration:none}
 .officerRows{padding:0 22px}
 .officerRow{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid #edebea;font-size:14px;color:#515c65}
 .officerRow:last-child{border-bottom:0}.officerRow strong{color:#31363a}
@@ -21,8 +21,9 @@
 .summaryTable td,.roleTable td{padding:12px 15px;font-size:13px;color:#48535c;border-bottom:1px solid #eeeceb;vertical-align:middle}
 .summaryTable tr:last-child td,.roleTable tr:last-child td{border-bottom:0}
 .primaryCell{font-weight:700;color:#30383d!important}.primaryCell small{display:block;margin-top:4px;font-weight:400;color:#8a8e92;font-size:11px}
-.roleTable{min-width:1000px}
-.roleTable select{border:1px solid #d4d2d0;border-radius:3px;padding:8px 10px;min-width:126px;background:#fff;color:#30343a;font-size:13px}
+.roleTable{min-width:750px}
+.roleTable th,.roleTable td{padding-left:10px;padding-right:10px}
+.roleTable select{border:1px solid #d4d2d0;border-radius:3px;padding:8px 6px;width:118px;background:#fff;color:#30343a;font-size:13px}
 .roleTable select:disabled{background:#f8f7f6;color:#8a8d90}
 .saveButton{border:1px solid #a82b39;background:#a32835;color:#fff;font-size:12px;font-weight:700;border-radius:3px;padding:8px 11px;cursor:pointer;white-space:nowrap}
 .saveButton:disabled{background:#f6f5f4;border-color:#e5e2df;color:#96989a;cursor:default}
@@ -41,8 +42,8 @@
 /* 표가 화면보다 넓을 때도 '적용'(저장) 버튼 칸은 오른쪽에 붙어 보이게 */
 .roleTable th:last-child,.roleTable td:last-child:not([colspan]){position:sticky;right:0;z-index:1;background:#fff;box-shadow:-8px 0 8px -8px rgba(0,0,0,.18)}
 .roleTable th:last-child{background:#f6f5f4}
-.permissionGrid{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 14px}
-.clubPermissions{white-space:nowrap;font-weight:700;color:#30383d}
+.permissionGrid{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 10px}
+.clubPermissions{display:block;margin-top:5px;white-space:nowrap;font-size:12px;color:#5f686f}
 /* 협회 임원 지정 · 회원 탈퇴 */
 .officerRow{align-items:center}
 .officerCell{display:grid;gap:10px}
@@ -59,3 +60,5 @@
 @media(max-width:600px){.picker{display:grid}.picker select{width:100%;min-width:0}}
 /* 아래쪽에서 눌러도 결과 안내가 보이게 메뉴 바로 밑에 붙인다 */
 .error,.success{position:sticky;top:84px;z-index:5}
+/* 왼쪽 메뉴 옆 내용 칸: 넓은 표가 화면을 밀어내지 않게 */
+.content{min-width:0}
