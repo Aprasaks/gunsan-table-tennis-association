@@ -1,0 +1,18 @@
+/* 임원 알림: 한 줄에 하나씩 보는 이력 */
+.list{margin:0;padding:0;list-style:none;border-top:2px solid #282d31}
+.list li{display:grid;grid-template-columns:92px 150px minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:46px;padding:8px;border-bottom:1px solid #e6e8e9;font-size:15px;color:#2e3438}
+.list time{font-size:14px;color:#6a7378}
+.list b{font-weight:700}
+.list span,.list a{font-size:14px;white-space:nowrap}
+.done{color:#6a7378}
+.waiting{color:#a32835 !important;font-weight:700}
+a.waiting{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){
+  .list li{grid-template-columns:minmax(0,1fr) auto;padding:10px 2px}
+  .list p{grid-column:1/-1;grid-row:2}
+  .list time{grid-column:2;grid-row:1}
+  .list b{grid-column:1;grid-row:1}
+  .list span,.list a{grid-column:2;grid-row:2;justify-self:end}
+  .list p{grid-column:1}
+}
+.list p{margin:0;overflow-wrap:anywhere}

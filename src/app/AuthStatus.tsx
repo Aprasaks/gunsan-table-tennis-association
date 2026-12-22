@@ -38,7 +38,7 @@ export default function AuthStatus() {
     const update = async () => {
       const [transfersResponse, alertsResponse] = await Promise.all([
         fetch('/api/mvp/transfers', { cache: 'no-store' }).catch(() => null),
-        officer ? fetch('/api/mvp/alerts', { cache: 'no-store' }).catch(() => null) : Promise.resolve(null),
+        officer ? fetch('/api/mvp/alerts/history', { cache: 'no-store' }).catch(() => null) : Promise.resolve(null),
       ]);
       if (cancelled) return;
 
@@ -58,10 +58,9 @@ export default function AuthStatus() {
           : 0);
       }
       if (alertsResponse?.ok) {
-        const notifications = await alertsResponse.json() as {
-          alerts?: Array<{ read: boolean }>;
-        };
-        if (!cancelled) setUnread((notifications.alerts ?? []).filter((item) => !item.read).length);
+        // 임원 알림 숫자 = 내가 처리할 신청 수
+        const result = await alertsResponse.json() as { mine?: number };
+        if (!cancelled) setUnread(result.mine ?? 0);
       } else if (!officer) {
         setUnread(0);
       }
