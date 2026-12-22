@@ -1,6 +1,6 @@
 'use client';
 
-import type { MvpUser } from '@/lib/mvpAuth';
+import { clubPermissionLabels, type MvpUser } from '@/lib/mvpAuth';
 import { memberLabels } from './MemberPicker';
 import styles from './system.module.css';
 
@@ -22,7 +22,7 @@ export default function ClubRoles({ clubs, members, disabled, onChange }: Props)
   const ordered = [...clubs].sort((a, b) => Number(joined.has(b)) - Number(joined.has(a)));
 
   return <table className={styles.clubTable}>
-    <thead><tr><th>동호회</th>{ROLES.map((role) => <th key={role}>{role}</th>)}</tr></thead>
+    <thead><tr><th>동호회</th>{ROLES.map((role) => <th key={role}>{role}<small>{clubPermissionLabels(role, '').join(' · ')}</small></th>)}</tr></thead>
     <tbody>{ordered.map((club) => {
       const own = members.filter((member) => member.club === club).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
       const labels = memberLabels(own);

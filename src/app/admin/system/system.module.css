@@ -50,6 +50,7 @@
 .content{min-width:0}
 /* 동호회 회장·총무 */
 .clubTable th:not(:first-child){width:32%}
+.clubTable th small{margin-left:8px;font-weight:400;color:#73808a}
 .clubTable select{width:100%;height:40px;padding:0 10px;border:1px solid #d3d2d0;background:#fff;color:#73808a;font-size:14px}
 .clubTable select.assigned{border-color:#8a9297;color:#23272a;font-weight:700}
 .clubTable select:disabled{background:#f8f7f6;color:#a5a9ac}

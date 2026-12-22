@@ -141,7 +141,7 @@ export default function AdminSystemConsole() {
   const menu: Array<{ key: View; label: string; count?: number }> = [
     { key: 'overview', label: '현황' },
     { key: 'officers', label: '협회 임원 지정', count: officerCount },
-    { key: 'clubs', label: '동호회 회장·총무', count: clubs.length },
+    { key: 'clubs', label: '동호회 권한 설정', count: clubs.length },
     { key: 'withdraw', label: '회원 탈퇴', count: withdrawn.length },
   ];
 
@@ -249,7 +249,7 @@ export default function AdminSystemConsole() {
 
             {view === 'clubs' && <section className={styles.section}>
               <div className={styles.sectionHeading}>
-                <div><h2>동호회 회장·총무</h2><p>이름을 고르면 바로 저장됩니다. 그 동호회 소속으로 홈페이지에 가입한 계정만 고를 수 있습니다. 회장은 이적 신청과 회원등록, 총무는 회원등록을 할 수 있습니다.</p></div>
+                <div><h2>동호회 권한 설정</h2><p>동호회마다 회장과 총무를 고르면 그 권한이 바로 주어집니다. 그 동호회 소속으로 홈페이지에 가입한 계정만 고를 수 있습니다.</p></div>
               </div>
               <ClubRoles clubs={clubs} members={active} disabled={!!saving} onChange={changeClubRole} />
             </section>}
