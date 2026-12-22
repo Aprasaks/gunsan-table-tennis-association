@@ -289,7 +289,7 @@ export default function AssociationPage() {
   if (!loaded) return <div className="siteShell pageContent">불러오는 중입니다.</div>;
   if (!viewer) return <div className="siteShell pageContent">{error || '협회 임원만 볼 수 있습니다.'}</div>;
 
-  const todoCount = (canSignup ? pendingSignups.length + positionRequests.length : 0) + (canTransfer ? pendingAdmin.length : 0) +
+  const todoCount = positionRequests.length + (canSignup ? pendingSignups.length : 0) + (canTransfer ? pendingAdmin.length : 0) +
     (canAds ? pendingAds.length : 0);
   const menu: Array<{ key: View; label: string; count?: number; show?: boolean }> = [
     { key: 'todo', label: '첫 화면', count: todoCount || undefined },
@@ -396,8 +396,7 @@ export default function AssociationPage() {
 
             <section className={styles.section}>
               <h3>동호회 직책 신청 <small>{positionRequests.length}명</small></h3>
-              {!canSignup ? <p className={styles.empty}>회원 요청 승인 권한이 있는 임원이 처리합니다.</p> :
-                positionRequests.length === 0 ? <p className={styles.empty}>처리할 직책 신청이 없습니다.</p> :
+              {positionRequests.length === 0 ? <p className={styles.empty}>처리할 직책 신청이 없습니다.</p> :
                 <div className={styles.tableWrap}><table className={styles.table + ' ' + styles.stack}>
                   <thead><tr><th>신청일</th><th>이름</th><th>동호회</th><th>신청 직책</th><th>지금 그 직책</th><th>처리</th></tr></thead>
                   <tbody>{positionRequests.map((m) => {

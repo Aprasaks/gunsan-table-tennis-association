@@ -144,7 +144,12 @@ export function canApproveAssociation(user: MvpUser | null | undefined) {
   return officerHas(user, 'permTransfer');
 }
 
-/** 글쓰기 권한·동호회 직책·광고 요청 승인과 계정 만들기: 관리자 또는 '회원 요청 승인' 권한을 받은 임원 */
+/** 동호회 직책 신청 승인: 협회 임원이면 누구나 (관리자 포함) */
+export function canDecidePosition(user: MvpUser | null | undefined) {
+  return canReviewAssociation(user);
+}
+
+/** 글쓰기 권한·광고 요청 승인과 계정 만들기: 관리자 또는 '회원 요청 승인' 권한을 받은 임원 */
 export function canApproveSignup(user: MvpUser | null | undefined) {
   return isAdmin(user) || officerHas(user, 'permSignup');
 }

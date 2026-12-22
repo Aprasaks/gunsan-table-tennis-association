@@ -43,7 +43,7 @@ export async function GET() {
     const dot = (date: string) => String(date).slice(0, 10).replace(/-/g, '.');
     type Row = { kind: string; title: string; detail: string };
     const waiting: { workUrl: string; matches: (row: Row) => boolean }[] = [
-      ...(positions.data ?? []).filter((item) => item.position_request).map((item) => ({ workUrl: requests,
+      ...(positions.data ?? []).filter((item) => item.position_request).map((item) => ({ workUrl: '/association', // 직책 신청은 모든 임원이 처리한다
         matches: (row: Row) => row.kind === 'position_request' && row.detail === `${item.name}: ${item.club} ${item.position_request}` })),
       ...(writes.data ?? []).map((item) => ({ workUrl: requests,
         matches: (row: Row) => row.kind === 'write_request' && row.detail === `${item.name} (${item.club})` })),

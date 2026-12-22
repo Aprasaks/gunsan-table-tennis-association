@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { actor, db, sameOrigin } from '@/lib/mvpServer';
-import { canApproveSignup } from '@/lib/mvpAuth';
+import { canDecidePosition } from '@/lib/mvpAuth';
 
 /** 협회 임원이 동호회 직책 신청을 승인·반려한다. 승인하면 같은 동호회의 기존 회장(또는 총무)은 회원이 된다. */
 export async function POST(request: Request) {
@@ -8,8 +8,8 @@ export async function POST(request: Request) {
   try {
     const current = await actor();
     if (!current) return NextResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
-    if (!current.admin && !canApproveSignup(current.user)) {
-      return NextResponse.json({ message: '회원 요청 승인 권한이 있는 협회 임원만 처리할 수 있습니다.' }, { status: 403 });
+    if (!current.admin && !canDecidePosition(current.user)) {
+      return NextResponse.json({ message: '협회 임원만 처리할 수 있습니다.' }, { status: 403 });
     }
     const body = await request.json().catch(() => null);
     const id = String(body?.id ?? '');
