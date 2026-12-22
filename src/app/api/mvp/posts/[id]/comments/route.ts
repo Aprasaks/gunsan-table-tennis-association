@@ -17,7 +17,7 @@ export async function GET(_request: Request, context: Context) {
     if (error) throw error;
     return NextResponse.json({
       comments: (data ?? []).map((row) => commentView(row, current, post.kind)),
-      viewer: { loggedIn: Boolean(current), canWrite: canWriteComment(current) },
+      viewer: { loggedIn: Boolean(current), canWrite: canWriteComment(current), writeStatus: current?.user?.signupStatus },
     }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (cause) {
     logServerError('[api/mvp/posts/:id/comments] failed to load', cause);
@@ -30,7 +30,7 @@ export async function POST(request: Request, context: Context) {
   try {
     const current = await actor();
     if (!current) return NextResponse.json({ message: '로그인 후 댓글을 쓸 수 있습니다.' }, { status: 401 });
-    if (!canWriteComment(current)) return NextResponse.json({ message: '가입 승인을 받은 회원만 댓글을 쓸 수 있습니다.' }, { status: 403 });
+    if (!canWriteComment(current)) return NextResponse.json({ message: '글쓰기 권한을 받은 회원만 댓글을 쓸 수 있습니다.' }, { status: 403 });
     const { id } = await context.params;
     const post = await visiblePost(id, current);
     if (!post) return NextResponse.json({ message: '게시글이 없습니다.' }, { status: 404 });

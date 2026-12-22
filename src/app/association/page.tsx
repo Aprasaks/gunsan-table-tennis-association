@@ -12,6 +12,7 @@ import { isShowing, todayKst, type Ad } from '@/lib/ads';
 import { SIGNUP_CLUBS } from '@/lib/clubs';
 import { canCheckFees, canViewFees, clubFees, mergePeople, rosterPeople, type FeePayment } from '@/lib/officeRoster';
 import FeesPanel from './FeesPanel';
+import LeagueOfficerPanel from '../league/players/OfficerPanel';
 import PeoplePanel, { type PeopleFilter } from './PeoplePanel';
 
 /** 협회에 제출된 동호회 선수등록 명단의 한 줄 */
@@ -27,7 +28,7 @@ type RosterMember = {
 type Roster = { club: string; submittedAt: string; members: RosterMember[] };
 type Player = RosterMember & { club: string; year: string; division: string };
 
-type View = 'todo' | 'people' | 'fees' | 'roster' | 'stats' | 'hope' | 'site' | 'transfer' | 'ads' | 'account';
+type View = 'todo' | 'people' | 'fees' | 'roster' | 'stats' | 'hope' | 'site' | 'transfer' | 'ads' | 'league' | 'account';
 
 const DIVISIONS = ['Ace', '1부', '2부', '3부', '4부', '5부', '6부', '7부', '희망부'];
 const HOPE = '희망부';
@@ -39,7 +40,7 @@ const transferLabels: Record<string, string> = {
   approved: '이적 완료',
   rejected: '반려',
 };
-const signupLabels: Record<string, string> = { pending: '승인 대기', approved: '승인', rejected: '거절' };
+const signupLabels: Record<string, string> = { none: '-', pending: '요청 중', approved: '가능', rejected: '거절' };
 
 /** '남 3부' → '3부' */
 function divisionOf(rank?: string) {
@@ -166,7 +167,7 @@ export default function AssociationPage() {
     .sort((a, b) => ko(a.club, b.club) || ko(a.name, b.name)), [siteMembers]);
 
   const pendingSignups = useMemo(() => siteMembers.filter((m) => m.signupStatus === 'pending')
-    .sort((a, b) => String(a.createdAt ?? '').localeCompare(String(b.createdAt ?? ''))), [siteMembers]);
+    .sort((a, b) => String(a.writeRequestedAt ?? '').localeCompare(String(b.writeRequestedAt ?? ''))), [siteMembers]);
   const positionRequests = useMemo(() => siteMembers.filter((m) => m.positionRequestStatus === 'pending' && m.positionRequest)
     .sort((a, b) => String(a.positionRequestedAt ?? '').localeCompare(String(b.positionRequestedAt ?? ''))), [siteMembers]);
   const pendingAdmin = transfers.filter((t) => t.status === 'pending_admin');
@@ -266,7 +267,7 @@ export default function AssociationPage() {
 
   async function decideSignup(member: MvpUser, action: 'approve' | 'reject') {
     const label = action === 'approve' ? '승인' : '거절';
-    if (!window.confirm(member.name + ' (' + member.club + ') 님의 가입을 ' + label + '할까요?')) return;
+    if (!window.confirm(member.name + ' (' + member.club + ') 님의 글쓰기 권한 요청을 ' + label + '할까요?')) return;
     setDeciding(member.id);
     setError('');
     try {
@@ -275,11 +276,11 @@ export default function AssociationPage() {
         body: JSON.stringify({ id: member.id, action }),
       });
       const result = await response.json().catch(() => ({})) as { message?: string };
-      if (!response.ok) throw new Error(result.message ?? '가입 ' + label + '을 처리하지 못했습니다.');
+      if (!response.ok) throw new Error(result.message ?? '글쓰기 권한 요청을 처리하지 못했습니다.');
       setMembers((current) => current.map((item) => item.id === member.id
         ? { ...item, signupStatus: action === 'approve' ? 'approved' : 'rejected' } : item));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : '가입 ' + label + '을 처리하지 못했습니다.');
+      setError(cause instanceof Error ? cause.message : '글쓰기 권한 요청을 처리하지 못했습니다.');
     } finally {
       setDeciding('');
     }
@@ -295,6 +296,7 @@ export default function AssociationPage() {
     { key: 'people', label: '통합 명부', count: people.length },
     { key: 'fees', label: '연회비', show: seesFees },
     { key: 'roster', label: '선수등록 명단', count: yearPlayers.length },
+    { key: 'league', label: '리그 선수등록' },
     { key: 'stats', label: '부수·동호회 현황' },
     { key: 'hope', label: '희망부', count: hopePlayers.length },
     { key: 'site', label: '홈페이지 회원', count: siteMembers.length },
@@ -376,13 +378,13 @@ export default function AssociationPage() {
             </section>}
 
             <section className={styles.section}>
-              <h3>가입 승인 <small>{pendingSignups.length}명</small></h3>
-              {!canSignup ? <p className={styles.empty}>가입 승인 권한이 없습니다. 협회장·총무에게 요청해주세요.</p> :
-                pendingSignups.length === 0 ? <p className={styles.empty}>승인할 가입 신청이 없습니다.</p> :
+              <h3>글쓰기 권한 요청 <small>{pendingSignups.length}명</small></h3>
+              {!canSignup ? <p className={styles.empty}>회원 요청 승인 권한이 없습니다. 협회장·총무에게 요청해주세요.</p> :
+                pendingSignups.length === 0 ? <p className={styles.empty}>처리할 글쓰기 권한 요청이 없습니다.</p> :
                 <div className={styles.tableWrap}><table className={styles.table + ' ' + styles.stack}>
                   <thead><tr><th>신청일</th><th>이름</th><th>소속</th><th>부수</th><th>연락처</th><th>처리</th></tr></thead>
                   <tbody>{pendingSignups.map((m) => <tr key={m.id}>
-                    <td data-label="신청일">{dateText(m.createdAt)}</td><td className={styles.name}>{m.name}</td><td data-label="소속">{m.club}</td>
+                    <td data-label="신청일">{dateText(m.writeRequestedAt ?? m.createdAt)}</td><td className={styles.name}>{m.name}</td><td data-label="소속">{m.club}</td>
                     <td data-label="부수">{divisionOf(m.rank)}</td><td data-label="연락처">{m.phone}</td>
                     <td className={styles.actions}>
                       <button type="button" className={styles.primary} disabled={!!deciding} onClick={() => decideSignup(m, 'approve')}>{deciding === m.id ? '처리 중' : '승인'}</button>
@@ -394,7 +396,7 @@ export default function AssociationPage() {
 
             <section className={styles.section}>
               <h3>동호회 직책 신청 <small>{positionRequests.length}명</small></h3>
-              {!canSignup ? <p className={styles.empty}>가입 승인 권한이 있는 임원이 처리합니다.</p> :
+              {!canSignup ? <p className={styles.empty}>회원 요청 승인 권한이 있는 임원이 처리합니다.</p> :
                 positionRequests.length === 0 ? <p className={styles.empty}>처리할 직책 신청이 없습니다.</p> :
                 <div className={styles.tableWrap}><table className={styles.table + ' ' + styles.stack}>
                   <thead><tr><th>신청일</th><th>이름</th><th>동호회</th><th>신청 직책</th><th>지금 그 직책</th><th>처리</th></tr></thead>
@@ -505,7 +507,7 @@ export default function AssociationPage() {
             {filterBar(false, filteredSite.length)}
             {filteredSite.length === 0 ? <p className={styles.empty}>해당하는 회원이 없습니다.</p> :
               <div className={styles.tableWrap}><table className={styles.table}>
-                <thead><tr><th>번호</th><th>소속</th><th>이름</th><th>성별</th><th>부수</th><th>직책</th><th>가입</th><th>가입일</th><th>연락처</th>{isAdmin(viewer) && <th>처리</th>}</tr></thead>
+                <thead><tr><th>번호</th><th>소속</th><th>이름</th><th>성별</th><th>부수</th><th>직책</th><th>글쓰기</th><th>가입일</th><th>연락처</th>{isAdmin(viewer) && <th>처리</th>}</tr></thead>
                 <tbody>{filteredSite.map((m, i) => { const d = divisionOf(m.rank); return <tr key={m.id}>
                   <td className={styles.num}>{i + 1}</td><td>{m.club}</td><td className={styles.name}>{m.name}</td><td>{m.gender}</td>
                   <td className={d === HOPE ? styles.hope : ''}>{d}</td>
@@ -538,6 +540,11 @@ export default function AssociationPage() {
                   <td className={styles.left}>{t.status === 'pending_admin' && canTransfer ? <Link href="/members/approvals" className={styles.primaryLink}>승인하기</Link> : t.adminNote || ''}</td>
                 </tr>)}</tbody>
               </table></div>}
+          </section>}
+
+          {view === 'league' && <section className={styles.section}>
+            <h3>동호인리그 선수등록</h3>
+            <LeagueOfficerPanel />
           </section>}
 
           {view === 'ads' && <AdsPanel ads={ads} canDecide={canAds} onChanged={reloadAds} />}

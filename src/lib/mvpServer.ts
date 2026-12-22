@@ -67,6 +67,7 @@ export function publicMember(row: Record<string, any>): MvpUser {
     signupStatus: row.signup_status ?? 'approved',
     permSignup: row.perm_signup === true, permTransfer: row.perm_transfer === true,
     permNotice: row.perm_notice === true, permBoard: row.perm_board === true,
+    writeRequestedAt: row.write_requested_at ?? undefined,
     createdAt: row.created_at,
     positionRequest: row.position_request ?? '', positionRequestStatus: row.position_request_status ?? '',
     positionRequestedAt: row.position_requested_at ?? undefined,

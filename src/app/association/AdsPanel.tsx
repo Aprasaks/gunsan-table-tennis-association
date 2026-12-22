@@ -50,7 +50,7 @@ export function AdRequests({ ads, canDecide, onChanged }: { ads: Ad[]; canDecide
   return <section className={styles.section}>
     <h3>광고 게재 신청 <small>{ads.length}건</small></h3>
     {error && <p role="alert" className={styles.error}>{error}</p>}
-    {!canDecide ? <p className={styles.empty}>가입 승인 권한이 있는 임원(협회장·총무)이 처리합니다.</p> :
+    {!canDecide ? <p className={styles.empty}>회원 요청 승인 권한이 있는 임원(협회장·총무)이 처리합니다.</p> :
       ads.length === 0 ? <p className={styles.empty}>처리할 광고 신청이 없습니다.</p> :
       <div className={styles.tableWrap}><table className={styles.table + ' ' + styles.stack}>
         <thead><tr><th>사진</th><th>광고</th><th>신청자</th><th>게시 기간</th><th>처리</th></tr></thead>

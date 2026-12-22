@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       name: String(body.name).trim().slice(0, 80), birth_date: body.birthDate,
       gender: body.gender, phone, club: String(body.club).trim().slice(0, 100),
       rank: String(body.rank).slice(0, 40), position: '회원', association_title: '',
-      signup_status: 'pending', // 협회 임원이 승인해야 게시판 글쓰기 가능
+      signup_status: 'none', // 가입은 바로 되고, 게시판 글쓰기만 따로 요청한다
       password_hash: passwordDigest(body.password),
       signature_data_url: signature,
     });

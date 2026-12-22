@@ -123,7 +123,7 @@ export default function SignupPage() {
             <strong id="signup-done-title">회원가입 완료</strong>
             <p>로그인 시에는 <b>휴대폰 번호</b>와 <b>비밀번호</b>를 입력하시면 됩니다.</p>
             <span className={styles.loginPhone} aria-label="로그인 휴대폰 번호">{doneSignup.phone}</span>
-            <p>게시판 글쓰기는 협회 임원의 가입 승인 후 이용할 수 있습니다. (게시판·공지·대회일정 보기는 바로 가능합니다)</p>
+            <p>바로 이용하실 수 있습니다. 게시판에 글이나 댓글을 쓰려면 게시판에서 글쓰기 권한을 요청해주세요.</p>
             <button type="button" onClick={() => router.push('/login')}>로그인하러 가기</button>
           </section>
         </div>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import { COMMENT_MAX, type CommentViewer, type PostComment } from '@/lib/comments';
+import { askWritePermission } from '@/lib/writeRequest';
 import styles from './PostComments.module.css';
 
 function when(iso: string) {
@@ -56,6 +57,10 @@ export default function PostComments({ postId }: { postId: string }) {
     }
   }
 
+  async function requestWrite() {
+    if (await askWritePermission(viewer.writeStatus)) setViewer((current) => ({ ...current, writeStatus: 'pending' }));
+  }
+
   async function remove(comment: PostComment) {
     if (!window.confirm('이 댓글을 삭제할까요?')) return;
     setError('');
@@ -105,7 +110,10 @@ export default function PostComments({ postId }: { postId: string }) {
           </div>
         </form>
       ) : viewer.loggedIn ? (
-        <p className={styles.notice}>가입 승인을 받은 회원만 댓글을 쓸 수 있습니다.</p>
+        <p className={styles.notice}>
+          {viewer.writeStatus === 'pending' ? '글쓰기 권한을 요청했습니다. 협회에서 승인하면 댓글을 쓸 수 있습니다.' : <>
+            댓글은 글쓰기 권한을 받은 뒤 쓸 수 있습니다. <button type="button" onClick={requestWrite}>글쓰기 권한 요청</button></>}
+        </p>
       ) : (
         <p className={styles.notice}><Link href="/login">로그인</Link>하면 댓글을 쓸 수 있습니다.</p>
       )}

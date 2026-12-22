@@ -1,4 +1,6 @@
 export type MemberStatus = 'active' | 'withdrawn';
+/** 게시판 글·댓글 쓰기 권한: none 요청 안 함, pending 요청 중, approved 쓸 수 있음, rejected 거절 */
+export type WriteStatus = 'none' | 'pending' | 'approved' | 'rejected';
 export type UserRole = 'member' | 'admin';
 export const ASSOCIATION_TITLES = ['협회장', '총무', '사무국장', '운영지원'] as const;
 /** 한 명만 맡을 수 있는 협회 직책. 운영지원은 인원 제한이 없다. */
@@ -12,7 +14,7 @@ export function isDefaultApproverTitle(title: string | undefined) {
 
 /** 협회 임원 업무 권한. 관리자가 직책 표에서 사람마다 체크한다. */
 export const PERMISSIONS = [
-  { key: 'permSignup', label: '가입 승인' },
+  { key: 'permSignup', label: '회원 요청 승인' },
   { key: 'permTransfer', label: '이적 승인' },
   { key: 'permNotice', label: '공지사항' },
   { key: 'permBoard', label: '게시판 관리' },
@@ -71,8 +73,9 @@ export type MvpUser = {
   role?: UserRole;
   loginId?: string;
   associationTitle?: '' | (typeof ASSOCIATION_TITLES)[number];
-  /** 가입 승인 상태: 승인된 회원만 게시판에 글을 쓸 수 있다 */
-  signupStatus?: 'pending' | 'approved' | 'rejected';
+  /** 글쓰기 권한 상태. 가입 자체는 승인이 필요 없다. (DB 열 이름은 예전 가입 승인 때의 signup_status) */
+  signupStatus?: WriteStatus;
+  writeRequestedAt?: string;
   permSignup?: boolean;
   permTransfer?: boolean;
   permNotice?: boolean;
@@ -141,12 +144,12 @@ export function canApproveAssociation(user: MvpUser | null | undefined) {
   return officerHas(user, 'permTransfer');
 }
 
-/** 가입 승인: 관리자 또는 '가입 승인' 권한을 받은 임원 */
+/** 글쓰기 권한·동호회 직책·광고 요청 승인과 계정 만들기: 관리자 또는 '회원 요청 승인' 권한을 받은 임원 */
 export function canApproveSignup(user: MvpUser | null | undefined) {
   return isAdmin(user) || officerHas(user, 'permSignup');
 }
 
-/** 광고 게재 승인·내리기: 광고비가 걸린 일이라 가입 승인 권한(기본 협회장·총무)과 같게 둔다. */
+/** 광고 게재 승인·내리기: 광고비가 걸린 일이라 회원 요청 승인 권한(기본 협회장·총무)과 같게 둔다. */
 export function canApproveAds(user: MvpUser | null | undefined) {
   return canApproveSignup(user);
 }
@@ -161,7 +164,7 @@ export function canModerateBoard(user: MvpUser | null | undefined) {
   return isAdmin(user) || officerHas(user, 'permBoard');
 }
 
-/** 게시판 글쓰기: 가입 승인을 받은 활동 회원(관리자 포함) */
+/** 게시판 글·댓글 쓰기: 글쓰기 권한을 받은 활동 회원(관리자 포함) */
 export function canWriteBoard(user: MvpUser | null | undefined) {
   return isAdmin(user) || Boolean(user && user.memberStatus !== 'withdrawn' && user.signupStatus === 'approved');
 }

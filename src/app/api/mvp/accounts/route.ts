@@ -4,8 +4,8 @@ import { canApproveSignup } from '@/lib/mvpAuth';
 import { isAccountClub, ranksFor } from '@/lib/clubs';
 
 /**
- * 관리자·가입 승인 권한 임원이 회원 계정을 직접 만들어 준다.
- * 아이디는 휴대폰번호, 처음 비밀번호는 등록자가 정해 본인에게 알려준다. 만든 계정은 바로 '가입 승인' 상태다.
+ * 관리자·회원 요청 승인 권한 임원이 회원 계정을 직접 만들어 준다.
+ * 아이디는 휴대폰번호, 처음 비밀번호는 등록자가 정해 본인에게 알려준다. 협회가 확인한 사람이라 글쓰기 권한도 바로 준다.
  */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 403 });
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     const current = await actor();
     if (!current) return NextResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
     if (!current.admin && !canApproveSignup(current.user)) {
-      return NextResponse.json({ message: '가입 승인 권한이 있는 협회 임원만 계정을 등록할 수 있습니다.' }, { status: 403 });
+      return NextResponse.json({ message: '회원 요청 승인 권한이 있는 협회 임원만 계정을 등록할 수 있습니다.' }, { status: 403 });
     }
     const body = await request.json().catch(() => null);
     const name = String(body?.name ?? '').trim();

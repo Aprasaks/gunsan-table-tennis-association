@@ -37,9 +37,8 @@ export default function ClubRoles({ clubs, members, disabled, onChange }: Props)
               onChange={(event) => onChange(club, role, holders, own.find((member) => member.id === event.target.value) ?? null)}>
               <option value="">미지정</option>
               {holders.length > 1 && <option value="many" disabled>{holders.length}명 - 1명만 골라주세요</option>}
-              {own.filter((member) => member.signupStatus !== 'rejected' || member.position === role).map((member) => {
-                const note = [member.position !== '회원' && member.position !== role && '현재 ' + member.position,
-                  member.signupStatus === 'pending' && '가입 승인 대기'].filter(Boolean).join(', ');
+              {own.map((member) => {
+                const note = member.position !== '회원' && member.position !== role ? '현재 ' + member.position : '';
                 return <option key={member.id} value={member.id}>{labels.get(member.id)}{note ? ' - ' + note : ''}</option>;
               })}
             </select>

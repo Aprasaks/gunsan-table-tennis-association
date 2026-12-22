@@ -70,7 +70,7 @@ const plainRank = (rank: string | undefined) => (rank ?? '').replace(/^(남|여)
 export function mergePeople(roster: RosterPerson[], siteMembers: MvpUser[]): MergedPerson[] {
   const site = new Map<string, MvpUser>();
   for (const member of siteMembers) {
-    if (member.memberStatus === 'withdrawn' || member.signupStatus === 'rejected') continue;
+    if (member.memberStatus === 'withdrawn') continue;
     const key = personKey(member.name, member.birthDate, member.club);
     if (!site.has(key)) site.set(key, member);
   }

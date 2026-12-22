@@ -5,24 +5,33 @@ import {
   LEAGUE_PLAYERS, LEAGUE_SEASON, LEAGUE_SUBS, rosterRowId, teamName,
   type LeagueGender, type LeagueRosterMember, type LeagueTeam,
 } from '@/lib/league';
+import { leagueDeadline } from '@/lib/leagueDeadline';
+import { personKey } from '@/lib/officeRoster';
 
 type RosterRow = { id?: unknown; name?: unknown; birthDate?: unknown; gender?: unknown; rank?: unknown };
 type FullMember = LeagueRosterMember & { birthDate: string };
 
-/** 가입 승인을 받은, 동호회 소속 회원만 선수등록을 쓸 수 있다. */
-async function leagueUser(): Promise<{ user: MvpUser } | { error: NextResponse }> {
+/**
+ * 소속 동호회 회원명부에 이름·생년월일이 있는 회원만 선수등록을 쓸 수 있다. 회장·총무도 예외가 없다.
+ * 소속은 가입할 때 본인이 고르므로, 명부로 확인하지 않으면 아무나 그 동호회 회원 명단을 보게 된다.
+ */
+async function leagueUser(): Promise<{ user: MvpUser; roster: Awaited<ReturnType<typeof clubRoster>> } | { error: NextResponse }> {
   const current = await actor();
   if (!current || current.admin || !current.user) {
     return { error: NextResponse.json({ message: '회원 로그인이 필요합니다.' }, { status: 401 }) };
   }
   const user = current.user;
-  if (user.signupStatus !== 'approved') {
-    return { error: NextResponse.json({ message: '가입 승인을 받은 회원만 선수등록을 할 수 있습니다.' }, { status: 403 }) };
-  }
   if (isPersonalClub(user.club)) {
     return { error: NextResponse.json({ message: '동호회 소속 회원만 선수등록을 할 수 있습니다.' }, { status: 403 }) };
   }
-  return { user };
+  const roster = await clubRoster(user.club);
+  const mine = personKey(user.name, user.birthDate, user.club);
+  if (![...roster.members.values()].some((member) => personKey(member.name, member.birthDate, user.club) === mine)) {
+    return { error: NextResponse.json({ message: roster.exists
+      ? user.club + ' 회원명부에 회원님의 이름과 생년월일이 없습니다. 동호회 회장이나 총무에게 회원등록을 요청해주세요.'
+      : user.club + ' 회원명부가 아직 없습니다. 동호회 회장이나 총무가 회원등록을 한 뒤 이용할 수 있습니다.' }, { status: 403 }) };
+  }
+  return { user, roster };
 }
 
 /** 우리 클럽 회원명부 (회장·총무가 회원등록에서 올린 명단) */
@@ -74,13 +83,12 @@ export async function GET() {
   try {
     const found = await leagueUser();
     if ('error' in found) return found.error;
-    const { user } = found;
-    const roster = await clubRoster(user.club);
-    const teams = await clubTeams(user);
+    const { user, roster } = found;
+    const [teams, deadline] = await Promise.all([clubTeams(user), leagueDeadline()]);
     return NextResponse.json({
       season: LEAGUE_SEASON, club: user.club, rosterExists: roster.exists,
       roster: [...roster.members.values()].map(({ birthDate: _birthDate, ...member }) => member),
-      teams,
+      teams, ...deadline,
     });
   } catch (cause) {
     logServerError('[api/mvp/league/teams] list failed', cause);
@@ -96,13 +104,18 @@ const SAVE_MESSAGES: Record<string, [string, number]> = {
   full: ['더 이상 팀을 만들 수 없습니다.', 409],
 };
 
+function closedResponse() {
+  return NextResponse.json({ message: '선수등록이 마감되어 더 이상 바꿀 수 없습니다. 협회에 문의해주세요.' }, { status: 403 });
+}
+
 /** 팀 만들기·수정: { id?, gender, coachRowId, players: [{ rowId, role }] } */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 403 });
   try {
     const found = await leagueUser();
     if ('error' in found) return found.error;
-    const { user } = found;
+    const { user, roster } = found;
+    if ((await leagueDeadline()).closed) return closedResponse();
     const body = await request.json().catch(() => null);
     const teamId = body?.id ? String(body.id) : null;
     const gender = String(body?.gender ?? '') as LeagueGender;
@@ -111,7 +124,6 @@ export async function POST(request: Request) {
     if (teamId && !/^[0-9a-f-]{36}$/.test(teamId)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 400 });
     if (!['남', '여'].includes(gender)) return NextResponse.json({ message: '남자부·여자부를 골라주세요.' }, { status: 400 });
 
-    const roster = await clubRoster(user.club);
     const coach = roster.members.get(coachRowId);
     if (!coach) return NextResponse.json({ message: '감독을 회원명부에서 골라주세요.' }, { status: 400 });
 
@@ -169,6 +181,7 @@ export async function DELETE(request: Request) {
     const found = await leagueUser();
     if ('error' in found) return found.error;
     const { user } = found;
+    if ((await leagueDeadline()).closed) return closedResponse();
     const teamId = new URL(request.url).searchParams.get('id') ?? '';
     if (!/^[0-9a-f-]{36}$/.test(teamId)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 400 });
     const client = db();

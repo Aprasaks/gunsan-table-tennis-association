@@ -46,3 +46,10 @@ export function rosterRowId(row: { id?: unknown; name?: unknown; birthDate?: unk
   if (id) return id.slice(0, 100);
   return ('nb:' + String(row.name ?? '').replace(/\s/g, '') + '|' + String(row.birthDate ?? '').replace(/\D/g, '')).slice(0, 100);
 }
+
+/** '2027-01-31' → '1월 31일(일) 밤 12시' */
+export function deadlineText(closesOn: string) {
+  const [year, month, day] = closesOn.split('-').map(Number);
+  const weekday = '일월화수목금토'[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+  return `${month}월 ${day}일(${weekday}) 밤 12시`;
+}

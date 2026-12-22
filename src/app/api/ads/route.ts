@@ -25,7 +25,6 @@ export async function POST(request: Request) {
     const current = await actor();
     if (!current?.user) return NextResponse.json({ message: '회원 로그인 후 신청할 수 있습니다.' }, { status: 401 });
     const user = current.user;
-    if (user.signupStatus && user.signupStatus !== 'approved') return NextResponse.json({ message: '가입 승인 후 신청할 수 있습니다.' }, { status: 403 });
     const body = await request.json().catch(() => null);
     const title = String(body?.title ?? '').trim();
     const link = cleanLink(body?.linkUrl);

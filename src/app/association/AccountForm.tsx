@@ -57,7 +57,7 @@ export default function AccountForm({ onCreated }: { onCreated: () => void }) {
 
   return <section className={styles.section}>
     <h3>계정 만들기</h3>
-    <p className={styles.sub}>직접 가입이 어려운 분의 계정을 만들어 드립니다. 아이디는 휴대폰번호이고, 바로 가입 승인 상태가 됩니다.</p>
+    <p className={styles.sub}>직접 가입이 어려운 분의 계정을 만들어 드립니다. 아이디는 휴대폰번호이고, 글쓰기 권한도 바로 주어집니다.</p>
 
     {created && <div className={styles.created} role="status">
       <strong>{created.name} 님 계정을 만들었습니다.</strong>

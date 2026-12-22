@@ -28,7 +28,6 @@ export async function POST(request: Request) {
     const current = await actor();
     if (!current || current.admin || !current.user) return NextResponse.json({ message: '회원 로그인이 필요합니다.' }, { status: 401 });
     const user = current.user;
-    if (user.signupStatus !== 'approved') return NextResponse.json({ message: '가입 승인을 받은 회원만 신청할 수 있습니다.' }, { status: 403 });
     if (!seasonOpen()) return NextResponse.json({ message: '지금은 부수조정 신청기간이 아닙니다.' }, { status: 409 });
     if (!user.signatureDataUrl) return NextResponse.json({ message: '내 정보에서 본인 서명을 먼저 등록해주세요.' }, { status: 400 });
 

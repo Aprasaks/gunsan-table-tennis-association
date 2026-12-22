@@ -18,5 +18,6 @@
 .formFoot button{min-width:110px;height:42px;padding:0 16px;border:0;border-radius:4px;background:#126da5;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 .formFoot button:disabled{background:#9db8ca;cursor:default}
 .notice{margin:0;padding:14px 16px;border-radius:4px;background:#f5f8fa;color:#4f6474;font-size:15px}
-.notice a{color:#126da5;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.notice button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.notice a,.notice button{color:#126da5;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.wrap{padding:18px 16px}}

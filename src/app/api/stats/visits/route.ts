@@ -40,8 +40,8 @@ export async function GET() {
     const active = (memberRows ?? []).filter((m) => m.member_status !== 'withdrawn');
     const joinedDay = (m: { created_at: string | null }) => m.created_at ? kstDay(0, new Date(m.created_at)) : '';
     const members = {
-      total: active.filter((m) => (m.signup_status ?? 'approved') === 'approved').length,
-      pending: active.filter((m) => m.signup_status === 'pending').length,
+      total: active.length,
+      pending: /* 글쓰기 권한 요청 */ active.filter((m) => m.signup_status === 'pending').length,
       today: active.filter((m) => joinedDay(m) === today).length,
       week: active.filter((m) => joinedDay(m) >= from).length,
       days: days.map(({ day }) => ({ day, joined: active.filter((m) => joinedDay(m) === day).length })),

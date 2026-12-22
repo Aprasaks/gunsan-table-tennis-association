@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     const current = await actor();
     if (!current) return NextResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
     if (!current.admin && !canApproveAds(current.user)) {
-      return NextResponse.json({ message: '가입 승인 권한이 있는 협회 임원(협회장·총무)만 처리할 수 있습니다.' }, { status: 403 });
+      return NextResponse.json({ message: '회원 요청 승인 권한이 있는 협회 임원(협회장·총무)만 처리할 수 있습니다.' }, { status: 403 });
     }
     const body = await request.json().catch(() => null);
     const id = String(body?.id ?? '');

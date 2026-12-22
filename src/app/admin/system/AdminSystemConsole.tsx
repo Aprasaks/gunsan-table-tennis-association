@@ -236,8 +236,8 @@ export default function AdminSystemConsole() {
                             aria-label={member.name + ' ' + title + ' 해제'} onClick={() => releaseOfficer(member)}>해제</button>
                         </div>)}
                         {(!single || !assigned.length) && <MemberPicker purpose={title} button="지정" disabled={!!saving}
-                          members={active.filter((member) => member.associationTitle !== title && member.signupStatus !== 'rejected')}
-                          note={(member) => [member.associationTitle && '현재 ' + member.associationTitle, member.signupStatus === 'pending' && '가입 승인 대기'].filter(Boolean).join(', ')}
+                          members={active.filter((member) => member.associationTitle !== title)}
+                          note={(member) => member.associationTitle ? '현재 ' + member.associationTitle : ''}
                           onPick={(member) => assignOfficer(member, title)} />}
                       </div>
                     </div>
