@@ -41,9 +41,9 @@ export default function MyRecords({ onUseInReason }: { onUseInReason?: (text: st
     const today = new Date();
     const from = new Date(today); from.setFullYear(today.getFullYear() - 1);
     const recent = mine.filter((item) => item.startDate >= ymd(from) && item.startDate <= ymd(today));
-    const counted = recent.filter((item) => !item.excluded);
-    const podiums = recent.filter((item) => item.events.some((event) => event.podium));
-    return { mine, others, years, from: ymd(from), to: ymd(today), counted, podiums };
+    const counted = recent.filter((item) => !item.excludedReason);
+    const podiums = counted.filter((item) => item.events.some((event) => event.podium));
+    return { mine, others, years, from: ymd(from), to: ymd(today), counted, podiums, skipped: recent.length - counted.length };
   }, [result]);
 
   const shown = view?.mine.filter((item) => item.startDate.startsWith(year)) ?? [];
@@ -67,7 +67,7 @@ export default function MyRecords({ onUseInReason }: { onUseInReason?: (text: st
 
       {result && view && <>
         <dl className={grade.recordSummary}>
-          <div><dt>최근 1년 출전</dt><dd>{view.counted.length}회<small>{view.from} ~ 오늘 · 도민체전·왕중왕전·디비전·주말리그 뺌</small></dd></div>
+          <div><dt>최근 1년 출전</dt><dd>{view.counted.length}회<small>{view.from} ~ 오늘 · 도 대회 이상만{view.skipped > 0 ? ` (${view.skipped}건 뺌)` : ''}</small></dd></div>
           <div><dt>최근 1년 입상</dt><dd>{view.podiums.length}회<small>우승·준우승·3위·4강</small></dd></div>
           <div><dt>찾은 소속</dt><dd>{result.clubs.length ? result.clubs.map((item) => item.club).join(' · ') : '-'}<small>지금 소속과 우리 협회 이적 신청에 나온 소속의 기록만 셉니다</small></dd></div>
         </dl>
@@ -106,12 +106,13 @@ export default function MyRecords({ onUseInReason }: { onUseInReason?: (text: st
 function RecordRow({ item, current }: { item: Found; current: string }) {
   const before = item.mine && item.matchedClub && item.matchedClub !== current;
   return (
-    <li className={item.excluded ? grade.recordExcluded : ''}>
+    <li className={item.excludedReason ? grade.recordExcluded : ''}>
       <div className={grade.recordTop}>
         <span className={grade.level}>{item.level}</span>
         <strong>{item.title}</strong>
+        {item.excludedReason && <span className={grade.recordReason}>횟수에서 뺌 · {item.excludedReason}</span>}
       </div>
-      <p className={styles.meta}>{item.startDate}{item.endDate !== item.startDate ? ` ~ ${item.endDate}` : ''} · {item.club}{before ? ` · 이적 신청 기록의 소속(${item.matchedClub})` : ''}{item.excluded ? ' · 출전 횟수에서 뺌' : ''}</p>
+      <p className={styles.meta}>{item.startDate}{item.endDate !== item.startDate ? ` ~ ${item.endDate}` : ''} · {item.club}{before ? ` · 이적 신청 기록의 소속(${item.matchedClub})` : ''}</p>
       {item.events.map((event) => (
         <p key={event.url} className={grade.recordEvent}>
           <a href={event.url} target="_blank" rel="noopener noreferrer">{event.match} · {event.division}</a>

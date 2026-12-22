@@ -4,6 +4,9 @@
  * 이름으로만 찾으므로 동명이인이 섞인다. 소속이 회원 프로필과 맞는지로 나눠서 보여준다.
  */
 
+import jbttaSchedule from '@/data/jbtta-2026.json';
+import { excludeReason } from './recordFilter';
+
 export type RecordLevel = '전국' | '시·도';
 
 export type RecordEvent = {
@@ -28,15 +31,14 @@ export type PlayerRecord = {
   title: string;
   startDate: string;
   endDate: string;
-  /** 부수조정 '출전 횟수'에서 빼는 대회(도민체전·왕중왕전·디비전리그·주말리그) */
-  excluded: boolean;
+  /** 부수조정 '도 대회 이상' 횟수에서 빼는 이유 (세는 대회면 빈 값) */
+  excludedReason: string;
   events: RecordEvent[];
 };
 
 const NEWTT = 'https://www.newttplay.co.kr/bbs/board.php?bo_table=member_search';
 const LEVELS: Array<[RecordLevel, string]> = [['전국', '1'], ['시·도', '2']];
 const MAX_PAGES = 8;
-const EXCLUDED = /도민체전|도민체육|왕중왕|디비전|주말리그/;
 const PODIUM = /우승|준우승|(^|[^0-9])[1-3]\s*위|(^|[^0-9])4\s*강/;
 
 function text(fragment: string) {
@@ -77,7 +79,8 @@ function parsePage(html: string, level: RecordLevel): PlayerRecord[] {
     const title = text(cells[3]);
     records.push({
       source: '뉴티티플레이', level, name: text(cells[1]), club: text(cells[2]), title,
-      startDate, endDate: endDate || startDate, excluded: EXCLUDED.test(title), events: parseEvents(cells[5]),
+      startDate, endDate: endDate || startDate,
+      excludedReason: excludeReason({ title, startDate, endDate: endDate || startDate }, level, jbttaSchedule), events: parseEvents(cells[5]),
     });
   }
   return records;
@@ -115,14 +118,25 @@ export async function newttRecords(name: string): Promise<PlayerRecord[]> {
 
 /** 소속 이름 비교용: 공백·'탁구'·'동호회'·'클럽' 등을 떼고 본다. */
 export function clubKey(club: string) {
-  return club.toLowerCase().replace(/\s+/g, '').replace(/탁구|동호회|클럽|club|구락부|\(.*?\)|[.·]/g, '');
+  return club.toLowerCase().replace(/\s+/g, '').replace(/탁구장|탁구교실|탁구|동호회|동우회|클럽|club|구락부|\(.*?\)|[.·]/g, '');
+}
+
+/**
+ * 대회 사이트에는 '군산웰빙탁구'처럼 지역을 앞에 붙여 적기도 한다. 지역을 뗀 이름까지 같이 비교한다.
+ * '군산시티'는 '군산+시티'일 수도 '군산시+티'일 수도 있어 두 가지를 모두 둔다.
+ * 다른 지역('전주웰빙')은 떼지 않으므로 우리 클럽과 섞이지 않는다.
+ */
+function clubNames(key: string) {
+  const local = key.replace(/^(전라북도|전북특별자치도|전북)(?=군산)/, '');
+  return [key, local.replace(/^군산/, ''), local.replace(/^군산시/, '')].filter(Boolean);
 }
 
 export function sameClub(a: string, b: string) {
   const x = clubKey(a);
   const y = clubKey(b);
   if (!x || !y) return false;
-  if (x === y) return true;
+  const names = clubNames(y);
+  if (clubNames(x).some((name) => names.includes(name))) return true;
   // '군산'처럼 짧은 이름은 군산 모든 클럽에 걸리므로 3글자 이상일 때만 포함 관계로 본다.
   const [short, long] = x.length <= y.length ? [x, y] : [y, x];
   return short.length >= 3 && long.includes(short);
