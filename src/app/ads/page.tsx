@@ -111,7 +111,7 @@ export default function AdsPage() {
       {user === undefined ? <p className={styles.small}>확인 중입니다.</p> : !user ? <div className={styles.login}>
         <p>광고 신청은 홈페이지 회원만 할 수 있습니다.</p>
         <div><Link href="/login" className={auth.action}>로그인</Link><Link href="/signup">회원가입</Link></div>
-      </div> : user.role === 'admin' ? <p className={styles.small}>관리자 계정은 협회관리 → 광고 관리에서 처리합니다.</p> : <>
+      </div> : user.role === 'admin' ? <p className={styles.small}>관리자 계정은 임원진 대시보드 → 광고 관리에서 처리합니다.</p> : <>
         <form className={auth.wrap + ' ' + styles.form} onSubmit={submit}>
           <h2>광고 게재 신청</h2>
           {done && <p className={auth.success} role="status">신청했습니다. 협회에서 확인한 뒤 승인되면 첫 화면에 뜹니다.</p>}

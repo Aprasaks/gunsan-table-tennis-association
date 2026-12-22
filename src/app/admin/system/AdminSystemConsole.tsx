@@ -136,7 +136,7 @@ export default function AdminSystemConsole() {
           <h1>관리자 대시보드</h1>
           <p>홈페이지 계정에 협회 임원·동호회 직책을 부여하고 운영 권한을 관리합니다.</p>
         </div>
-        <Link className={styles.secondaryLink} href="/admin">협회 업무 현황 보기 →</Link>
+        <Link className={styles.secondaryLink} href="/association">임원진 대시보드 보기 →</Link>
       </div>
 
       {error && <p className={styles.error} role="alert">{error}</p>}

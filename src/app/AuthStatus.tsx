@@ -101,7 +101,7 @@ export default function AuthStatus() {
     {canApproveAssociation(user) && <><i aria-hidden="true" /><Link href="/members/approvals">협회 승인 {pending > 0 ? '(' + pending + ')' : ''}</Link></>}
     {canReviewAssociation(user) && <><i aria-hidden="true" /><Link href="/admin/notifications">임원 알림 {unread > 0 ? '(' + unread + ')' : ''}</Link></>}
     {!canReviewAssociation(user) && !admin && user.position === '회장' && !isPersonalClub(user.club) && <><i aria-hidden="true" /><Link href="/members/transfer">이적 요청 {chairPending > 0 ? '(' + chairPending + ')' : ''}</Link></>}
-    {canReviewAssociation(user) && <><i aria-hidden="true" /><Link href="/association" className="utilityAssociation">협회관리</Link></>}
+    {canReviewAssociation(user) && <><i aria-hidden="true" /><Link href="/association" className="utilityAssociation">임원진 대시보드</Link></>}
     <i aria-hidden="true" />
     <button type="button" onClick={logout} className="utilityLogout">로그아웃</button>
   </>;

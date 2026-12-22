@@ -9,6 +9,10 @@ import styles from './association.module.css';
 import AccountForm from './AccountForm';
 import AdsPanel, { AdRequests } from './AdsPanel';
 import { isShowing, todayKst, type Ad } from '@/lib/ads';
+import { SIGNUP_CLUBS } from '@/lib/clubs';
+import { canCheckFees, canViewFees, clubFees, mergePeople, rosterPeople, type FeePayment } from '@/lib/officeRoster';
+import FeesPanel from './FeesPanel';
+import PeoplePanel, { type PeopleFilter } from './PeoplePanel';
 
 /** 협회에 제출된 동호회 선수등록 명단의 한 줄 */
 type RosterMember = {
@@ -23,7 +27,7 @@ type RosterMember = {
 type Roster = { club: string; submittedAt: string; members: RosterMember[] };
 type Player = RosterMember & { club: string; year: string; division: string };
 
-type View = 'todo' | 'roster' | 'stats' | 'hope' | 'site' | 'transfer' | 'ads' | 'account';
+type View = 'todo' | 'people' | 'fees' | 'roster' | 'stats' | 'hope' | 'site' | 'transfer' | 'ads' | 'account';
 
 const DIVISIONS = ['Ace', '1부', '2부', '3부', '4부', '5부', '6부', '7부', '희망부'];
 const HOPE = '희망부';
@@ -73,6 +77,10 @@ export default function AssociationPage() {
   const [transferStatus, setTransferStatus] = useState('');
   const [deciding, setDeciding] = useState('');
   const [ads, setAds] = useState<Ad[]>([]);
+  const [peopleFilter, setPeopleFilter] = useState<PeopleFilter>('');
+  const [feeYear, setFeeYear] = useState(() => Number(todayKst().slice(0, 4)));
+  const [payments, setPayments] = useState<FeePayment[] | null>(null);
+  const [feeError, setFeeError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -104,6 +112,27 @@ export default function AssociationPage() {
     load();
     return () => { cancelled = true; };
   }, [router]);
+
+  const seesFees = canViewFees(viewer);
+  useEffect(() => {
+    if (!seesFees) return;
+    let cancelled = false;
+    setPayments(null);
+    setFeeError('');
+    fetch('/api/mvp/fees?year=' + feeYear, { cache: 'no-store' }).then(async (response) => {
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message ?? '연회비 기록을 불러오지 못했습니다.');
+      if (!cancelled) setPayments(result.payments ?? []);
+    }).catch((cause) => { if (!cancelled) setFeeError(cause instanceof Error ? cause.message : '연회비 기록을 불러오지 못했습니다.'); });
+    return () => { cancelled = true; };
+  }, [seesFees, feeYear]);
+
+  const registered = useMemo(() => rosterPeople(rosters), [rosters]);
+  const registeredKeys = useMemo(() => new Set(registered.map((person) => person.key)), [registered]);
+  const people = useMemo(() => mergePeople(registered, members), [registered, members]);
+  const fees = useMemo(() => clubFees(rosters, registered, payments ?? []), [rosters, registered, payments]);
+  const paidKeys = useMemo(() => payments && new Set(payments.filter((item) => item.kind === 'member').map((item) => item.key)), [payments]);
+  const missingClubs = SIGNUP_CLUBS.filter((name) => !rosters.some((roster) => roster.club === name));
 
   const players = useMemo<Player[]>(() => rosters.flatMap((roster) =>
     roster.members.filter((member) => String(member.name ?? '').trim()).map((member) => ({
@@ -164,6 +193,11 @@ export default function AssociationPage() {
     setView(next);
     setQuery('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openPeople(filter: PeopleFilter) {
+    setPeopleFilter(filter);
+    go('people');
   }
 
   /** 현황표 숫자를 누르면 그 조건의 선수 명단으로 간다. */
@@ -257,7 +291,9 @@ export default function AssociationPage() {
   const todoCount = (canSignup ? pendingSignups.length + positionRequests.length : 0) + (canTransfer ? pendingAdmin.length : 0) +
     (canAds ? pendingAds.length : 0);
   const menu: Array<{ key: View; label: string; count?: number; show?: boolean }> = [
-    { key: 'todo', label: '처리할 일', count: todoCount },
+    { key: 'todo', label: '첫 화면', count: todoCount || undefined },
+    { key: 'people', label: '통합 명부', count: people.length },
+    { key: 'fees', label: '연회비', show: seesFees },
     { key: 'roster', label: '선수등록 명단', count: yearPlayers.length },
     { key: 'stats', label: '부수·동호회 현황' },
     { key: 'hope', label: '희망부', count: hopePlayers.length },
@@ -266,6 +302,14 @@ export default function AssociationPage() {
     { key: 'ads', label: '광고 관리', count: liveAds.length },
     { key: 'account', label: '계정 만들기', show: canSignup },
   ];
+
+  const countPeople = (test: (person: (typeof people)[number]) => boolean) => people.filter(test).length;
+  const differentCount = countPeople((person) => person.differences.length > 0);
+  const countedFees = fees.filter((fee) => fee.submitted || fee.clubPaid);
+  const feePaid = countedFees.reduce((sum, fee) => sum + fee.paid, 0);
+  const feeLeft = countedFees.reduce((sum, fee) => sum + fee.remaining, 0);
+  const thisYear = Number(todayKst().slice(0, 4));
+  const feeYears = [thisYear + 1, thisYear, thisYear - 1];
 
   const yearSelect = <select aria-label="연도" value={year} onChange={(e) => setYear(e.target.value)}>
     <option value="">전체 연도</option>{years.map((y) => <option key={y} value={y}>{y}년</option>)}
@@ -291,15 +335,15 @@ export default function AssociationPage() {
   </div>;
 
   return <>
-    <h1 className="visuallyHidden">협회관리</h1>
+    <h1 className="visuallyHidden">임원진 대시보드</h1>
     <div className={'siteShell pageContent ' + styles.page}>
       <div className={styles.titleRow}>
-        <h2>협회관리</h2>
+        <h2>임원진 대시보드</h2>
         <span>{viewer.associationTitle ? viewer.associationTitle + ' ' + viewer.name : '관리자'}</span>
       </div>
 
       <div className={styles.layout}>
-        <nav className={styles.menu} aria-label="협회관리 메뉴">
+        <nav className={styles.menu} aria-label="임원진 대시보드 메뉴">
           {menu.filter((item) => item.show !== false).map((item) =>
             <button key={item.key} type="button" aria-current={view === item.key ? 'page' : undefined} onClick={() => go(item.key)}>
               <span>{item.label}</span>
@@ -310,7 +354,27 @@ export default function AssociationPage() {
         <div className={styles.content}>
           {error && <p role="alert" className={styles.error}>{error}</p>}
 
+          {feeError && (view === 'todo' || view === 'fees') && <p role="alert" className={styles.error}>{feeError}</p>}
+
           {view === 'todo' && <>
+            <div className={styles.cards}>
+              <button type="button" onClick={() => openPeople('')}>
+                <span>클럽 회원명부</span><strong>{registered.length}명</strong><small>{rosters.length}개 클럽 제출</small></button>
+              <button type="button" onClick={() => openPeople('roster')}>
+                <span>사이트 미가입</span><strong>{countPeople((person) => person.state === 'roster')}명</strong><small>명부에만 있는 사람</small></button>
+              <button type="button" onClick={() => openPeople('site')}>
+                <span>명부에 없음</span><strong>{countPeople((person) => person.state === 'site')}명</strong><small>사이트에만 가입한 사람</small></button>
+              <button type="button" className={differentCount ? styles.cardAlert : ''} onClick={() => openPeople('different')}>
+                <span>정보 다름</span><strong>{differentCount}명</strong><small>두 명부의 소속·부수가 다름</small></button>
+              {seesFees && payments && <button type="button" className={feeLeft ? styles.cardAlert : ''} onClick={() => go('fees')}>
+                <span>{feeYear} 연회비 남은 돈</span><strong>{feeLeft.toLocaleString('ko-KR')}원</strong><small>걷힌 돈 {feePaid.toLocaleString('ko-KR')}원</small></button>}
+            </div>
+
+            {missingClubs.length > 0 && <section className={styles.section}>
+              <h3>회원명부 미제출 클럽 <small>{missingClubs.length}곳</small></h3>
+              <p className={styles.missing}>{missingClubs.join(' · ')}</p>
+            </section>}
+
             <section className={styles.section}>
               <h3>가입 승인 <small>{pendingSignups.length}명</small></h3>
               {!canSignup ? <p className={styles.empty}>가입 승인 권한이 없습니다. 협회장·총무에게 요청해주세요.</p> :
@@ -369,8 +433,15 @@ export default function AssociationPage() {
               {canSignup && <button type="button" onClick={() => go('account')}>회원 계정 만들어 주기</button>}
               <Link href="/admin/registrations">제출된 선수등록 명단 원본</Link>
               <Link href="/admin/notifications">알림함</Link>
+              {isAdmin(viewer) && <Link href="/admin/members">회원 직책·상태 관리</Link>}
             </div>
           </>}
+
+          {view === 'people' && <PeoplePanel people={people} filter={peopleFilter} onFilter={setPeopleFilter}
+            paidKeys={seesFees ? paidKeys : null} year={feeYear} />}
+
+          {view === 'fees' && seesFees && !feeError && <FeesPanel year={feeYear} years={feeYears} onYear={setFeeYear} fees={fees}
+            payments={payments} rosterKeys={registeredKeys} canCheck={canCheckFees(viewer)} onSaved={setPayments} />}
 
           {view === 'roster' && <section className={styles.section}>
             <h3>선수등록 명단</h3>
