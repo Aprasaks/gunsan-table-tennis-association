@@ -43,3 +43,19 @@
 .roleTable th:last-child{background:#f6f5f4}
 .permissionGrid{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 14px}
 .clubPermissions{white-space:nowrap;font-weight:700;color:#30383d}
+/* 협회 임원 지정 · 회원 탈퇴 */
+.officerRow{align-items:center}
+.officerCell{display:grid;gap:10px}
+.officer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.officer b{font-size:15px;color:#30383d}.officer small{display:block;margin-top:3px;font-size:12.5px;color:#73808a}
+.picker{display:flex;flex-wrap:wrap;gap:8px}
+.picker select{height:40px;min-width:200px;padding:0 10px;border:1px solid #d3d2d0;background:#fff;color:#30343a;font-size:14px}
+.picker select:disabled{background:#f8f7f6;color:#8a8d90}
+.picker button,.plainButton{height:40px;padding:0 16px;font-size:13px;font-weight:700;border-radius:3px;white-space:nowrap}
+.plainButton{flex-shrink:0;border:1px solid #cbc7c4;background:#fff;color:#44484c;cursor:pointer}
+.plainButton:disabled{color:#96989a;cursor:default}
+.dangerButton{border:1px solid #a82b39;background:#fff;color:#a32835;cursor:pointer}
+.dangerButton:disabled{border-color:#e5e2df;background:#f6f5f4;color:#96989a;cursor:default}
+@media(max-width:600px){.picker{display:grid}.picker select{width:100%;min-width:0}}
+/* 아래쪽에서 눌러도 결과 안내가 보이게 메뉴 바로 밑에 붙인다 */
+.error,.success{position:sticky;top:84px;z-index:5}

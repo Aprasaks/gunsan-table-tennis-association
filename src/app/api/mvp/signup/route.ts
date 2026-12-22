@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db, passwordDigest, sameOrigin } from '@/lib/mvpServer';
+import { db, isWithdrawnPerson, passwordDigest, sameOrigin } from '@/lib/mvpServer';
 import { isSignupClub } from '@/lib/clubs';
 
 export async function POST(request: Request) {
@@ -20,6 +20,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: '본인 서명을 등록해주세요.' }, { status: 400 });
   }
   try {
+    if (await isWithdrawnPerson(phone, String(body.name), String(body.birthDate))) {
+      return NextResponse.json({ message: '탈퇴 처리된 회원은 다시 가입할 수 없습니다. 협회에 문의해주세요.' }, { status: 409 });
+    }
     const { error } = await db().from('mvp_members').insert({
       name: String(body.name).trim().slice(0, 80), birth_date: body.birthDate,
       gender: body.gender, phone, club: String(body.club).trim().slice(0, 100),

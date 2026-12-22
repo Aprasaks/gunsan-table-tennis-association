@@ -1,29 +1,18 @@
 import { NextResponse } from 'next/server';
 import { actor, db, logServerError, sameOrigin } from '@/lib/mvpServer';
-import { canApproveSignup } from '@/lib/mvpAuth';
 
 /**
- * 협회관리 > 홈페이지 회원: 아이디 삭제 (되돌릴 수 없음).
+ * 임원진 대시보드 > 홈페이지 회원: 아이디 삭제 (되돌릴 수 없음). 홈페이지 관리자만 할 수 있다.
+ * 보통은 관리자 대시보드의 탈퇴 처리를 쓴다. 삭제하면 탈퇴 기록이 없어 다시 가입할 수 있다.
  * 이적 기록은 이름으로 남고, 선수등록 명단은 동호회 단위라 그대로 남는다.
  */
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(request)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 403 });
   try {
     const current = await actor();
-    if (!current) return NextResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
-    if (!current.admin && !canApproveSignup(current.user)) {
-      return NextResponse.json({ message: '가입 승인 권한이 있는 협회 임원(협회장·총무)만 삭제할 수 있습니다.' }, { status: 403 });
-    }
+    if (!current?.admin) return NextResponse.json({ message: '회원 탈퇴·삭제는 홈페이지 관리자만 할 수 있습니다.' }, { status: 403 });
     const { id } = await context.params;
     if (!/^[0-9a-f-]{36}$/.test(id)) return NextResponse.json({ message: '잘못된 요청입니다.' }, { status: 400 });
-    if (!current.admin && current.user?.id === id) {
-      return NextResponse.json({ message: '본인 아이디는 삭제할 수 없습니다.' }, { status: 400 });
-    }
-    const { data: member } = await db().from('mvp_members').select('association_title').eq('id', id).maybeSingle();
-    if (!member) return NextResponse.json({ message: '이미 삭제된 회원입니다.' }, { status: 404 });
-    if (member.association_title && !current.admin) {
-      return NextResponse.json({ message: '협회 임원(' + member.association_title + ')은 관리자만 삭제할 수 있습니다.' }, { status: 403 });
-    }
     const { data, error } = await db().rpc('delete_mvp_member', { p_member: id });
     if (error) throw error;
     if (data !== 'ok') {

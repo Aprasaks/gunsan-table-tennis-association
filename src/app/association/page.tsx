@@ -501,21 +501,19 @@ export default function AssociationPage() {
 
           {view === 'site' && <section className={styles.section}>
             <h3>홈페이지 회원</h3>
-            <p className={styles.sub}>홈페이지에 가입한 회원입니다. 선수등록 명단과는 따로 관리됩니다.{canSignup ? ' [삭제]를 누르면 아이디가 완전히 지워집니다.' : ''}</p>
+            <p className={styles.sub}>홈페이지에 가입한 회원입니다. 선수등록 명단과는 따로 관리됩니다.{isAdmin(viewer) ? ' [삭제]를 누르면 아이디가 완전히 지워지고 다시 가입할 수 있습니다. 재가입을 막으려면 관리자 대시보드에서 탈퇴 처리하세요.' : ' 회원 탈퇴는 홈페이지 관리자만 할 수 있습니다.'}</p>
             {filterBar(false, filteredSite.length)}
             {filteredSite.length === 0 ? <p className={styles.empty}>해당하는 회원이 없습니다.</p> :
               <div className={styles.tableWrap}><table className={styles.table}>
-                <thead><tr><th>번호</th><th>소속</th><th>이름</th><th>성별</th><th>부수</th><th>직책</th><th>가입</th><th>가입일</th><th>연락처</th>{canSignup && <th>처리</th>}</tr></thead>
+                <thead><tr><th>번호</th><th>소속</th><th>이름</th><th>성별</th><th>부수</th><th>직책</th><th>가입</th><th>가입일</th><th>연락처</th>{isAdmin(viewer) && <th>처리</th>}</tr></thead>
                 <tbody>{filteredSite.map((m, i) => { const d = divisionOf(m.rank); return <tr key={m.id}>
                   <td className={styles.num}>{i + 1}</td><td>{m.club}</td><td className={styles.name}>{m.name}</td><td>{m.gender}</td>
                   <td className={d === HOPE ? styles.hope : ''}>{d}</td>
                   <td>{[m.associationTitle && '협회 ' + m.associationTitle, m.position !== '회원' && m.position].filter(Boolean).join(', ') || '-'}</td>
                   <td className={m.signupStatus === 'pending' ? styles.wait : m.signupStatus === 'rejected' ? styles.no : ''}>{signupLabels[m.signupStatus ?? 'approved']}</td>
                   <td>{dateText(m.createdAt)}</td><td>{m.phone}</td>
-                  {canSignup && <td>{m.id === viewer.id ? <span className={styles.zero}>본인</span>
-                    : m.associationTitle && !isAdmin(viewer) ? <span className={styles.zero}>임원</span>
-                    : <button type="button" className={styles.danger} disabled={!!deciding}
-                      onClick={() => deleteMember(m)}>{deciding === m.id ? '삭제 중' : '삭제'}</button>}</td>}
+                  {isAdmin(viewer) && <td><button type="button" className={styles.danger} disabled={!!deciding}
+                    onClick={() => deleteMember(m)}>{deciding === m.id ? '삭제 중' : '삭제'}</button></td>}
                 </tr>; })}</tbody>
               </table></div>}
           </section>}

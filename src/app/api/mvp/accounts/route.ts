@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { actor, db, passwordDigest, sameOrigin } from '@/lib/mvpServer';
+import { actor, db, isWithdrawnPerson, passwordDigest, sameOrigin } from '@/lib/mvpServer';
 import { canApproveSignup } from '@/lib/mvpAuth';
 import { isAccountClub, ranksFor } from '@/lib/clubs';
 
@@ -28,6 +28,9 @@ export async function POST(request: Request) {
     }
     if (password.length < 8 || password.length > 72) {
       return NextResponse.json({ message: '처음 비밀번호는 8자 이상이어야 합니다.' }, { status: 400 });
+    }
+    if (await isWithdrawnPerson(phone, name, String(body.birthDate))) {
+      return NextResponse.json({ message: '탈퇴 처리된 회원입니다. 홈페이지 관리자가 관리자 대시보드에서 되살려야 합니다.' }, { status: 409 });
     }
     const { data, error } = await db().from('mvp_members').insert({
       name: name.slice(0, 80), birth_date: body.birthDate, gender, phone,

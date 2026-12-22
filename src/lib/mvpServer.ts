@@ -87,6 +87,19 @@ export async function actor() {
   return { admin: false as const, user: publicMember(data) };
 }
 
+/**
+ * 탈퇴한 사람인지 본다. 번호를 바꿔도 다시 가입하지 못하게 전화번호나 이름+생년월일이 같으면 같은 사람으로 본다.
+ * phone·birthDate는 숫자만 남긴 값을 넣어야 한다.
+ */
+export async function isWithdrawnPerson(phone: string, name: string, birthDate: string) {
+  if (!/^\d{10,11}$/.test(phone) || !/^\d{6}$/.test(birthDate)) throw new Error('invalid phone or birth date');
+  const { data, error } = await db().from('mvp_members').select('phone,name,birth_date')
+    .eq('member_status', 'withdrawn').or('phone.eq.' + phone + ',birth_date.eq.' + birthDate);
+  if (error) throw error;
+  const plain = (value: unknown) => String(value ?? '').replace(/\s/g, '');
+  return (data ?? []).some((row) => row.phone === phone || (row.birth_date === birthDate && plain(row.name) === plain(name)));
+}
+
 export function sameOrigin(request: Request) {
   const origin = request.headers.get('origin');
   return !origin || origin === new URL(request.url).origin;

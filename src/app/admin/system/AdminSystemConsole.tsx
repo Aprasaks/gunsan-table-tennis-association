@@ -3,8 +3,11 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ASSOCIATION_TITLES, CLUB_POSITIONS, clubPermissionLabels, defaultPermissions, isPersonalClub, PERMISSIONS, permissionsOf, SINGLE_ASSOCIATION_TITLES, type MvpUser, type PermissionKey, type Permissions } from '@/lib/mvpAuth';
+import MemberPicker from './MemberPicker';
 import styles from './system.module.css';
 
+type OfficerTitle = (typeof ASSOCIATION_TITLES)[number];
+type MemberPatch = { associationTitle: string; position: string; memberStatus: 'active' | 'withdrawn'; permissions?: Permissions };
 type RoleDraft = { associationTitle: string; position: string; permissions: Permissions };
 
 function originalRole(user: MvpUser): RoleDraft {
@@ -14,6 +17,11 @@ function originalRole(user: MvpUser): RoleDraft {
 function permissionSummary(permissions: Permissions) {
   const granted = PERMISSIONS.filter(({ key }) => permissions[key]).map(({ label }) => label);
   return granted.length ? granted.join(', ') : '없음';
+}
+
+/** 총무로 / 협회장으로 */
+function withRo(title: OfficerTitle) {
+  return title + (title === '총무' ? '로' : '으로');
 }
 
 function nameLabel(user: MvpUser) {
@@ -49,6 +57,7 @@ export default function AdminSystemConsole() {
   }, []);
 
   const active = useMemo(() => members.filter((member) => member.memberStatus !== 'withdrawn'), [members]);
+  const withdrawn = members.filter((member) => member.memberStatus === 'withdrawn');
   const namedClubs = useMemo(() =>
     [...new Set(members.map((member) => member.club).filter((club) => club && !isPersonalClub(club)))]
       .sort((a, b) => a.localeCompare(b, 'ko')), [members]);
@@ -98,6 +107,15 @@ export default function AdminSystemConsole() {
     if (!roleChanged(user, role)) return;
     const granted = role.associationTitle ? permissionSummary(role.permissions) : '없음';
     if (!window.confirm(nameLabel(user) + ' 계정의 직책을 변경하시겠습니까?\n\n협회 직책: ' + (role.associationTitle || '없음') + '\n업무 권한: ' + granted + '\n동호회 직책: ' + role.position)) return;
+    await patchMember(user, {
+      associationTitle: role.associationTitle,
+      position: role.position,
+      memberStatus: user.memberStatus ?? 'active',
+      ...(role.associationTitle ? { permissions: role.permissions } : {}),
+    }, user.name + ' 계정의 직책을 저장했습니다.');
+  }
+
+  async function patchMember(user: MvpUser, body: MemberPatch, done: string) {
     setSaving(user.id);
     setError('');
     setNotice('');
@@ -105,27 +123,52 @@ export default function AdminSystemConsole() {
       const response = await fetch('/api/mvp/members/' + user.id, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          associationTitle: role.associationTitle,
-          position: role.position,
-          memberStatus: user.memberStatus ?? 'active',
-          ...(role.associationTitle ? { permissions: role.permissions } : {}),
-        }),
+        body: JSON.stringify(body),
       });
-      const result = await response.json() as { user?: MvpUser; message?: string };
-      if (!response.ok || !result.user) throw new Error(result.message ?? '직책 변경에 실패했습니다.');
+      const result = await response.json().catch(() => ({})) as { user?: MvpUser; message?: string };
+      if (!response.ok || !result.user) throw new Error(result.message ?? '저장하지 못했습니다.');
       setMembers((current) => current.map((item) => item.id === user.id ? result.user! : item));
       setDrafts((current) => {
         const next = { ...current };
         delete next[user.id];
         return next;
       });
-      setNotice(user.name + ' 계정의 직책을 저장했습니다.');
+      setNotice(done);
+      return true;
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : '직책 변경에 실패했습니다.');
+      setError(cause instanceof Error ? cause.message : '저장하지 못했습니다.');
+      return false;
     } finally {
       setSaving('');
     }
+  }
+
+  /** 협회 임원 지정. 업무 권한은 서버가 그 직책의 기본값으로 넣는다. */
+  async function assignOfficer(user: MvpUser, title: OfficerTitle) {
+    const before = user.associationTitle ? '\n지금 맡은 ' + user.associationTitle + ' 직책은 ' + withRo(title) + ' 바뀝니다.' : '';
+    if (!window.confirm(nameLabel(user) + ' 회원을 ' + withRo(title) + ' 지정할까요?' + before)) return false;
+    return patchMember(user, { associationTitle: title, position: user.position, memberStatus: 'active' },
+      nameLabel(user) + ' 회원을 ' + withRo(title) + ' 지정했습니다.');
+  }
+
+  async function releaseOfficer(user: MvpUser) {
+    if (!window.confirm(nameLabel(user) + ' 회원의 ' + user.associationTitle + ' 직책을 해제할까요?\n업무 권한도 함께 없어집니다.')) return;
+    await patchMember(user, { associationTitle: '', position: user.position, memberStatus: 'active' },
+      nameLabel(user) + ' 회원의 ' + user.associationTitle + ' 직책을 해제했습니다.');
+  }
+
+  /** 탈퇴: 로그인을 막고 직책을 모두 내린다. 계정 기록은 남아 되살릴 수 있다. */
+  async function withdraw(user: MvpUser) {
+    const roles = [user.associationTitle, user.position !== '회원' ? '동호회 ' + user.position : ''].filter(Boolean).join(', ');
+    if (!window.confirm(nameLabel(user) + ' 회원을 탈퇴 처리할까요?\n전화번호: ' + user.phone +
+      '\n\n바로 로그인할 수 없고, 다시 가입할 수도 없습니다.' + (roles ? '\n맡은 직책(' + roles + ')도 해제됩니다.' : '') + '\n아래 탈퇴 회원 목록에서 되살릴 수 있습니다.')) return false;
+    return patchMember(user, { associationTitle: '', position: '회원', memberStatus: 'withdrawn' },
+      nameLabel(user) + ' 회원을 탈퇴 처리했습니다.');
+  }
+
+  async function restore(user: MvpUser) {
+    if (!window.confirm(nameLabel(user) + ' 회원을 되살릴까요?\n다시 로그인할 수 있고, 직책은 없는 상태입니다.')) return;
+    await patchMember(user, { associationTitle: '', position: '회원', memberStatus: 'active' }, nameLabel(user) + ' 회원을 되살렸습니다.');
   }
 
   return (
@@ -133,7 +176,7 @@ export default function AdminSystemConsole() {
       <div className={styles.top}>
         <div>
           <p className={styles.eyebrow}>GUNSAN TABLE TENNIS ASSOCIATION / SYSTEM ADMIN</p>
-          <h1>관리자 대시보드</h1>
+          <h1 className="visuallyHidden">관리자 대시보드</h1>
           <p>홈페이지 계정에 협회 임원·동호회 직책을 부여하고 운영 권한을 관리합니다.</p>
         </div>
         <Link className={styles.secondaryLink} href="/association">임원진 대시보드 보기 →</Link>
@@ -154,20 +197,54 @@ export default function AdminSystemConsole() {
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
-              <div><h2>협회 임원 지정 현황</h2><p>협회 직책은 동호회 직책과 별개로 부여합니다. 업무 권한(가입 승인·이적 승인·공지사항·게시판 관리)은 아래 표에서 사람마다 체크합니다. 협회장·총무는 처음에 모두 체크되고, 다른 임원은 공지사항·게시판 관리만 체크됩니다.</p></div>
-              <a href="#role-management" className={styles.textLink}>직책 지정하기 ↓</a>
+              <div><h2>협회 임원 지정</h2><p>홈페이지에 가입한 계정에서만 고를 수 있습니다. 협회장·총무·사무국장은 1명씩이라, 바꾸려면 먼저 해제해주세요. 협회장·총무는 모든 업무 권한을, 다른 임원은 공지사항·게시판 관리 권한을 받습니다.</p></div>
+              <a href="#role-management" className={styles.textLink}>업무 권한 바꾸기 ↓</a>
             </div>
             <div className={styles.officerRows}>
               {ASSOCIATION_TITLES.map((title) => {
                 const assigned = active.filter((member) => member.associationTitle === title);
+                const single = SINGLE_ASSOCIATION_TITLES.some((value) => value === title);
                 return (
                   <div className={styles.officerRow} key={title}>
                     <strong>{title}</strong>
-                    <span>{assigned.length ? assigned.map((member) => nameLabel(member) +
-                      ' · 권한: ' + permissionSummary(permissionsOf(member))).join(' / ') : '미지정'}</span>
+                    <div className={styles.officerCell}>
+                      {assigned.map((member) => <div className={styles.officer} key={member.id}>
+                        <span><b>{member.club} {member.name}</b><small>권한: {permissionSummary(permissionsOf(member))}</small></span>
+                        <button type="button" className={styles.plainButton} disabled={!!saving}
+                          aria-label={member.name + ' ' + title + ' 해제'} onClick={() => releaseOfficer(member)}>해제</button>
+                      </div>)}
+                      {(!single || !assigned.length) && <MemberPicker purpose={title} button="지정" disabled={!!saving}
+                        members={active.filter((member) => member.associationTitle !== title && member.signupStatus !== 'rejected')}
+                        note={(member) => [member.associationTitle && '현재 ' + member.associationTitle, member.signupStatus === 'pending' && '가입 승인 대기'].filter(Boolean).join(', ')}
+                        onPick={(member) => assignOfficer(member, title)} />}
+                    </div>
                   </div>
                 );
               })}
+            </div>
+          </section>
+
+          <section className={styles.section}>
+            <div className={styles.sectionHeading}>
+              <div><h2>회원 탈퇴</h2><p>탈퇴 처리하면 바로 로그인할 수 없고 맡은 직책이 해제됩니다. 탈퇴한 사람은 번호를 바꿔도 다시 가입할 수 없고, 여기서 되살려야 합니다. 클럽이 제출한 회원명부에서는 빠지지 않습니다.</p></div>
+            </div>
+            <div className={styles.officerRows}>
+              <div className={styles.officerRow}>
+                <strong>탈퇴할 회원</strong>
+                <MemberPicker purpose="탈퇴할 회원" button="탈퇴 처리" danger disabled={!!saving} members={active}
+                  note={(member) => member.associationTitle ?? ''} onPick={withdraw} />
+              </div>
+              <div className={styles.officerRow}>
+                <strong>탈퇴 회원 {withdrawn.length}명</strong>
+                <div className={styles.officerCell}>
+                  {!withdrawn.length && <span>없음</span>}
+                  {withdrawn.map((member) => <div className={styles.officer} key={member.id}>
+                    <span><b>{member.club} {member.name}</b><small>{member.phone}</small></span>
+                    <button type="button" className={styles.plainButton} disabled={!!saving}
+                      aria-label={member.name + ' 되살리기'} onClick={() => restore(member)}>되살리기</button>
+                  </div>)}
+                </div>
+              </div>
             </div>
           </section>
 
@@ -226,7 +303,7 @@ export default function AdminSystemConsole() {
                       <tr key={member.id}>
                         <td className={styles.primaryCell}>{member.name}<small>{member.phone}</small></td>
                         <td>{member.club}</td>
-                        <td>{inactive ? '비활성' : '활동'}</td>
+                        <td>{inactive ? '탈퇴' : '활동'}</td>
                         <td>
                           <select aria-label={member.name + ' 협회 직책'} value={draft.associationTitle}
                             disabled={inactive || !!saving}
